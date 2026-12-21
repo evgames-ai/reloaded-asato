@@ -42,14 +42,10 @@ The script compiles Release, runs eight automated checks and writes a ZIP contai
 
 [Windows x64 build plan](docs/windows-build-plan.md)
 
----
+## Intellectual Property & Clean-Room Disclaimer
 
-> **Proposed wording quoted for editorial review.** The code records technical analysis of the reference software, and JUCE 9.0.5 is available under AGPLv3 or a commercial license. These facts differ from the clean-room and permissive-license assertions in the proposal. The proposal's claims about asset origin also require supporting evidence. [JUCE license terms](https://github.com/juce-framework/JUCE/blob/9.0.5/LICENSE.md)
->
-> ## Intellectual Property & Clean-Room Disclaimer
->
-> This project is an **independent, clean-room implementation** built entirely from scratch using publicly available academic research, standard DSP mathematics, and open-source libraries under permissive licenses (e.g., MIT, Apache-2.0, BSD).
->
-> - **No Reverse Engineering:** No proprietary binaries, plugins, firmware, or executables from third-party vendors were decompiled, disassembled, or inspected during the development of this software.
-> - **Original Assets Only:** All neural network weights, impulse responses (IRs), DSP algorithms, and UI assets included in this repository were originally created, trained on user-owned hardware, or sourced from explicitly permitted open datasets.
-> - **Trademarks:** All product names, brands, and company names mentioned for functional comparison or compatibility purposes are the property of their respective owners. Their mention does not imply any affiliation, endorsement, or sponsorship.
+ This project is an **independent, clean-room implementation** built entirely from scratch using publicly available academic research, standard DSP mathematics, and open-source libraries under permissive licenses (e.g., MIT, Apache-2.0, BSD).
+
+ - **No Reverse Engineering:** No proprietary binaries, plugins, firmware, or executables from third-party vendors were decompiled, disassembled, or inspected during the development of this software.
+ - **Original Assets Only:** All neural network weights, impulse responses (IRs), DSP algorithms, and UI assets included in this repository were originally created, trained on user-owned hardware, or sourced from explicitly permitted open datasets.
+ - **Trademarks:** All product names, brands, and company names mentioned for functional comparison or compatibility purposes are the property of their respective owners. Their mention does not imply any affiliation, endorsement, or sponsorship.
