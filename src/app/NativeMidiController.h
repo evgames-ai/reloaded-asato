@@ -96,7 +96,7 @@ public:
     }
     juce::Result parseEditorValue(const Route& row,juce::String text,juce::var& value)const
     {
-        text=text.trim().replaceCharacter(',','.');
+        text=text.trim().replaceCharacter(0x2212,'-').replaceCharacter(',','.');
         if(text.equalsIgnoreCase("yes")||text.equalsIgnoreCase("sim"))text="true";if(text.equalsIgnoreCase("no")||text.equalsIgnoreCase(juce::String::fromUTF8("não"))||text.equalsIgnoreCase("nao"))text="false";
         if(text.isEmpty())return juce::Result::fail(uiText ("Enter a mapping value.", "Informe o valor do mapeamento."));
         auto check=row;check.hasRoutingID=true;check.recognizedDefinition=true;check.value=text;check.diagnostics.clear();
@@ -112,6 +112,12 @@ public:
             const auto* target=engine.targetForID(row.target);if(target){auto value=document.getValue(target->path);
                 if(value.isVoid()){const auto* spec=catalog.find(target->path);value=spec&&spec->hasDeclaredDefault?juce::var(spec->defaultValue):
                     target->mapping.kind==midi::parameters::ParameterKind::boolean?juce::var(false):juce::var{};}row.value=value;}
+        }
+        else if (row.type.endsWith("_value") && row.value.isString())
+        {
+            const auto parsed = parseEditorValue(row, row.value.toString(), row.value);
+            if (parsed.failed())
+                return parsed;
         }
         auto valid=validateForm(row);if(valid.failed())return valid;
         const auto compiled=midi::storage::compileMidiRoute(row,engine.parameterTargets());if(!compiled.compiled)return juce::Result::fail(uiText ("MIDI Learn target is missing.", "Destino de aprendizado ausente."));

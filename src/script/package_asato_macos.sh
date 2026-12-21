@@ -42,7 +42,7 @@ cmake -S "$source_dir" -B "$build_dir" -G Ninja \
     "-DCMAKE_OSX_SYSROOT=$sdk" "-DJUCE_DIR=$juce_dir" -DRELOADED_UI_SMOKE_FLOWS=OFF
 cmake --build "$build_dir" --parallel "${CMAKE_BUILD_PARALLEL_LEVEL:-2}" --target ReloadedStandalone \
     RecoveredProductViewTests NativeProductSurfaceTests RecoveredOfflineRender StandaloneRuntimeTests \
-    NativeMidiControllerTests NativeAudioAdapterTests NativeIRCacheTests RecoveredStateTests
+    NativeMidiControllerTests MidiMappingsPanelTests NativeAudioAdapterTests NativeIRCacheTests RecoveredStateTests
 python3 "$script_dir/run_asato_release_tests.py" "$build_dir"
 
 app="$build_dir/ReloadedStandalone_artefacts/Release/Reloaded Standalone.app"

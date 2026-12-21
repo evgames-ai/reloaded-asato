@@ -5,6 +5,7 @@
 #include <juce_gui_basics/juce_gui_basics.h>
 #include "midi/storage/RecoveredMidiMap.hpp"
 #include <functional>
+#include <optional>
 
 namespace reloaded::app {
 // Native Mac editor for the recovered routing schema. The host supplies target
@@ -32,21 +33,23 @@ public:
         newButton.onClick=[this]{beginNew();};removeButton.onClick=[this]{removeSelected();};
         importButton.onClick=[this]{if(onImport)onImport();};exportButton.onClick=[this]{if(onExport)onExport();};
         active.onClick=[this]{markEdited("enabled");};
-        type.onChange=[this]{if(!populating){markEdited("type");
-            // An explicit mode change starts the unused second byte at0.
-            // Unchanged learned rows retain their recovered255 sentinel.
-            if(!selectedType().endsWith("dec_inc"))second.setValue(0,juce::dontSendNotification);
-            markEdited("data2");
-            refreshTargets();refreshFields();}};
+        type.onChange = [this] { applyModeChange(); };
         target.onChange=[this]{if(!populating){draftTargetID={};markEdited("target");}};
         channel.onChange=[this]{markEdited("midiChannel");};
         first.onValueChange=[this]{markEdited("data1");};second.onValueChange=[this]{markEdited("data2");};
         value.onTextChange=[this]{if(!populating){valueEdited=true;markEdited("value");}};
         applyButton.onClick=[this]{commit();};
-        learnButton.onClick=[this]{
-            if(onLearnRequested)onLearnRequested(editingIndex,form());
+        learnButton.onClick = [this]
+        {
+            if (!onLearnRequested)
+                return;
+            applyModeChange();
+            if (learningDraft && onCancelLearn)
+                onCancelLearn();
+            onLearnRequested(editingIndex, form());
         };
         cancelLearnButton.onClick=[this]{if(onCancelLearn)onCancelLearn();};
+        setLearning(false);
         refresh();beginNew();refreshLanguage();setSize(1000,550);
     }
     std::function<std::vector<Choice>(const juce::String&)> targetsForType;
@@ -68,6 +71,10 @@ public:
     void setMonitor(const juce::String& text){monitor.setText(text,juce::dontSendNotification);}
     void setLearning(bool learning)
     {
+        if (!learning)
+            learningDraft.reset();
+        else if (!learningDraft)
+            learningDraft = form();
         learnButton.setButtonText(learning ? uiText("Waiting for an event…","Aguardando evento...")
                                            : uiText("Learn event","Aprender evento"));
         cancelLearnButton.setEnabled(learning);
@@ -283,6 +290,8 @@ private:
     juce::ToggleButton active;juce::ComboBox type,target,channel;juce::Slider first,second;
     MappingValueEditor value;
     int editingIndex=-1;bool populating=false,valueEdited=false;juce::String draftTargetID;juce::StringArray editedFields;
+    std::optional<Route> learningDraft;
+    int appliedMode = 0;
     static void label(juce::Label& label,const juce::String& text,float size=14.f)
     {label.setText(text,juce::dontSendNotification);label.setFont(uiFont(size,size>=20.f));label.setColour(juce::Label::textColourId,juce::Colour(0xffdfe5eb));}
     juce::String selectedType()const {const int index=type.getSelectedId()-1;return juce::isPositiveAndBelow(index,typeIDs.size())?typeIDs[index]:type.getText();}
@@ -294,8 +303,24 @@ private:
         draftTargetID=old;int found=0;for(std::size_t i=0;i<targetChoices.size();++i)if(targetChoices[i].id==old)found=static_cast<int>(i)+1;
         if(found)target.setSelectedId(found,juce::dontSendNotification);else target.setText(old,juce::dontSendNotification);
     }
+    void applyModeChange()
+    {
+        const auto mode = type.getSelectedId();
+        if (populating || mode <= 0 || mode == appliedMode)
+            return;
+
+        // An explicit mode change clears the unused second byte.
+        if (!selectedType().endsWith("dec_inc"))
+            second.setValue(0, juce::dontSendNotification);
+        refreshTargets();
+        refreshFields();
+        markEdited("type");
+        markEdited("data2");
+    }
+
     void refreshFields()
     {
+        appliedMode = type.getSelectedId();
         const auto id=selectedType();const auto* spec=midi::storage::findMidiType(id);
         const bool hasSecond=id.endsWith("dec_inc");second.setEnabled(hasSecond);
         const bool hasValue=id.endsWith("_value")||id.endsWith("preset_inc");value.setEnabled(hasValue);
@@ -303,7 +328,6 @@ private:
         refreshFieldLabels();
         target.setEnabled(spec==nullptr||spec->targetKind!=midi::storage::TargetKind::presetStep);
         secondLabel.setAlpha(hasSecond?1.f:.45f);valueLabel.setAlpha(hasValue?1.f:.45f);
-        cancelLearnButton.setEnabled(false);
     }
     void refreshFieldLabels()
     {
@@ -362,7 +386,22 @@ private:
         if(onRouteSaved)onRouteSaved(selected,editingIndex<0||editedFields.contains("target"));
         refresh();if(onMappingsChanged)onMappingsChanged();selectRoute(selected);status(uiText("Mapping saved.","Mapeamento salvo."));
     }
-    void markEdited(const juce::String& field){if(populating)return;editedFields.addIfNotAlreadyThere(field);if(onCancelLearn)onCancelLearn();}
+    static bool sameDraft(const Route& left, const Route& right)
+    {
+        return left.enabled == right.enabled && left.type == right.type && left.target == right.target
+            && left.midiChannel == right.midiChannel && left.data1 == right.data1 && left.data2 == right.data2
+            && left.value == right.value;
+    }
+
+    void markEdited(const juce::String& field)
+    {
+        if (populating)
+            return;
+        editedFields.addIfNotAlreadyThere(field);
+        // A notification queued before Learn can describe the draft already accepted.
+        if (onCancelLearn && (!learningDraft || !sameDraft(*learningDraft, form())))
+            onCancelLearn();
+    }
     void removeSelected()
     {
         if(editingIndex<0)return;const auto result=document.removeRouteAt(editingIndex);if(result.failed()){status(result.getErrorMessage());return;}

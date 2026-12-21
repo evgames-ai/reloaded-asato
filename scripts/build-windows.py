@@ -22,7 +22,7 @@ JUCE_REVISION = "d60b7a78030661574a615b586d9325ba7a7fa7dd"
 TEST_TARGETS = (
     "RecoveredProductViewTests", "NativeProductSurfaceTests",
     "RecoveredOfflineRender", "StandaloneRuntimeTests", "NativeMidiControllerTests",
-    "NativeAudioAdapterTests", "NativeIRCacheTests", "RecoveredStateTests",
+    "MidiMappingsPanelTests", "NativeAudioAdapterTests", "NativeIRCacheTests", "RecoveredStateTests",
 )
 ARCHIVE = "Reloaded-Asato-Windows-x64.zip"
 APP_FOLDER = "Reloaded Asato"

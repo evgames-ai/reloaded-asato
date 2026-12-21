@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the eight release tests and require a complete passing JUnit report."""
+"""Run the release tests and require a complete passing JUnit report."""
 
 import argparse
 from collections import Counter
@@ -15,6 +15,7 @@ TESTS = (
     "recovered-state-roundtrip",
     "standalone-adapter",
     "native-midi-controller",
+    "native-midi-queued-learn",
     "native-host-stream",
     "native-custom-ir-files",
 )

@@ -1,7 +1,12 @@
 #include "MidiMappingsPanel.h"
+#include "NativeMidiController.h"
+#include <algorithm>
+#include <array>
+#include <cmath>
 #include <cstring>
 #include <iostream>
 #include <stdexcept>
+#include <string_view>
 #if JUCE_MAC
 #include <CoreFoundation/CoreFoundation.h>
 #endif
@@ -48,7 +53,7 @@ juce::TableListBox& table (juce::Component& parent)
     throw std::runtime_error ("Missing real routing table");
 }
 
-void click (juce::Button& control)
+void click (juce::Button& control, bool dispatchPending = true)
 {
     if (! control.isEnabled()) throw std::runtime_error (("Cannot click disabled button: " + control.getButtonText()).toStdString());
     const auto source = juce::Desktop::getInstance().getMainMouseSource();
@@ -58,7 +63,7 @@ void click (juce::Button& control)
         1, 0, 0, 0, 0, &control, &control, now, point, now, 1, false);
     static_cast<juce::Component&> (control).mouseDown (event);
     static_cast<juce::Component&> (control).mouseUp (event);
-    pump();
+    if (dispatchPending) pump();
 }
 
 void selectType (Panel& panel, const juce::String& id)
@@ -154,10 +159,235 @@ void fixture (Document& document, const juce::var& value, const juce::String& ty
     const auto result=document.copyFromTree(map);
     if(result.failed())throw std::runtime_error(result.getErrorMessage().toStdString());
 }
+
+void check (bool condition, const juce::String& message)
+{
+    if (!condition) throw std::runtime_error (message.toStdString());
+}
+
+void drainLearnCallbacks()
+{
+    auto reached = std::make_shared<bool> (false);
+    check (juce::MessageManager::callAsync ([reached] { *reached = true; }), "Cannot post the MIDI test queue barrier");
+    for (int attempt = 0; attempt < 50 && !*reached; ++attempt) pump();
+    check (*reached, "The MIDI test queue did not drain");
+}
+
+// Run the Petrucci event ordering through the actual Asato panel and controller.
+// The release has one appearance, so exercise both a selected and a new mapping.
+void queuedLearnCase (const reloaded::contracts::ParameterCatalog& catalog,
+                      const juce::File& presetRoot, bool selected, std::string_view action)
+{
+    using namespace reloaded::app;
+    const auto presetFile = presetRoot.getChildFile ("Default.xml");
+    reloaded::contracts::PresetDocument preset;
+    check (preset.load (presetFile).wasOk(), "Cannot load Default for MIDI Learn");
+    NativeMidiController controller (catalog, preset);
+    check (controller.initialize (presetRoot, {presetFile}).wasOk(), "Cannot initialize the MIDI controller");
+    auto& map = controller.map();
+    check (map.copyFromTree (juce::ValueTree ("midiMap")).wasOk(), "Cannot seed a private map");
+    Route other;
+    other.type = "cc_value";
+    other.target = "gateActive";
+    other.midiChannel = 2;
+    other.data1 = 70;
+    other.value = "true";
+    check (map.appendRoute (101, other).wasOk(), "Cannot seed an unrelated mapping");
+    Route original = other;
+    original.target = "inputGain";
+    original.midiChannel = 0;
+    original.data1 = 21;
+    original.value = "-8";
+    check (map.appendRoute (102, original).wasOk(), "Cannot seed the selected mapping");
+    controller.rebuild();
+    const auto originalBytes = map.toBytes();
+    const auto otherTree = map.routeAt (0).raw.createCopy();
+
+    Panel panel (map);
+    panel.setVisible (true);
+    panel.targetsForType = [] (const juce::String&)
+    {
+        return std::vector<Panel::Choice> {{ "inputGain", "Input gain" }, { "outputGain", "Output gain" }};
+    };
+    Route accepted;
+    auto start = juce::Result::fail ("Learn did not call the controller");
+    panel.onLearnRequested = [&] (int index, const Route& draft)
+    {
+        check (index == (selected ? 1 : -1), "Learn used a different row");
+        accepted = draft;
+        start = controller.beginLearning (draft);
+        panel.setLearning (start.wasOk());
+    };
+    panel.onCancelLearn = [&]
+    {
+        controller.cancelLearning();
+        panel.setLearning (false);
+    };
+
+    auto& mode = named<juce::ComboBox> (panel, uiText ("MIDI mode", "Modo MIDI"));
+    auto& target = named<juce::ComboBox> (panel, uiText ("MIDI target", "Destino MIDI"));
+    auto& channel = named<juce::ComboBox> (panel, uiText ("MIDI channel", "Canal MIDI"));
+    auto& value = named<juce::TextEditor> (panel, uiText ("MIDI value", "Valor MIDI"));
+    auto& learn = button (panel, uiText ("Learn event", "Aprender evento"));
+    const auto modeId = [&] (const juce::String& id)
+    {
+        const auto& types = reloaded::midi::storage::midiTypes();
+        const auto found = std::find_if (types.begin(), types.end(), [&] (const auto& spec) { return spec.id == id; });
+        check (found != types.end(), "Missing MIDI mode");
+        return static_cast<int> (found - types.begin()) + 1;
+    };
+    if (selected)
+        panel.selectRoute (1);
+    else
+    {
+        panel.beginNew();
+        mode.setSelectedId (modeId ("cc_value"), juce::sendNotificationSync);
+        target.setSelectedId (1, juce::sendNotificationSync);
+        value.setText ("-8", true);
+    }
+    drainLearnCallbacks();
+    const auto arm = [&]
+    {
+        click (learn, false);
+        check (start.wasOk() && controller.isLearning(), start.getErrorMessage());
+    };
+    const bool retarget = action != "channel" && action != "mode" && action != "value" && action != "value-revert";
+    const bool newer = action == "newer" || action == "newer-language";
+    const bool revert = action == "value-revert";
+    const bool absolute = action == "mode";
+    const bool cancelled = newer || revert || action == "cancel" || action == "select-row";
+    if (revert)
+    {
+        value.setText ("-3.25", true);
+        drainLearnCallbacks();
+    }
+    if (newer || revert || action == "restart")
+        arm();
+
+    if (retarget)
+        check (target.keyPressed (juce::KeyPress (juce::KeyPress::downKey))
+                   && panel.form().target == "outputGain", "Cannot queue a new destination");
+    else if (action == "channel")
+        check (channel.keyPressed (juce::KeyPress (juce::KeyPress::downKey))
+                   && panel.form().midiChannel == 1, "Cannot queue a new channel");
+    else if (absolute)
+        mode.setSelectedId (modeId ("cc_absolute"), juce::sendNotificationAsync);
+    else
+        value.setText (revert ? juce::String ("-8") : uiText ("-3.25", "−3,25"), true);
+
+    if (action == "drained") drainLearnCallbacks();
+    if (!newer && !revert) arm();
+    if (action == "cancel")
+        click (button (panel, uiText ("Cancel learning", "Cancelar aprendizado")), false);
+    if (action == "select-row")
+        panel.selectRoute (0);
+    if (action == "language-refresh" || action == "newer-language")
+    {
+        setUiLanguage (isPortuguese() ? UiLanguage::english : UiLanguage::portuguese);
+        panel.refreshLanguage();
+        check (button (panel, uiText ("Cancel learning", "Cancelar aprendizado")).isEnabled(),
+               "Relabeling hid the active lesson");
+    }
+    if (action != "immediate") drainLearnCallbacks();
+    check (controller.isLearning() == !cancelled, "A queued edit changed whether Learn should be armed");
+    check (accepted.target == (retarget && !newer ? "outputGain" : "inputGain")
+               && accepted.type == (absolute ? "cc_absolute" : "cc_value")
+               && accepted.midiChannel == (action == "channel" ? 1 : 0),
+           "Learn did not accept the intended draft");
+
+    const auto cc = [] (NativeMidiController& receiver, int level, double time)
+    {
+        const std::array<std::uint8_t,3> bytes { 0xb3, 74, static_cast<std::uint8_t> (level) };
+        return receiver.process (bytes.data(), bytes.size(), time);
+    };
+    const auto beforeCapture = preset.toBytes();
+    if (absolute)
+    {
+        for (int i = 0; i < 3; ++i)
+            check (!cc (controller, 10 + i, 1000.0 + 100.0 * i).learned, "Learn completed early");
+    }
+    else
+        check (!cc (controller, 127, 1000.0).learned, "Learn completed before release");
+    const auto result = cc (controller, absolute ? 100 : 0, absolute ? 1300.0 : 1100.0);
+    panel.setLearning (controller.isLearning());
+    drainLearnCallbacks();
+    check (result.learned == !cancelled && !controller.isLearning() && result.error.isEmpty()
+               && result.parametersChanged == 0 && preset.toBytes() == beforeCapture,
+           "The synthetic CC was routed during capture or Learn did not finish");
+    check (map.routeAt (0).raw.isEquivalentTo (otherTree), "An unrelated route changed");
+    if (cancelled)
+    {
+        check (map.toBytes() == originalBytes, "Cancelling changed the session map");
+        return;
+    }
+
+    juce::MemoryOutputStream saved;
+    controller.stateForSave().writeToStream (saved);
+    const auto state = juce::ValueTree::readFromData (saved.getData(), saved.getDataSize());
+    NativeMidiController reopened (catalog, preset);
+    check (reopened.initialize (presetRoot, {presetFile}, state).wasOk(), "Cannot restore the learned route");
+    const auto learned = reopened.map().routeAt (result.learnedIndex);
+    check (learned.target == accepted.target && learned.type == accepted.type
+               && learned.midiChannel == 3 && learned.data1 == 74, "The restored route is incorrect");
+    const auto path = "/parameters:" + accepted.target;
+    check (preset.setValue (path, 0.0).wasOk(), "Cannot zero the fixture gain");
+    check (cc (reopened, 127, 2000.0).parametersChanged == 1, "The restored binding did not drive its parameter");
+    const auto expected = absolute ? 24.0 : (action == "value" ? -3.25 : -8.0);
+    check (std::abs (preset.getValue (path).toString().getDoubleValue() - expected) < 1.0e-6,
+           "The restored binding drove the wrong value");
+}
+
+int runQueuedLearn (const juce::File& resources, const juce::File& output)
+{
+    using namespace reloaded::app;
+    juce::ScopedJuceInitialiser_GUI gui;
+    reloaded::contracts::ParameterCatalog catalog;
+    check (catalog.load (resources.getChildFile ("models")).wasOk(), "Cannot load the parameter catalog");
+    juce::Array<juce::var> cases;
+    int passed = 0;
+    for (const auto language : {UiLanguage::english, UiLanguage::portuguese})
+        for (const auto selected : {false, true})
+            for (const auto* action : {"destination", "channel", "mode", "value", "drained", "newer",
+                                       "immediate", "cancel", "select-row", "language-refresh",
+                                       "newer-language", "restart", "value-revert"})
+            {
+                setUiLanguage (language);
+                auto result = std::make_unique<juce::DynamicObject>();
+                result->setProperty ("language", language == UiLanguage::english ? "en" : "pt");
+                result->setProperty ("selected_route", selected);
+                result->setProperty ("case", action);
+                try
+                {
+                    queuedLearnCase (catalog, resources.getChildFile ("presets"), selected, action);
+                    result->setProperty ("passed", true);
+                    ++passed;
+                }
+                catch (const std::exception& error)
+                {
+                    result->setProperty ("passed", false);
+                    result->setProperty ("failure", utf8 (error.what()));
+                }
+                cases.add (juce::var (result.release()));
+            }
+    juce::DynamicObject::Ptr report = new juce::DynamicObject;
+    report->setProperty ("cases", cases);
+    report->setProperty ("passed", passed);
+    report->setProperty ("physical_devices_opened", false);
+    check (output.getParentDirectory().createDirectory().wasOk(), "Cannot create the evidence directory");
+    const auto json = juce::JSON::toString (juce::var (report.get()), true);
+    check (output.replaceWithText (json + "\n"), "Cannot write MIDI Learn evidence");
+    std::cout << json << '\n';
+    return passed == cases.size() ? 0 : 1;
+}
 } // namespace
 
 int main (int argc, char** argv)
 {
+    if (argc == 4 && juce::String (argv[1]) == "--queued-learn")
+    {
+        try { return runQueuedLearn (juce::File (utf8 (argv[2])), juce::File (utf8 (argv[3]))); }
+        catch (const std::exception& error) { std::cerr << error.what() << '\n'; return 1; }
+    }
     if (argc != 2) {std::cerr << "Usage: MidiMappingsPanelTests output-directory\n";return 2;}
     unsigned checks = 0;
     const auto output = juce::File::getCurrentWorkingDirectory().getChildFile (utf8 (argv[1]));
