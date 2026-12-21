@@ -676,7 +676,15 @@ if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/app/RuntimeTests.cpp")
         RELOADED_TEST_PRESET_DIR="${RELOADED_PRESET_DIR}")
     target_link_libraries(StandaloneRuntimeTests PRIVATE RecoveredDsp juce::juce_audio_utils
         juce::juce_recommended_config_flags)
-    add_test(NAME standalone-adapter COMMAND StandaloneRuntimeTests "${CMAKE_BINARY_DIR}/runtime-test-results.json")
+    if(MSVC)
+        # This test keeps multiple reference snapshots alive across the callback comparisons.
+        target_link_options(StandaloneRuntimeTests PRIVATE /STACK:8388608)
+        add_test(NAME standalone-adapter COMMAND "${RECONSTRUCTION_PYTHON}"
+            "${CMAKE_CURRENT_SOURCE_DIR}/script/run_native_test.py"
+            "$<TARGET_FILE:StandaloneRuntimeTests>" "${CMAKE_BINARY_DIR}/runtime-test-results.json")
+    else()
+        add_test(NAME standalone-adapter COMMAND StandaloneRuntimeTests "${CMAKE_BINARY_DIR}/runtime-test-results.json")
+    endif()
 endif()
 
 # Isolated retained-conditioner regression; no Native/runtime selection.

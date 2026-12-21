@@ -24,6 +24,7 @@ int main (int argc, char** argv)
 
     try
     {
+        std::cerr << "Checking session serialization." << std::endl;
         const auto treeBytes=[](const juce::ValueTree& tree){juce::MemoryOutputStream bytes;tree.writeToStream(bytes);return bytes.getMemoryBlock();};
         juce::ValueTree session("reloadedStandaloneSession"),sessionBindings("midiBindings"),unknown("futureSetting");
         session.setProperty("version",1,nullptr);
@@ -89,6 +90,7 @@ int main (int argc, char** argv)
 
         // Real I/O contract: arbitrary callback lengths, independent stereo,
         // immediate test-target changes, and silence without opt-in.
+        std::cerr << "Checking the native audio callback." << std::endl;
         // Keep graph-sized fixtures within the default Windows executable stack budget.
         const auto engineStorage = std::make_unique<KernelAudio>();
         auto& engine = *engineStorage;
@@ -354,6 +356,7 @@ int main (int argc, char** argv)
 
         // Whole latest snapshots survive a stopped device and repeated UI
         // edits; obsolete intermediate values never fill a stale FIFO.
+        std::cerr << "Checking native snapshots and routing." << std::endl;
         NativeControlMailbox mailbox;
         dsp::NativeSignalParameters published, consumed;
         for (int i=0;i<7;++i)
@@ -808,6 +811,7 @@ int main (int argc, char** argv)
                 "Unlinking failed to restore stored independent cabinet selection");
 
         // Check fresh preparation and real callback transitions across the factory corpus.
+        std::cerr << "Checking factory presets and monitored changes." << std::endl;
         auto factoryEngine=std::make_unique<dsp::NativeAudioAdapter>();
         std::array<std::unique_ptr<KernelAudio>,2> transitionEngines{{
             std::make_unique<KernelAudio>(),std::make_unique<KernelAudio>()}};
@@ -963,6 +967,7 @@ int main (int argc, char** argv)
         require(transitionPeak<=1.f,"Factory preset changes exceeded device full scale");
 
         // MIDI capture does not require audio hardware and retains channel/data.
+        std::cerr << "Checking MIDI intake and session restore." << std::endl;
         MidiCapture midi;
         for (int channel = 1; channel <= 16; ++channel)
             midi.handleIncomingMidiMessage (nullptr, juce::MidiMessage::controllerEvent (channel, 74, channel * 7));
