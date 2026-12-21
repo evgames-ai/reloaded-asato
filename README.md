@@ -39,9 +39,12 @@ bash scripts/build-macos.sh
 The script compiles Release, runs eight automated checks and writes a ZIP containing the ad hoc signed app and its SHA-256 checksum to `build/asato-macos-arm64/dist/`. It verifies all **281 XML files**, including **219 presets**, in the source tree, app and ZIP. GitHub Actions runs the same build on Xcode 27.2 and keeps the ZIP, test report and checksum.
 
 [Build and validation](docs/distribution.md) · [v0.1.0 release notes](docs/releases/v0.1.0.md)
+
+[Windows x64 build plan](docs/windows-build-plan.md)
+
 ---
 
-> **Local preview of the supplied draft**
+> **Proposed wording quoted for editorial review.** The code records technical analysis of the reference software, and JUCE 9.0.5 is available under AGPLv3 or a commercial license. These facts differ from the clean-room and permissive-license assertions in the proposal. The proposal's claims about asset origin also require supporting evidence. [JUCE license terms](https://github.com/juce-framework/JUCE/blob/9.0.5/LICENSE.md)
 >
 > ## Intellectual Property & Clean-Room Disclaimer
 >
