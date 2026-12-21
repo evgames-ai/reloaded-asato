@@ -4,6 +4,7 @@
 import argparse
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import platform
 import re
@@ -12,7 +13,6 @@ import struct
 import subprocess
 import sys
 import tempfile
-from xml.etree import ElementTree
 from zipfile import ZIP_DEFLATED, ZipFile
 
 
@@ -35,6 +35,30 @@ def run(*command):
 
 def output(*command):
     return subprocess.check_output(command, text=True).strip()
+
+
+def prepare_msvc():
+    if os.environ.get("VSCMD_ARG_TGT_ARCH", "").lower() != "x64" or not shutil.which("cl"):
+        installer = Path(os.environ.get("ProgramFiles(x86)", r"C:\Program Files (x86)"))
+        vswhere = installer / "Microsoft Visual Studio/Installer/vswhere.exe"
+        if not vswhere.is_file():
+            raise SystemExit("Install the Visual Studio C++ x64 tools or use its x64 Developer Command Prompt.")
+        location = subprocess.check_output(
+            [vswhere, "-latest", "-products", "*", "-requires", "Microsoft.VisualStudio.Component.VC.Tools.x86.x64",
+             "-property", "installationPath", "-utf8"], encoding="utf-8-sig"
+        ).strip()
+        devcmd = Path(location) / "Common7/Tools/VsDevCmd.bat"
+        if not location or not devcmd.is_file():
+            raise SystemExit("Visual Studio C++ x64 toolchain was not found.")
+        print(f"Initializing MSVC x64 from {location}", flush=True)
+        command = f'cmd.exe /d /u /s /c ""{devcmd}" -no_logo -arch=x64 -host_arch=x64 >nul && set"'
+        settings = subprocess.check_output(command).decode("utf-16-le")
+        os.environ.update(line.split("=", 1) for line in settings.splitlines()
+                          if "=" in line and not line.startswith("="))
+    sdk = os.environ.get("WindowsSDKVersion", "").strip("\\/")
+    if os.environ.get("VSCMD_ARG_TGT_ARCH", "").lower() != "x64" or not shutil.which("cl") or not sdk:
+        raise SystemExit("The x64 MSVC compiler and Windows SDK must be available.")
+    return sdk
 
 
 def verify_windows_executable(executable):
@@ -94,6 +118,7 @@ def main():
         raise SystemExit("This build must run on Windows x64.")
     if args.jobs < 1:
         parser.error("--jobs must be at least one")
+    sdk = prepare_msvc()
     build = args.build_dir.resolve()
     build.mkdir(parents=True, exist_ok=True)
     if shutil.disk_usage(build).free < 2 * 1024**3:
@@ -108,7 +133,7 @@ def main():
 
     verify = SOURCE / "script/verify_asato_resources.py"
     run(sys.executable, verify, SOURCE / "resources/reconstruction")
-    run("cmake", "-S", SOURCE, "-B", build, "-G", "Visual Studio 17 2022", "-A", "x64",
+    run("cmake", "-S", SOURCE, "-B", build, "-G", "Ninja", "-DCMAKE_BUILD_TYPE=Release",
         f"-DJUCE_DIR={juce}", "-DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded$<$<CONFIG:Debug>:Debug>",
         f"-DRECONSTRUCTION_PYTHON={sys.executable}", "-DRELOADED_UI_SMOKE_FLOWS=OFF")
     run("cmake", "--build", build, "--config", "Release", "--parallel", str(args.jobs),
@@ -123,7 +148,6 @@ def main():
         raise SystemExit("Windows factory-preset and monitoring results do not qualify.")
 
     archive, checksum = package(build, verify)
-    project = ElementTree.parse(build / "ReloadedStandalone.vcxproj")
     compiler_file = max(build.glob("CMakeFiles/*/CMakeCXXCompiler.cmake"),
                         key=lambda path: path.stat().st_mtime)
     compiler = compiler_file.read_text(encoding="utf-8")
@@ -136,7 +160,7 @@ def main():
         "cmake": output("cmake", "--version").splitlines()[0],
         "compiler": re.search(r'set\(CMAKE_CXX_COMPILER_ID "([^"]+)"\)', compiler).group(1),
         "compiler_version": re.search(r'set\(CMAKE_CXX_COMPILER_VERSION "([^"]+)"\)', compiler).group(1),
-        "windows_sdk": project.findtext(".//{*}WindowsTargetPlatformVersion"),
+        "windows_sdk": sdk,
         "archive": archive.name,
         "sha256": checksum,
         "xmls_verified": 281,
