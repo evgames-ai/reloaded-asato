@@ -52,6 +52,8 @@ struct NativeModulationMeterFrame {
 // FIFO preload is32..128frames depending on the selected hardware rate.
 class KernelAudio final : public juce::AudioIODeviceCallback
 {
+    enum class Output { raw, monitor };
+
 public:
     enum class Mode { gainTest, nativePath };
     enum class Routing { monoLeft, monoRight, stereoDual, stereoSummed };
@@ -90,6 +92,8 @@ public:
     {
         reset();
         innerRate = device != nullptr ? static_cast<float> (device->getCurrentSampleRate()) : 48000.0f;
+        const auto monitorRate = std::isfinite (innerRate) && innerRate > 0.0f ? innerRate : 48000.0f;
+        monitorPeakRelease = std::exp2 (-1.0f / (monitorRate * monitorPeakHalfLifeSeconds));
         consumeControls();
         const auto requestedRouting = routing.load(std::memory_order_relaxed);
         const bool nativeAudio = enabled.load(std::memory_order_acquire)
@@ -121,6 +125,7 @@ public:
         metronomeStep.store(-1,std::memory_order_relaxed);
         coefficientIndex = coefficients.size();
         previousTarget = -1.0f;
+        monitorPeakEnvelope = 1.0f;
         state = {};
         previousAdapterRunning = false;
         previousAnalysisOnly = true;
@@ -138,7 +143,7 @@ public:
                                           int samples,
                                           const juce::AudioIODeviceCallbackContext&) override
     {
-        render (input, inputChannels, output, outputChannels, samples);
+        render (input, inputChannels, output, outputChannels, samples, Output::monitor);
     }
 
     // A successful preset load publishes its new snapshot before this ticket.
@@ -153,6 +158,13 @@ public:
     void render (const float* const* input, int inputChannels,
                  float* const* output, int outputChannels, int samples) noexcept
     {
+        render (input, inputChannels, output, outputChannels, samples, Output::raw);
+    }
+
+private:
+    void render (const float* const* input, int inputChannels,
+                 float* const* output, int outputChannels, int samples, Output destination) noexcept
+    {
         // Acquire the ticket BEFORE consuming the controls mailbox. A ticket
         // published after a new preset snapshot must not prepare the old one.
         const bool presetLoadRecovery=presetLoadRecoveryRequested.exchange(false,std::memory_order_acq_rel);
@@ -165,6 +177,13 @@ public:
         const auto requestedRouting = routing.load (std::memory_order_relaxed);
         const bool preview = requestedMode == Mode::nativePath;
         const bool nativeAudio=isEnabled&&preview;
+        const bool writeLeft = output != nullptr && outputChannels > 0 && output[0] != nullptr;
+        const bool writeRight = output != nullptr && outputChannels > 1 && output[1] != nullptr;
+        const bool meterLeft = destination == Output::raw || writeLeft;
+        const bool meterRight = destination == Output::raw || writeRight;
+        const bool protectMonitor = destination == Output::monitor && nativeAudio && (writeLeft || writeRight);
+        if (destination == Output::monitor && ! protectMonitor)
+            monitorPeakEnvelope = 1.0f;
         const bool adapterRunning=nativeAudio||latestParameters.tuner.enabled!=0.f;
         const bool analysisOnly=!nativeAudio;
         if (adapterRunning && (!previousAdapterRunning||previousAnalysisOnly!=analysisOnly
@@ -229,10 +248,31 @@ public:
                     routedLeft = routedRight = (left + right) * summedInputGain;
                 float nativeLeft=0.f,nativeRight=0.f;
                 signalAdapter.processStereoSample (routedLeft, routedRight,nativeLeft,nativeRight);
-                if(nativeAudio){processedLeft=nativeLeft*target;processedRight=nativeRight*target;}
+                if (nativeAudio)
+                {
+                    processedLeft = nativeLeft * target;
+                    processedRight = nativeRight * target;
+                }
             }
-            outPeak = juce::jmax (outPeak, std::abs (processedLeft), std::abs (processedRight));
-            outLeft=juce::jmax(outLeft,std::abs(processedLeft));outRight=juce::jmax(outRight,std::abs(processedRight));
+            float leftMagnitude = meterLeft ? std::abs (processedLeft) : 0.0f;
+            float rightMagnitude = meterRight ? std::abs (processedRight) : 0.0f;
+            if (protectMonitor)
+            {
+                // Keep excess peaks out of the device output while preserving
+                // stereo balance. The raw DSP stream is used for PCM replay.
+                monitorPeakEnvelope = juce::jmax (1.0f, monitorPeakEnvelope * monitorPeakRelease,
+                                                   leftMagnitude, rightMagnitude);
+                if (monitorPeakEnvelope > 1.0f)
+                {
+                    processedLeft /= monitorPeakEnvelope;
+                    processedRight /= monitorPeakEnvelope;
+                    leftMagnitude = writeLeft ? std::abs (processedLeft) : 0.0f;
+                    rightMagnitude = writeRight ? std::abs (processedRight) : 0.0f;
+                }
+            }
+            outPeak = juce::jmax (outPeak, leftMagnitude, rightMagnitude);
+            outLeft = juce::jmax (outLeft, leftMagnitude);
+            outRight = juce::jmax (outRight, rightMagnitude);
             // Read both inputs before writes: also handles paired in-place I/O.
             for (int channel = 0; channel < outputChannels; ++channel)
                 if (output != nullptr && output[channel] != nullptr)
@@ -267,7 +307,6 @@ public:
                               std::memory_order_relaxed);
     }
 
-private:
     std::uint64_t invalidateModulationMeterGeneration() noexcept
     {
         modulationMeterRunning.store(false,std::memory_order_release);
@@ -300,6 +339,9 @@ private:
     std::atomic<bool> presetLoadRecoveryRequested {false};
     dsp::NativeSignalParameters latestParameters;
     float innerRate = 48000.0f;
+    static constexpr float monitorPeakHalfLifeSeconds = 0.020f;
+    float monitorPeakRelease = std::exp2 (-1.0f / (48000.0f * monitorPeakHalfLifeSeconds));
+    float monitorPeakEnvelope = 1.0f;
     const float summedInputGain = dsp::amps::pow10ForAudio (-6.0f * 0.05f);
     bool previousAdapterRunning=false,previousAnalysisOnly=true,parametersChanged=true;
     Routing previousRouting = Routing::monoLeft;

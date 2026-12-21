@@ -53,7 +53,7 @@ static void click(juce::Component& control){
     juce::MessageManager::getInstance()->runDispatchLoopUntil(5);
 }
 int main(int argc,char** argv){
-    if(argc!=5){std::cerr<<"Expected models assets visual-states output\n";return 2;}
+    if(argc!=5){std::cerr<<"Expected models assets default-preset-or-visual-states output\n";return 2;}
     try{
         juce::ScopedJuceInitialiser_GUI init;
         const auto bodyFace = reloaded::app::uiFont (15.f).getTypefacePtr();
@@ -67,11 +67,28 @@ int main(int argc,char** argv){
                  "The bundled faceplate or effect display face did not resolve");
         reloaded::app::useBrazilianPortuguese();
         const auto cwd=juce::File::getCurrentWorkingDirectory();
-        const auto models=cwd.getChildFile(argv[1]),assets=cwd.getChildFile(argv[2]),states=cwd.getChildFile(argv[3]),out=cwd.getChildFile(argv[4]);
+        const auto models=cwd.getChildFile(argv[1]),assets=cwd.getChildFile(argv[2]),fixtures=cwd.getChildFile(argv[3]),out=cwd.getChildFile(argv[4]);
+        const auto useArchivedStates = fixtures.isDirectory();
+        const auto bundledDefault = useArchivedStates ? models.getSiblingFile("presets").getChildFile("Default.xml") : fixtures;
+        const auto factoryDefault = useArchivedStates && ! bundledDefault.existsAsFile()
+            ? models.getParentDirectory().getParentDirectory().getChildFile(
+                "windows-installer/full-carved/commonappdata/Neural DSP/Archetype Mateus Asato/Default.xml")
+            : bundledDefault;
         require(out.createDirectory().wasOk(),"Cannot create evidence folder");
         testPortugueseStateErrors(out);
         ParameterCatalog catalog;require(catalog.load(models).wasOk(),"Cannot load catalog");
-        PresetDocument state;require(state.load(states.getChildFile("reference-default.preset.xml")).wasOk(),"Cannot load reference preset");
+        PresetDocument state;
+        auto loadVisualState = [&] (const juce::String& name) {
+            const auto preset = useArchivedStates ? fixtures.getChildFile(name + ".preset.xml") : factoryDefault;
+            require(state.load(preset).wasOk(), "Cannot load visual preset " + name);
+            if (useArchivedStates)
+                return;
+            const auto model = name.endsWith("-clean") ? 0 : name.endsWith("-lead") ? 2 : 1;
+            require(state.setValue("selectedMode", 0).wasOk()
+                    && state.setValue("selectedAmp", model).wasOk()
+                    && state.setValue("selectedCab", model).wasOk(), "Cannot select visual fixture models");
+        };
+        loadVisualState("reference-default");
         ProductSurface surface(catalog,state,models,assets);
         surface.setPresetChoices({"Default","Clean"});surface.setPresetLabel("Default",false);
         auto widget=[&](const juce::String& name)->juce::Component&{auto* c=find(surface,name);require(c!=nullptr,"Missing widget: "+name);return *c;};
@@ -249,7 +266,7 @@ int main(int argc,char** argv){
         juce::Array<juce::var> rows;
         const juce::StringArray names{"pedals","amp-clean","amp-crunch","amp-lead","eq-clean","eq-crunch","eq-lead","cab-clean","cab-crunch","cab-lead","postfx"};
         for(const auto& name:names){
-            require(state.load(states.getChildFile(name+".preset.xml")).wasOk(),"Cannot load comparison state "+name);
+            loadVisualState(name);
             const auto before=state.tree().createCopy();
             surface.navigate(name=="pedals"?0:name.startsWith("amp-")?1:name.startsWith("cab-")?2:name.startsWith("eq-")?3:4);
             surface.setPresetLabel("Default",true);
@@ -359,10 +376,6 @@ int main(int argc,char** argv){
                      "Listening controls must fit the same footer without overlapping");
         }
         PresetDocument factoryRouting;
-        const auto bundledDefault = models.getSiblingFile("presets").getChildFile("Default.xml");
-        const auto factoryDefault = bundledDefault.existsAsFile() ? bundledDefault
-            : models.getParentDirectory().getParentDirectory().getChildFile(
-                "windows-installer/full-carved/commonappdata/Neural DSP/Archetype Mateus Asato/Default.xml");
         require(factoryRouting.load(factoryDefault).wasOk()
             &&factoryRouting.getValue("selectedMode").isVoid(),"Factory routing display fixture");
         const auto uneditedFactory=factoryRouting.toBytes();
@@ -392,6 +405,7 @@ int main(int argc,char** argv){
             require(static_cast<int>(factoryRouting.getValue(firstStepPath))==expected,"Metronome beat did not cycle from its displayed state");
         }
         auto* report=new juce::DynamicObject();report->setProperty("passed",true);report->setProperty("reference_states",rows);
+        report->setProperty ("preset_fixture_source", useArchivedStates ? "archived-directory" : "bundled-default");
         report->setProperty("omitted_metronome_beat_cycles_from_displayed_accent",true);
         report->setProperty("navigation_preserves_document",true);report->setProperty("mixed_amp_cab_selection",true);
         report->setProperty("header_parameter_keyboard_and_text",true);report->setProperty("preset_and_tool_actions",true);

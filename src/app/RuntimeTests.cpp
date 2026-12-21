@@ -461,7 +461,7 @@ int main (int argc, char** argv)
             const auto count=std::min(partitions[part%partitions.size()],nativeFrames-offset);
             const float* in[]{nativeLeft.data()+offset,nativeRight.data()+offset};
             float* out[]{renderedLeft.data()+offset,renderedRight.data()+offset};
-            nativeEngine.render(in,2,out,2,static_cast<int>(count));
+            nativeEngine.audioDeviceIOCallbackWithContext(in,2,out,2,static_cast<int>(count),{});
             offset+=count;
         }
         require(std::memcmp(renderedLeft.data(),expectedLeft.data(),sizeof(renderedLeft))==0,"Native left changed with callback partition");
@@ -469,11 +469,91 @@ int main (int argc, char** argv)
         require(nativeEngine.sampleCount.load()==nativeFrames&&nativeEngine.nativePathSupported.load(),"Native callback accounting/capability mismatch");
         require(nativeEngine.nonFiniteOutputSamples.load()==0,"Finite native test generated non-finite output");
         nativeEngine.enabled.store(false);
-        nativeEngine.render(inputs,2,outputs,2,64);
+        nativeEngine.audioDeviceIOCallbackWithContext(inputs,2,outputs,2,64,{});
         require(std::all_of(outL.begin(),outL.begin()+64,[](float x){return x==0.0f;}),"Native mute leaked queued output");
         nativeEngine.enabled.store(true);
-        nativeEngine.render(inputs,2,outputs,2,32);
+        nativeEngine.audioDeviceIOCallbackWithContext(inputs,2,outputs,2,32,{});
         require(std::all_of(outL.begin(),outL.begin()+32,[](float x){return x==0.0f;}),"Re-enabled native stream leaked stale buffer");
+
+        {
+            dsp::NativeSignalParameters dryMonitor;
+            dryMonitor.gateEnabled = false;
+            dryMonitor.pedalsEnabled = false;
+            dryMonitor.ampEnabled = false;
+            dryMonitor.cabinetEnabled = false;
+            dryMonitor.equalizer.bypassed = true;
+            dryMonitor.postEffectsEnabled = false;
+            dryMonitor.outputDecibels = 8.0f;
+
+            constexpr std::size_t frames = 4096, warmup = 640;
+            std::array<float,frames> signalLeft{}, signalRight{}, rawLeft{}, rawRight{};
+            std::array<float,frames> monitorLeft{}, monitorRight{}, monoOutput{}, sparseOutput{};
+            signalLeft.fill (.125f);
+            signalRight.fill (-.0625f);
+            std::fill_n (signalRight.begin() + warmup, 64, -.8f);
+            const float* monitorInputs[]{signalLeft.data(), signalRight.data()};
+            auto makeMonitor = [&] {
+                auto engine = std::make_unique<KernelAudio>();
+                engine->controls.publish (dryMonitor);
+                engine->routing.store (KernelAudio::Routing::stereoDual);
+                engine->mode.store (KernelAudio::Mode::nativePath);
+                engine->gain.store (1.0f);
+                engine->enabled.store (true);
+                engine->audioDeviceAboutToStart (nullptr);
+                return engine;
+            };
+            float* rawOutputs[]{rawLeft.data(), rawRight.data()};
+            auto raw = makeMonitor();
+            raw->render (monitorInputs, 2, rawOutputs, 2, static_cast<int> (frames));
+
+            auto stereo = makeMonitor();
+            for (std::size_t offset = 0; offset < frames;)
+            {
+                const auto count = std::min<std::size_t> (127, frames - offset);
+                const float* in[]{signalLeft.data() + offset, signalRight.data() + offset};
+                float* out[]{monitorLeft.data() + offset, monitorRight.data() + offset};
+                stereo->audioDeviceIOCallbackWithContext (in, 2, out, 2, static_cast<int> (count), {});
+                offset += count;
+            }
+            require (raw->nativePathSupported.load() && stereo->nativePathSupported.load(), "Peak test did not reach the native path");
+            require (raw->outputPeakRight.load() > 1.0f && raw->outputPeakLeft.load() < 1.0f, "Peak fixture needs a right-only overload");
+            bool bounded = true, stereoBalancePreserved = true;
+            for (std::size_t i = 0; i < frames; ++i)
+            {
+                bounded = bounded && std::abs (monitorLeft[i]) <= 1.0f && std::abs (monitorRight[i]) <= 1.0f;
+                stereoBalancePreserved = stereoBalancePreserved
+                    && std::abs (double (monitorLeft[i]) * rawRight[i] - double (monitorRight[i]) * rawLeft[i]) < 1.0e-7;
+            }
+            require (bounded && stereoBalancePreserved, "Monitoring exceeded full scale or changed stereo balance");
+            const auto firstOverload = std::find_if (rawRight.begin(), rawRight.end(),
+                                                     [] (float sample) { return std::abs (sample) > 1.0f; });
+            require (firstOverload != rawRight.end(), "Missing raw overload in monitor fixture");
+            const auto firstFrame = static_cast<std::size_t> (firstOverload - rawRight.begin());
+            require (monitorRight[firstFrame] == std::copysign (1.0f, *firstOverload)
+                     && std::abs (monitorLeft[firstFrame]) > 0.0f
+                     && std::abs (monitorLeft[firstFrame]) < std::abs (rawLeft[firstFrame]),
+                     "Monitoring muted the first peak instead of scaling the audible pair");
+            constexpr std::size_t compareBytes = warmup * sizeof (float);
+            require (std::memcmp (monitorLeft.data(), rawLeft.data(), compareBytes) == 0
+                     && std::memcmp (monitorRight.data(), rawRight.data(), compareBytes) == 0
+                     && std::memcmp (monitorLeft.end() - warmup, rawLeft.end() - warmup, compareBytes) == 0
+                     && std::memcmp (monitorRight.end() - warmup, rawRight.end() - warmup, compareBytes) == 0,
+                     "Monitoring changed samples before the overload or after recovery");
+
+            auto mono = makeMonitor();
+            auto sparse = makeMonitor();
+            float* monoOutputs[]{monoOutput.data()};
+            float* sparseOutputs[]{sparseOutput.data(), nullptr};
+            mono->audioDeviceIOCallbackWithContext (monitorInputs, 2, monoOutputs, 1, static_cast<int> (frames), {});
+            sparse->audioDeviceIOCallbackWithContext (monitorInputs, 2, sparseOutputs, 2, static_cast<int> (frames), {});
+            require (std::memcmp (monoOutput.data(), rawLeft.data(), sizeof (rawLeft)) == 0
+                     && std::memcmp (sparseOutput.data(), rawLeft.data(), sizeof (rawLeft)) == 0,
+                     "A disconnected right output reduced the audible left channel");
+            require (mono->outputPeakRight.load() == 0.0f && sparse->outputPeakRight.load() == 0.0f
+                     && mono->outputPeak.load() == raw->outputPeakLeft.load()
+                     && sparse->outputPeak.load() == raw->outputPeakLeft.load(),
+                     "Monitor meters included a disconnected output");
+        }
 
         // The mono-to-stereo graph additionally has Doubler and its parallel
         // stereo dry branch. Check host routing against that graph explicitly;
@@ -821,7 +901,7 @@ int main (int argc, char** argv)
                 for(unsigned i=0;i<32;++i)factoryPeak=std::max({factoryPeak,std::abs(outL[i]),std::abs(outR[i])});
                 for(unsigned route=0;route<transitionEngines.size();++route){
                     auto& runtime=*transitionEngines[route];
-                    runtime.render(factoryInputs,2,factoryOutputs,2,static_cast<int>(inL.size()));
+                    runtime.audioDeviceIOCallbackWithContext(factoryInputs,2,factoryOutputs,2,static_cast<int>(inL.size()),{});
                     const bool accepted=runtime.nativePathSupported.load()
                         &&runtime.nonFiniteOutputSamples.load()==0;
                     if(!accepted)std::cerr<<"Factory callback context: "<<file.getFullPathName()<<" route="<<route<<" block="<<b<<std::endl;
@@ -847,12 +927,13 @@ int main (int argc, char** argv)
                         require(runtime->controls.publish(*change),"Live Cabinet/Room snapshot was rejected");
                         float peak=0.f;
                         for(unsigned block=0;block<176;++block) {
-                            runtime->render(factoryInputs,2,factoryOutputs,2,static_cast<int>(inL.size()));
+                            runtime->audioDeviceIOCallbackWithContext(factoryInputs,2,factoryOutputs,2,static_cast<int>(inL.size()),{});
                             require(runtime->nativePathSupported.load()&&runtime->nonFiniteOutputSamples.load()==0,
                                     "Live Cabinet/Room edit rejected the audio callback");
                             peak=std::max(peak,runtime->outputPeak.load());
                         }
                         require(peak>0.f,"Live Cabinet/Room edit produced only silence");
+                        require(peak<=1.f,"Live Cabinet/Room edit exceeded device full scale");
                         ++roomLiveUpdates;
                     }
                 }
@@ -870,6 +951,7 @@ int main (int argc, char** argv)
         require(std::all_of(factoryActiveAmpCounts.begin(),factoryActiveAmpCounts.end(),[](unsigned n){return n>0;}),
             "Factory corpus did not reach all three active amps");
         require(factoryPeak>0.f&&transitionPeak>0.f,"Factory streams returned only silence");
+        require(transitionPeak<=1.f,"Factory preset changes exceeded device full scale");
 
         // MIDI capture does not require audio hardware and retains channel/data.
         MidiCapture midi;
@@ -945,6 +1027,7 @@ int main (int argc, char** argv)
         object->setProperty ("factory_fixed_route_initial_prepares", 2);
         object->setProperty ("factory_fixed_route_frames_per_preset", 8192);
         object->setProperty ("factory_fixed_route_output_peak", transitionPeak);
+        object->setProperty ("device_monitor_peak_guard_passed", true);
         object->setProperty ("factory_fixed_route_room_live_updates", static_cast<int>(roomLiveUpdates));
         object->setProperty ("factory_fixed_route_room_refusals", 0);
         object->setProperty ("factory_fixed_route_explicit_load_recoveries", 0);

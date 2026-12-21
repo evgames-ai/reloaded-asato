@@ -231,14 +231,15 @@ target_link_libraries(NativeProductSurfaceTests PRIVATE RecoveredDsp ReloadedInt
 add_test(NAME native-product-surface COMMAND NativeProductSurfaceTests
     "${RELOADED_MODEL_DIR}"
     "${RELOADED_LAYOUT_DIR}"
-    "${RECONSTRUCTION_ROOT}/.work/standalone-reconstruction/design/asato-reference-2026-11-16/states"
+    "${RELOADED_PRESET_DIR}/Default.xml"
     "${CMAKE_BINARY_DIR}/product-surface-evidence")
 
 enable_testing()
 find_program(RECONSTRUCTION_PYTHON NAMES python3 REQUIRED)
 add_test(NAME recovered-offline-render COMMAND "${RECONSTRUCTION_PYTHON}"
     "${CMAKE_CURRENT_SOURCE_DIR}/app/verify_offline_render.py"
-    "$<TARGET_FILE:RecoveredOfflineRender>" "${CMAKE_BINARY_DIR}/offline-evidence")
+    "$<TARGET_FILE:RecoveredOfflineRender>" "${CMAKE_BINARY_DIR}/offline-evidence"
+    "${RELOADED_PRESET_DIR}/Default.xml")
 add_executable(RecoveredDspTests dsp/RecoveredDspTests.cpp)
 target_link_libraries(RecoveredDspTests PRIVATE RecoveredDsp)
 add_test(NAME recovered-dsp-arithmetic COMMAND RecoveredDspTests)
