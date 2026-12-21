@@ -2,7 +2,7 @@
 
 [English](distribution.md) · [README](../README.pt-BR.md)
 
-Execute `bash scripts/build-macos.sh` no checkout com CMake, Ninja, Python 3 e o SDK do macOS 27.2. O script obtém a dependência de compilação na revisão fixada e confere a cópia antes de usá-la.
+Execute `bash scripts/build-macos.sh` no checkout com CMake, Ninja, Python 3.9 ou posterior e o SDK do macOS 27.2. O script obtém a dependência de compilação na revisão fixada e confere a cópia antes de usá-la.
 
 O workflow usa o [runner Xcode 27 para Apple Silicon](https://github.com/actions/runner-images/blob/main/images/macos/xcode-27-arm64-Readme.md) e seleciona o Xcode 27.2. Ele testa a leitura e regravação de presets, o áudio nativo, as rotas de áudio, a interface, MIDI e IR próprio. O manifesto registra os 219 presets, 52 XMLs de modelos e interface e 10 XMLs da barra superior, gabinete e microfones.
 

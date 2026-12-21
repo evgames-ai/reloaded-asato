@@ -18,7 +18,7 @@ Os três ícones selecionam Clean, Crunch e Lead. O gabinete pode acompanhar o a
 
 ## Compilar para macOS
 
-Use Apple Silicon com macOS 27.2 ou posterior, SDK do macOS 27.2, CMake, Ninja e Python 3.
+Use Apple Silicon com macOS 27.2 ou posterior, SDK do macOS 27.2, CMake, Ninja e Python 3.9 ou posterior.
 
 ```sh
 bash scripts/build-macos.sh

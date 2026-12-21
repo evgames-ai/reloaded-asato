@@ -359,7 +359,11 @@ int main(int argc,char** argv){
                      "Listening controls must fit the same footer without overlapping");
         }
         PresetDocument factoryRouting;
-        require(factoryRouting.load(models.getParentDirectory().getParentDirectory().getChildFile("windows-installer/full-carved/commonappdata/Neural DSP/Archetype Mateus Asato/Default.xml")).wasOk()
+        const auto bundledDefault = models.getSiblingFile("presets").getChildFile("Default.xml");
+        const auto factoryDefault = bundledDefault.existsAsFile() ? bundledDefault
+            : models.getParentDirectory().getParentDirectory().getChildFile(
+                "windows-installer/full-carved/commonappdata/Neural DSP/Archetype Mateus Asato/Default.xml");
+        require(factoryRouting.load(factoryDefault).wasOk()
             &&factoryRouting.getValue("selectedMode").isVoid(),"Factory routing display fixture");
         const auto uneditedFactory=factoryRouting.toBytes();
         ProductSurface routingSurface(catalog,factoryRouting,models,assets);

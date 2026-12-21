@@ -18,7 +18,7 @@ The three amp icons select Clean, Crunch and Lead. The cabinet can follow the se
 
 ## Build for macOS
 
-Use Apple Silicon with macOS 27.2 or later, the macOS 27.2 SDK, CMake, Ninja and Python 3.
+Use Apple Silicon with macOS 27.2 or later, the macOS 27.2 SDK, CMake, Ninja and Python 3.9 or later.
 
 ```sh
 bash scripts/build-macos.sh
