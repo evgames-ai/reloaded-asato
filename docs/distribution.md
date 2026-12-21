@@ -38,4 +38,4 @@ shasum -a 256 -c Reloaded-Asato-macOS-arm64.zip.sha256
 
 ## Automated checks
 
-Both builds pin JUCE 9.0.5 to the same revision and verify the unmodified dependency checkout. The eight CTests cover state and preset roundtrip, audio routing and monitoring, the product interface, offline WAV rendering, MIDI and custom IRs. The manifest covers 219 presets, 52 model and interface XMLs, and 10 top bar, cabinet and microphone XMLs. Actions records ZIP checksums and JUnit reports for both platforms. [Release notes and evidence scope](releases/v0.2.0.md)
+Both builds pin JUCE 9.0.5 to the same revision and verify the unmodified dependency checkout. The eight CTests cover state and preset roundtrip, audio routing and monitoring, the product interface, offline WAV rendering, MIDI and custom IRs. The manifest covers 219 presets, 52 model and interface XMLs, and 10 top bar, cabinet and microphone XMLs. Actions records ZIP checksums and JUnit reports for both platforms. [Release notes and evidence scope](releases/v0.1.1.md)
