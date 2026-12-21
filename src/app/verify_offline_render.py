@@ -23,6 +23,8 @@ args = parser.parse_args()
 OUT = args.evidence.resolve() / ('run-' + uuid.uuid4().hex[:12])
 OUT.mkdir(parents=True)
 commands = []
+windows_pcm_cases = {}
+on_windows = platform.system() == 'Windows'
 
 
 def fixture(name, frames, channels, rate, equal=False):
@@ -59,7 +61,7 @@ def read_float_wav(path):
                 peak=max(map(abs, samples)), data_sha256=hashlib.sha256(data).hexdigest()), data
 
 
-def render(name, module, source, extra=()):
+def render_once(name, module, source, extra):
     output = OUT / (name + '.wav')
     command = [str(args.renderer.resolve()), '--input', str(source), '--output', str(output), '--module', module, *extra]
     commands.append(command)
@@ -74,6 +76,21 @@ def render(name, module, source, extra=()):
     if parsed['rate'] != native_report.get('sample_rate_file', native_report['sample_rate_inner_core']): raise AssertionError('Sample rate changed')
     if abs(parsed['peak'] - native_report['output_peak']) > 1e-6: raise AssertionError('Peak mismatch')
     if not parsed['peak'] > 1e-8: raise AssertionError('Unexpected silence')
+    return parsed, audio, command
+
+
+def render(name, module, source, extra=()):
+    parsed, audio, command = render_once(name, module, source, extra)
+    if on_windows and not name.endswith('-repeat'):
+        second, repeated, _ = render_once(name + '-windows-replay', module, source, extra)
+        if parsed != second or audio != repeated:
+            raise AssertionError(f'Windows PCM replay differs for {name}')
+        windows_pcm_cases[name] = dict(
+            module=module, input_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
+            sample_rate=parsed['rate'], channels=parsed['channels'], frames=parsed['frames'],
+            compared_words=len(audio) // 4, different_words=0, output_sha256=parsed['data_sha256'],
+            windows_reference_comparison='no_verified_matching_capture',
+        )
     return parsed, audio, command
 
 
@@ -169,6 +186,8 @@ report = dict(passed=True, renderer=str(args.renderer.resolve()), evidence=str(O
                       'Existing output preserved; invalid/non-finite controls rejected before output creation'],
               limits=['Own offline routing at file rate; original oversampling/host/preset chain not qualified.',
                       'Kernel qualifications are separate; this adapter check does not establish Source parity.'])
+if on_windows:
+    report['windows_pcm_cases'] = windows_pcm_cases
 (OUT / 'commands.json').write_text(json.dumps(commands, indent=2) + '\n')
 (args.evidence.resolve() / 'offline-tests.json').write_text(json.dumps(report, indent=2) + '\n')
 print(json.dumps(report, indent=2))

@@ -19,8 +19,8 @@ from zipfile import ZIP_DEFLATED, ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "src"
 JUCE_REVISION = "d60b7a78030661574a615b586d9325ba7a7fa7dd"
-TARGETS = (
-    "ReloadedStandalone", "RecoveredProductViewTests", "NativeProductSurfaceTests",
+TEST_TARGETS = (
+    "RecoveredProductViewTests", "NativeProductSurfaceTests",
     "RecoveredOfflineRender", "StandaloneRuntimeTests", "NativeMidiControllerTests",
     "NativeAudioAdapterTests", "NativeIRCacheTests", "RecoveredStateTests",
 )
@@ -147,22 +147,7 @@ def validate_packaged_app(archive, checksum):
             encoding="utf-8")
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--build-dir", type=Path, default=ROOT / "build/asato-windows-x64")
-    parser.add_argument("--juce-dir", type=Path)
-    parser.add_argument("--jobs", type=int, default=2)
-    args = parser.parse_args()
-    if platform.system() != "Windows" or platform.machine().lower() not in ("amd64", "x86_64"):
-        raise SystemExit("This build must run on Windows x64.")
-    if args.jobs < 1:
-        parser.error("--jobs must be at least one")
-    sdk = prepare_msvc()
-    build = args.build_dir.resolve()
-    build.mkdir(parents=True, exist_ok=True)
-    if shutil.disk_usage(build).free < 2 * 1024**3:
-        raise SystemExit("The build needs at least 2 GiB of free space.")
-    juce = args.juce_dir.resolve() if args.juce_dir else build / "juce"
+def build_app(build, juce, jobs, sdk, commit):
     if not (juce / ".git").exists():
         run("git", "clone", "--depth", "1", "--branch", "9.0.5",
             "https://github.com/juce-framework/JUCE.git", juce)
@@ -175,24 +160,15 @@ def main():
     run("cmake", "-S", SOURCE, "-B", build, "-G", "Ninja", "-DCMAKE_BUILD_TYPE=Release",
         f"-DJUCE_DIR={juce}", "-DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded$<$<CONFIG:Debug>:Debug>",
         f"-DRECONSTRUCTION_PYTHON={sys.executable}", "-DRELOADED_UI_SMOKE_FLOWS=ON")
-    run("cmake", "--build", build, "--config", "Release", "--parallel", str(args.jobs),
-        "--target", *TARGETS)
+    run("cmake", "--build", build, "--config", "Release", "--parallel", str(jobs),
+        "--target", "ReloadedStandalone")
     archive, checksum = package(build, verify)
     validate_packaged_app(archive, checksum)
-    run(sys.executable, SOURCE / "script/run_asato_release_tests.py", build, "--config", "Release")
-
-    runtime = json.loads((build / "runtime-test-results.json").read_text(encoding="utf-8"))
-    if (not runtime["passed"] or runtime["factory_presets_supported"] != 219
-            or runtime["factory_fixed_route_snapshot_transitions"] != 436
-            or runtime["factory_fixed_route_output_peak"] > 1.0
-            or runtime["factory_nonfinite_samples"] != 0):
-        raise SystemExit("Windows factory-preset and monitoring results do not qualify.")
-
     compiler_file = max(build.glob("CMakeFiles/*/CMakeCXXCompiler.cmake"),
                         key=lambda path: path.stat().st_mtime)
     compiler = compiler_file.read_text(encoding="utf-8")
     identity = {
-        "commit": output("git", "-C", ROOT, "rev-parse", "HEAD"),
+        "commit": commit,
         "juce_revision": JUCE_REVISION,
         "runner_os": platform.platform(),
         "architecture": "x64",
@@ -206,7 +182,49 @@ def main():
         "xmls_verified": 281,
     }
     (archive.parent / "windows-build.json").write_text(json.dumps(identity, indent=2) + "\n", encoding="utf-8")
-    print(f"Validated package at {archive}")
+    print(f"Built and opened package at {archive}")
+
+
+def test_app(build, jobs, commit):
+    dist = build / "dist"
+    identity = json.loads((dist / "windows-build.json").read_text(encoding="utf-8"))
+    package_hash = sha256((dist / ARCHIVE).read_bytes()).hexdigest()
+    if identity["commit"] != commit or identity["sha256"] != package_hash:
+        raise SystemExit("The package and test stage must use the same checkout and archive.")
+    run("cmake", "--build", build, "--config", "Release", "--parallel", str(jobs),
+        "--target", *TEST_TARGETS)
+    run(sys.executable, SOURCE / "script/run_asato_release_tests.py", build, "--config", "Release")
+    runtime = json.loads((build / "runtime-test-results.json").read_text(encoding="utf-8"))
+    if (not runtime["passed"] or runtime["factory_presets_supported"] != 219
+            or runtime["factory_fixed_route_snapshot_transitions"] != 436
+            or not 0.0 < runtime["factory_fixed_route_output_peak"] <= 1.0
+            or runtime["factory_nonfinite_samples"] != 0):
+        raise SystemExit("Windows factory-preset and monitoring results do not qualify.")
+    print(f"Validated package at {dist / ARCHIVE}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--build-dir", type=Path, default=ROOT / "build/asato-windows-x64")
+    parser.add_argument("--juce-dir", type=Path)
+    parser.add_argument("--jobs", type=int, default=2)
+    parser.add_argument("--stage", choices=("all", "app", "tests"), default="all")
+    args = parser.parse_args()
+    if platform.system() != "Windows" or platform.machine().lower() not in ("amd64", "x86_64"):
+        raise SystemExit("This build must run on Windows x64.")
+    if args.jobs < 1:
+        parser.error("--jobs must be at least one")
+    sdk = prepare_msvc()
+    build = args.build_dir.resolve()
+    build.mkdir(parents=True, exist_ok=True)
+    if shutil.disk_usage(build).free < 2 * 1024**3:
+        raise SystemExit("The build needs at least 2 GiB of free space.")
+    commit = output("git", "-C", ROOT, "rev-parse", "HEAD")
+    if args.stage != "tests":
+        juce = args.juce_dir.resolve() if args.juce_dir else build / "juce"
+        build_app(build, juce, args.jobs, sdk, commit)
+    if args.stage != "app":
+        test_app(build, args.jobs, commit)
 
 
 if __name__ == "__main__":

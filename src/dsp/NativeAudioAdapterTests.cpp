@@ -13,7 +13,11 @@
 #include <memory>
 #include <limits>
 #include <stdexcept>
+#include <string>
 #include <vector>
+#if defined(_WIN32)
+#include <malloc.h>
+#endif
 
 using namespace reloaded::dsp;
 namespace {
@@ -22,11 +26,33 @@ bool countMemory=false;
 std::size_t allocations=0,deallocations=0;
 unsigned finiteRejectionCases=0,twoOutputRejectionCases=0,profilePrepareRecoveryCases=0;
 void* allocate(std::size_t n,std::size_t alignment=0) {
-    if(countMemory)++allocations;void* p=nullptr;
-    if(alignment){if(posix_memalign(&p,alignment,n?n:1))p=nullptr;}else p=std::malloc(n?n:1);
-    if(!p)throw std::bad_alloc();return p;
+    if (countMemory) ++allocations;
+    const auto size = n != 0 ? n : 1;
+    void* p = nullptr;
+    if (alignment != 0) {
+#if defined(_WIN32)
+        p = _aligned_malloc(size, alignment);
+#else
+        if (posix_memalign(&p, alignment, size) != 0) p = nullptr;
+#endif
+    } else {
+        p = std::malloc(size);
+    }
+    if (!p) throw std::bad_alloc();
+    return p;
 }
-void release(void* p)noexcept{if(countMemory&&p)++deallocations;std::free(p);}
+void release(void* p) noexcept {
+    if (countMemory && p) ++deallocations;
+    std::free(p);
+}
+void releaseAligned(void* p) noexcept {
+#if defined(_WIN32)
+    if (countMemory && p) ++deallocations;
+    _aligned_free(p);
+#else
+    release(p);
+#endif
+}
 void require(bool ok,const char* message){++checks;if(!ok)throw std::runtime_error(message);}
 // Batch scheduling is independent of the host FIFO. Bound each optional Mac
 // kernel call to its reviewed count domain while preserving phase/history.
@@ -219,8 +245,8 @@ void*operator new(std::size_t n){return allocate(n);}void*operator new[](std::si
 void operator delete(void* p)noexcept{release(p);}void operator delete[](void* p)noexcept{release(p);}
 void operator delete(void* p,std::size_t)noexcept{release(p);}void operator delete[](void* p,std::size_t)noexcept{release(p);}
 void*operator new(std::size_t n,std::align_val_t a){return allocate(n,std::size_t(a));}void*operator new[](std::size_t n,std::align_val_t a){return allocate(n,std::size_t(a));}
-void operator delete(void* p,std::align_val_t)noexcept{release(p);}void operator delete[](void* p,std::align_val_t)noexcept{release(p);}
-void operator delete(void* p,std::size_t,std::align_val_t)noexcept{release(p);}void operator delete[](void* p,std::size_t,std::align_val_t)noexcept{release(p);}
+void operator delete(void* p,std::align_val_t)noexcept{releaseAligned(p);}void operator delete[](void* p,std::align_val_t)noexcept{releaseAligned(p);}
+void operator delete(void* p,std::size_t,std::align_val_t)noexcept{releaseAligned(p);}void operator delete[](void* p,std::size_t,std::align_val_t)noexcept{releaseAligned(p);}
 
 int main(int argc,char** argv){try {
     postEffectsSectionColdSilence();

@@ -16,8 +16,19 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - name: Build, test and verify the 281 resources
-        run: python scripts/build-windows.py
+      - name: Build and open the portable Windows app
+        run: python scripts/build-windows.py --stage app --jobs 3
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: windows-preview
+          path: |
+            build/asato-windows-x64/dist/Asato-Windows-*.png
+            build/asato-windows-x64/dist/windows-preview.json
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Run the eight Windows release tests
+        run: python scripts/build-windows.py --stage tests --jobs 3
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: reloaded-asato-windows-x64
@@ -34,8 +45,6 @@ jobs:
         with:
           name: windows-validation-evidence
           path: |
-            build/asato-windows-x64/dist/Asato-Windows-*.png
-            build/asato-windows-x64/dist/windows-preview.json
             build/asato-windows-x64/dist/windows-smoke.json
             build/asato-windows-x64/asato-release-ctest.xml
             build/asato-windows-x64/runtime-test-results.json
