@@ -2,7 +2,7 @@
 
 **English** · [Português (Brasil)](README.pt-BR.md)
 
-A standalone guitar app for Apple Silicon Macs. Reloaded brings three amplifiers, cabinets, pedals, EQ, delay, reverb and live utilities into one window. The interface starts in English. Use **EN / PT** to switch languages and save your preference.
+A standalone guitar app for Windows 11 x64 and Apple Silicon Macs. Reloaded brings three amplifiers, cabinets, pedals, EQ, delay, reverb and live utilities into one window. The interface starts in English. Use **EN / PT** to switch languages and save your preference.
 
 ## How Reloaded Asato started
 
@@ -22,25 +22,20 @@ The **D30** covers responsive cleans and edge-of-breakup sounds. The **Star** go
 
 ## Play
 
+Download the ZIP for your platform. On Windows, extract the entire archive and open **Reloaded Standalone.exe** alongside its `Resources` folder. On Apple Silicon with macOS 27.2 or later, extract and open **Reloaded Standalone.app**. [Downloads](https://github.com/evgames-ai/reloaded-asato/releases)
+
 1. Connect your guitar to an audio interface and set up monitoring.
 2. Open **Reloaded Standalone** and click **Play**. If a device needs to be selected, open **Audio and MIDI**.
 3. Select a sound from the preset menu. Use **Mute** to stop monitoring.
 
 The three amp icons select Clean, Crunch and Lead. The cabinet can follow the selected amp or keep its own selection. The app saves your tone, input/output settings and MIDI mappings between sessions.
 
-## Build for macOS
+## Build from source
 
-Use Apple Silicon with macOS 27.2 or later, the macOS 27.2 SDK, CMake 3.25 or later, Ninja and Python 3.9 or later.
+- **Windows x64** · Run `python scripts/build-windows.py` with the Visual Studio C++ x64 tools, a Windows SDK, CMake, Ninja and Python.
+- **macOS ARM64** · Run `bash scripts/build-macos.sh` on Apple Silicon with the macOS 27.2 SDK, CMake, Ninja and Python.
 
-```sh
-bash scripts/build-macos.sh
-```
-
-The script compiles Release, runs eight automated checks and writes a ZIP containing the ad hoc signed app and its SHA-256 checksum to `build/asato-macos-arm64/dist/`. It verifies all **281 XML files**, including **219 presets**, in the source tree, app and ZIP. GitHub Actions runs the same build on Xcode 27.2 and keeps the ZIP, test report and checksum.
-
-[Build and validation](docs/distribution.md) · [v0.1.0 release notes](docs/releases/v0.1.0.md)
-
-[Windows x64 build plan](docs/windows-build-plan.md)
+Both GitHub Actions workflows build Release, require eight CTests and verify the **281 XML files**, including **219 presets**, in the checkout and the package. The Windows workflow also opens the extracted app and exercises Play, Mute and session restore with synthetic audio. [Build and validation](docs/distribution.md) · [v0.2.0 release notes and test scope](docs/releases/v0.2.0.md)
 
 ## Intellectual Property & Clean-Room Disclaimer
 

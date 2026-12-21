@@ -76,6 +76,12 @@ def render_once(name, module, source, extra):
     if parsed['rate'] != native_report.get('sample_rate_file', native_report['sample_rate_inner_core']): raise AssertionError('Sample rate changed')
     if abs(parsed['peak'] - native_report['output_peak']) > 1e-6: raise AssertionError('Peak mismatch')
     if not parsed['peak'] > 1e-8: raise AssertionError('Unexpected silence')
+    with wave.open(str(source), 'rb') as reader:
+        if (native_report['input_channels'], native_report['input_frames']) != (reader.getnchannels(), reader.getnframes()):
+            raise AssertionError('Input WAV routing or frame count changed')
+    if native_report['block_frames'] != 32:
+        raise AssertionError('Offline renderer block size changed')
+    parsed.update({key: native_report[key] for key in ('input_channels', 'input_frames', 'block_frames')})
     return parsed, audio, command
 
 
@@ -87,7 +93,9 @@ def render(name, module, source, extra=()):
             raise AssertionError(f'Windows PCM replay differs for {name}')
         windows_pcm_cases[name] = dict(
             module=module, input_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
-            sample_rate=parsed['rate'], channels=parsed['channels'], frames=parsed['frames'],
+            sample_rate=parsed['rate'], input_channels=parsed['input_channels'],
+            output_channels=parsed['channels'], block_frames=parsed['block_frames'],
+            input_frames=parsed['input_frames'], frames=parsed['frames'],
             compared_words=len(audio) // 4, different_words=0, output_sha256=parsed['data_sha256'],
             windows_reference_comparison='no_verified_matching_capture',
         )

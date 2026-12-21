@@ -83,6 +83,8 @@ public:
             for (int sample = 0; sample < blockSize; ++sample)
                 guitar[static_cast<std::size_t> (sample)] =
                     0.17f * std::sin (0.037f * static_cast<float> (block * blockSize + sample));
+            left.fill (std::numeric_limits<float>::quiet_NaN());
+            right.fill (std::numeric_limits<float>::quiet_NaN());
             callback->audioDeviceIOCallbackWithContext (inputs, 1, outputs, 2, blockSize, {});
             for (auto* channel : outputs)
                 for (int sample = 0; sample < blockSize; ++sample)

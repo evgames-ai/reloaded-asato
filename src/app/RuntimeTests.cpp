@@ -89,7 +89,9 @@ int main (int argc, char** argv)
 
         // Real I/O contract: arbitrary callback lengths, independent stereo,
         // immediate test-target changes, and silence without opt-in.
-        KernelAudio engine;
+        // Keep graph-sized fixtures within the default Windows executable stack budget.
+        const auto engineStorage = std::make_unique<KernelAudio>();
+        auto& engine = *engineStorage;
         std::array<float, 1024> left {}, right {}, outL {}, outR {};
         for (std::size_t i = 0; i < left.size(); ++i)
         {
@@ -425,7 +427,8 @@ int main (int argc, char** argv)
         stereoExpectedControls.monoInput=false;
         stereoExpectedControls.cabinet.mic[0].stereo=true;
         stereoExpectedControls.cabinet.mic[1].stereo=true;
-        dsp::NativeSignalPath reference;
+        const auto referenceStorage = std::make_unique<dsp::NativeSignalPath>();
+        auto& reference = *referenceStorage;
         reference.prepare(48000.0f,stereoExpectedControls);
         std::array<float,nativeFrames> internalLeft{},internalRight{};
         dsp::amps::ResamplingState toLeft,toRight,fromLeft,fromRight;
@@ -449,7 +452,8 @@ int main (int argc, char** argv)
                 std::copy(hostR.begin(),hostR.end(),expectedRight.begin()+static_cast<std::ptrdiff_t>(offset+32));
             }
         }
-        KernelAudio nativeEngine;
+        const auto nativeEngineStorage = std::make_unique<KernelAudio>();
+        auto& nativeEngine = *nativeEngineStorage;
         require(nativeEngine.controls.publish(nativeControls),"Initial native snapshot rejected");
         nativeEngine.mode.store(KernelAudio::Mode::nativePath);
         nativeEngine.routing.store(KernelAudio::Routing::stereoDual);
@@ -534,10 +538,11 @@ int main (int argc, char** argv)
                      && std::abs (monitorLeft[firstFrame]) < std::abs (rawLeft[firstFrame]),
                      "Monitoring muted the first peak instead of scaling the audible pair");
             constexpr std::size_t compareBytes = warmup * sizeof (float);
+            constexpr std::size_t recoveryStart = frames - warmup;
             require (std::memcmp (monitorLeft.data(), rawLeft.data(), compareBytes) == 0
                      && std::memcmp (monitorRight.data(), rawRight.data(), compareBytes) == 0
-                     && std::memcmp (monitorLeft.end() - warmup, rawLeft.end() - warmup, compareBytes) == 0
-                     && std::memcmp (monitorRight.end() - warmup, rawRight.end() - warmup, compareBytes) == 0,
+                     && std::memcmp (monitorLeft.data() + recoveryStart, rawLeft.data() + recoveryStart, compareBytes) == 0
+                     && std::memcmp (monitorRight.data() + recoveryStart, rawRight.data() + recoveryStart, compareBytes) == 0,
                      "Monitoring changed samples before the overload or after recovery");
 
             auto mono = makeMonitor();
@@ -562,10 +567,13 @@ int main (int argc, char** argv)
         auto monoExpectedControls=nativeControls;
         monoExpectedControls.cabinet.mic[0].stereo=true;
         monoExpectedControls.cabinet.mic[1].stereo=true;
-        dsp::NativeAudioAdapter monoReference;
+        const auto monoReferenceStorage = std::make_unique<dsp::NativeAudioAdapter>();
+        auto& monoReference = *monoReferenceStorage;
         require(monoReference.prepare(48000.f,monoExpectedControls),"Mono reference rate rejected");
         monoReference.processStereo(nativeLeft.data(),nativeLeft.data(),expectedLeft.data(),expectedRight.data(),nativeFrames);
-        KernelAudio monoEngine;monoEngine.controls.publish(nativeControls);
+        const auto monoEngineStorage = std::make_unique<KernelAudio>();
+        auto& monoEngine = *monoEngineStorage;
+        monoEngine.controls.publish(nativeControls);
         monoEngine.mode.store(KernelAudio::Mode::nativePath);monoEngine.routing.store(KernelAudio::Routing::monoLeft);
         monoEngine.gain.store(1.f);monoEngine.enabled.store(true);
         const float* monoSource[]{nativeLeft.data(),nativeRight.data()};
@@ -582,7 +590,8 @@ int main (int argc, char** argv)
         require(preset.createDefaults(catalog).wasOk(),"Native binding defaults failed");
         contracts::PresetDocument routingPreset;
         require(routingPreset.createDefaults(catalog).wasOk(),"Input routing preset fixture failed");
-        KernelAudio routedAudio;
+        const auto routedAudioStorage = std::make_unique<KernelAudio>();
+        auto& routedAudio = *routedAudioStorage;
         require(setInputRouting(routingPreset,routedAudio,KernelAudio::Routing::stereoDual).wasOk()
             &&routingPreset.getValue("selectedMode").toString().getIntValue()==1,"Routing selector did not update document Stereo");
         const auto stereoState=routingPreset.toBytes();
@@ -1001,7 +1010,7 @@ int main (int argc, char** argv)
         object->setProperty ("passed", true);
         object->setProperty ("checks", checks);
         object->setProperty ("modulation_meter_offline_lifecycle_checks", static_cast<int>(modulationMeterLifecycleChecks));
-        object->setProperty ("scope", "Own macOS audio adapter and MIDI/session utilities; no reference-product execution or hardware test");
+        object->setProperty ("scope", "Native audio adapter and MIDI/session behavior with generated audio and MIDI input");
         object->setProperty ("audio_lengths", "1,17,31,32,33,64,127,128,511");
         object->setProperty ("audio_max_error", 0.0);
         object->setProperty ("native_stream_frames", static_cast<juce::int64>(nativeFrames));

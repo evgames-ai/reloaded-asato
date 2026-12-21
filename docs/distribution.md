@@ -1,11 +1,41 @@
-# Build and validate on macOS
+# Build and validate Reloaded Asato
 
 [Português (Brasil)](distribution.pt-BR.md) · [README](../README.md)
 
-Run `bash scripts/build-macos.sh` from the checkout with CMake, Ninja, Python 3.9 or later and the macOS 27.2 SDK. The script obtains the build dependency at its pinned revision and verifies the checkout before use.
+## Windows x64
 
-The workflow uses the [Xcode 27 Apple Silicon runner](https://github.com/actions/runner-images/blob/main/images/macos/xcode-27-arm64-Readme.md) and selects Xcode 27.2. Eight tests cover parameter and preset roundtrip, device output, stream routing, UI, offline WAV rendering, MIDI and custom IRs. The visual test starts from the bundled Default preset and the offline test generates its WAV inputs. The manifest records the 219 presets, 52 model and UI XMLs, and 10 top bar, cabinet and microphone XMLs.
+Windows 11 x64 is the target for the portable download. Extract the complete ZIP and open `Reloaded Standalone.exe` in the `Reloaded Asato` folder. Keep `Resources` beside the executable. Connect the interface, open **Audio and MIDI** if you need to select an input or output, and click **Play** to monitor.
 
-The local script places the ZIP, which contains the ad hoc signed app, and its SHA-256 checksum in `build/asato-macos-arm64/dist/`. GitHub Actions keeps the ZIP, JUnit report and checksum together. Physical audio and MIDI checks and first opening on another Mac remain outside this validation.
+The source build needs the Visual Studio C++ x64 tools, a Windows SDK, CMake 3.25 or later, Ninja and Python 3.9 or later. Run from the repository root.
 
-To prepare a public installer with the standard Finder opening flow, use Developer ID signing and Apple notarization. [Apple's notarization documentation](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution)
+```powershell
+python scripts/build-windows.py
+```
+
+Find `Reloaded-Asato-Windows-x64.zip` and its `.sha256` file in `build/asato-windows-x64/dist/`. In the download folder, compare the hash below with the supplied checksum.
+
+```powershell
+Get-FileHash .\Reloaded-Asato-Windows-x64.zip -Algorithm SHA256
+```
+
+GitHub Actions uses Windows Server 2025 x64 to compile the app and open it from the extracted ZIP with fresh app settings. The package report ties the amplifier and cabinet captures, listening controls and session restore to the archive hash. Windows 11 desktop acceptance and testing with physical devices remain pending. [Windows acceptance criteria](windows-build-plan.md) · [Windows workflow](../.github/workflows/windows.yml)
+
+## macOS ARM64
+
+Use Apple Silicon, macOS 27.2 or later, the macOS 27.2 SDK, CMake 3.25 or later, Ninja and Python 3.9 or later.
+
+```sh
+bash scripts/build-macos.sh
+```
+
+GitHub Actions builds with Xcode 27.2 on Apple Silicon. [macOS workflow](../.github/workflows/macos.yml)
+
+The script writes the ZIP containing the ad hoc signed app and its checksum to `build/asato-macos-arm64/dist/`. Verify the download and extract `Reloaded Standalone.app`.
+
+```sh
+shasum -a 256 -c Reloaded-Asato-macOS-arm64.zip.sha256
+```
+
+## Automated checks
+
+Both builds pin JUCE 9.0.5 to the same revision and verify the unmodified dependency checkout. The eight CTests cover state and preset roundtrip, audio routing and monitoring, the product interface, offline WAV rendering, MIDI and custom IRs. The manifest covers 219 presets, 52 model and interface XMLs, and 10 top bar, cabinet and microphone XMLs. Actions records ZIP checksums and JUnit reports for both platforms. [Release notes and evidence scope](releases/v0.2.0.md)

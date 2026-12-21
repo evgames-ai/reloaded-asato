@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.25)
-project(StandaloneReconstruction VERSION 0.1.0 LANGUAGES C CXX)
+project(StandaloneReconstruction VERSION 0.2.0 LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 if(MSVC)
@@ -141,6 +141,7 @@ endif()
 set(RELOADED_RUNTIME_ROOT "${RECONSTRUCTION_ROOT}" CACHE PATH "Checkout for legacy session migration and fallback resources")
 target_compile_definitions(ReloadedStandalone PRIVATE
     STANDALONE_SOURCE_ROOT="${RELOADED_RUNTIME_ROOT}"
+    RELOADED_APP_VERSION="${PROJECT_VERSION}"
     JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0
     JUCE_PLUGINHOST_VST3=0 JUCE_PLUGINHOST_AU=0 JUCE_PLUGINHOST_VST=0)
 target_link_libraries(ReloadedStandalone PRIVATE RecoveredDsp NativeMidiHost ReloadedInterfaceAssets juce::juce_audio_utils

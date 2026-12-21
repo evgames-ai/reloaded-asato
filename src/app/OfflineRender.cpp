@@ -189,10 +189,11 @@ int main(int argc, char** argv) {
             .withSampleFormat(juce::AudioFormatWriterOptions::SampleFormat::floatingPoint);
         auto writer = wav.createWriterFor(stream, options);
         if (!writer) throw std::runtime_error("Nao foi possivel criar WAV float32");
-        juce::AudioBuffer<float> block(2, 32);
+        constexpr int blockSize = 32;
+        juce::AudioBuffer<float> block(2, blockSize);
         float inputPeak = 0, outputPeak = 0;
-        for (juce::int64 position = 0; position < renderFrames; position += 32) {
-            const int count = static_cast<int>(juce::jmin<juce::int64>(32, renderFrames - position));
+        for (juce::int64 position = 0; position < renderFrames; position += blockSize) {
+            const int count = static_cast<int>(juce::jmin<juce::int64>(blockSize, renderFrames - position));
             block.clear();
             const int readCount=static_cast<int>(juce::jmax<juce::int64>(0,juce::jmin<juce::int64>(count,reader->lengthInSamples-position)));
             if (readCount>0&&!reader->read(&block, 0, readCount, position, true, true)) throw std::runtime_error("Falha ao ler audio");
@@ -232,6 +233,8 @@ int main(int argc, char** argv) {
         details->setProperty("output", destination.getFullPathName());
         details->setProperty("frames", renderFrames);
         details->setProperty("input_frames", reader->lengthInSamples);
+        details->setProperty("input_channels", static_cast<int>(reader->numChannels));
+        details->setProperty("block_frames", blockSize);
         details->setProperty("tail_frames",tailFrames);
         details->setProperty("channels", channels);
         details->setProperty("sample_rate_inner_core", nativePreset?48000.0:reader->sampleRate);

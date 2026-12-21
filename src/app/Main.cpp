@@ -1239,14 +1239,14 @@ private:
             "Continuous controllers, notes and program changes can be mapped from MIDI. Mappings are saved with the session and can be exported.\n\n"
             "The app opens with its output muted. Set up the devices and choose a listening mode to play. "
             "The listening level is independent of the preset. The tuner reads the input while output is muted.\n\n"
-            "The 25 archived 48 kHz audio cases passed the exact comparison. Hardware and the complete visual and gesture review remain in progress.",
+            "See the release notes for the archived audio comparisons. Testing with a physical guitar, audio interface and MIDI controller remains pending.",
             "Reloaded Standalone para Apple Silicon\n\n"
             "Presets, edição de parâmetros e restauração de sessão. Pedais, amplificadores, gabinetes, EQ, delay e reverb nativos. "
             "Importe um impulso WAV no menu do microfone.\n\n"
             "Controles contínuos, notas e trocas de programa aceitam mapeamento MIDI. Os mapeamentos ficam na sessão e podem ser exportados.\n\n"
             "O app abre com a saída muda. Configure os dispositivos e escolha um modo de escuta para tocar. "
             "O nível de escuta é independente do preset. O afinador analisa a entrada com a saída muda.\n\n"
-            "Os 25 casos de áudio arquivados a 48 kHz passaram na comparação exata. Os testes com hardware e a revisão completa de telas e gestos seguem em andamento."),
+            "Consulte as notas da versão para saber quais casos de áudio foram comparados. O ensaio físico com guitarra, interface de áudio e MIDI fica pendente."),
             false);
        #endif
         coverage.applyFontToAllText (uiFont (15.f));
@@ -2106,7 +2106,7 @@ class Application final : public juce::JUCEApplication
 {
 public:
     const juce::String getApplicationName() override { return "Reloaded Standalone"; }
-    const juce::String getApplicationVersion() override { return "0.1.0"; }
+    const juce::String getApplicationVersion() override { return RELOADED_APP_VERSION; }
     // Inspection needs its own window instead of forwarding --ui-smoke to an
     // existing normal instance. Its device and session guards apply locally.
     bool moreThanOneInstanceAllowed() override
