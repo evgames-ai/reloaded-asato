@@ -107,11 +107,16 @@ static void refreshNativeMenu()
 
 static juce::File bundledResources()
 {
+   #if JUCE_WINDOWS
+    return juce::File::getSpecialLocation (juce::File::currentExecutableFile)
+               .getSiblingFile ("Resources/reconstruction");
+   #else
     const auto app = juce::File::getSpecialLocation (juce::File::currentApplicationFile)
                          .getChildFile ("Contents/Resources/reconstruction");
     if (app.isDirectory()) return app;
     return juce::File::getSpecialLocation (juce::File::currentExecutableFile).getParentDirectory()
                .getParentDirectory().getChildFile ("Resources/reconstruction");
+   #endif
 }
 
 static juce::File modelDirectory()

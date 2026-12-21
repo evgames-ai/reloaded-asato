@@ -25,6 +25,7 @@ def check_files(manifest, files):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("resource_tree_or_zip", type=Path)
+    parser.add_argument("--zip-prefix", default="Reloaded Standalone.app/Contents/Resources/reconstruction/")
     args = parser.parse_args()
     manifest_path = Path(__file__).resolve().parents[1] / "resources" / "manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))["files"]
@@ -33,7 +34,7 @@ def main():
         files = {p.relative_to(source).as_posix(): sha256(p.read_bytes()).hexdigest()
                  for p in source.rglob("*.xml") if p.is_file()}
     else:
-        prefix = "Reloaded Standalone.app/Contents/Resources/reconstruction/"
+        prefix = args.zip_prefix.rstrip("/") + "/"
         with ZipFile(source) as archive:
             names = [n for n in archive.namelist() if n.startswith(prefix) and n.endswith(".xml")]
             if len(names) != len(set(names)):

@@ -1,0 +1,31 @@
+name: Asato Windows x64
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: windows-2025
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Build, test and verify the 281 resources
+        run: python scripts/build-windows.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: reloaded-asato-windows-x64
+          path: |
+            build/asato-windows-x64/dist/
+            build/asato-windows-x64/asato-release-ctest.xml
+            build/asato-windows-x64/runtime-test-results.json
+            build/asato-windows-x64/offline-evidence/offline-tests.json
+            build/asato-windows-x64/product-surface-evidence/product-surface-tests.json
+          if-no-files-found: error
+          retention-days: 7

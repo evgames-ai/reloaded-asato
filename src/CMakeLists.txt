@@ -2,6 +2,9 @@ cmake_minimum_required(VERSION 3.25)
 project(StandaloneReconstruction VERSION 0.1.0 LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+if(MSVC)
+    add_compile_options("$<$<COMPILE_LANGUAGE:C,CXX>:/utf-8>")
+endif()
 get_filename_component(RECONSTRUCTION_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/.." ABSOLUTE)
 set(JUCE_DIR "${RECONSTRUCTION_ROOT}/.work/deps/JUCE" CACHE PATH "Existing pinned JUCE checkout")
 add_subdirectory("${JUCE_DIR}" "${CMAKE_BINARY_DIR}/JUCE")
@@ -85,6 +88,8 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
     set_property(SOURCE dsp/mod/mac/RecoveredMacModChorusPreparation.cpp
         dsp/mod/mac/RecoveredMacModChorusLifecycle.cpp APPEND PROPERTY
         COMPILE_OPTIONS -fno-builtin-__exp10f -fno-builtin-tanf)
+elseif(MSVC)
+    target_compile_options(RecoveredDsp PUBLIC /fp:precise)
 endif()
 
 add_library(RecoveredMidiCore STATIC app/midi/core/RecoveredMidiCore.cpp app/midi/learn/RecoveredMidiLearn.cpp)
@@ -235,7 +240,7 @@ add_test(NAME native-product-surface COMMAND NativeProductSurfaceTests
     "${CMAKE_BINARY_DIR}/product-surface-evidence")
 
 enable_testing()
-find_program(RECONSTRUCTION_PYTHON NAMES python3 REQUIRED)
+find_program(RECONSTRUCTION_PYTHON NAMES python3 python REQUIRED)
 add_test(NAME recovered-offline-render COMMAND "${RECONSTRUCTION_PYTHON}"
     "${CMAKE_CURRENT_SOURCE_DIR}/app/verify_offline_render.py"
     "$<TARGET_FILE:RecoveredOfflineRender>" "${CMAKE_BINARY_DIR}/offline-evidence"

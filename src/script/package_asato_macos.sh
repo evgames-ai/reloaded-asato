@@ -43,26 +43,7 @@ cmake -S "$source_dir" -B "$build_dir" -G Ninja \
 cmake --build "$build_dir" --parallel "${CMAKE_BUILD_PARALLEL_LEVEL:-2}" --target ReloadedStandalone \
     RecoveredProductViewTests NativeProductSurfaceTests RecoveredOfflineRender StandaloneRuntimeTests \
     NativeMidiControllerTests NativeAudioAdapterTests NativeIRCacheTests RecoveredStateTests
-tests=(recovered-product-view native-product-surface recovered-offline-render recovered-state-roundtrip
-    standalone-adapter native-midi-controller native-host-stream native-custom-ir-files)
-test_pattern="$(IFS='|'; printf '%s' "${tests[*]}")"
-junit="$build_dir/asato-release-ctest.xml"
-ctest --test-dir "$build_dir" --no-tests=error --output-on-failure --output-junit "$junit" \
-    -R "^($test_pattern)$"
-python3 - "$junit" "${tests[@]}" <<'PY'
-from collections import Counter
-from xml.etree import ElementTree
-import sys
-
-cases = list(ElementTree.parse(sys.argv[1]).iter("testcase"))
-expected = Counter(sys.argv[2:])
-actual = Counter(case.get("name") for case in cases)
-if actual != expected or any(case.get("status", "run") != "run"
-                             or {child.tag for child in case} & {"failure", "error", "skipped"}
-                             for case in cases):
-    raise SystemExit(f"Release tests incomplete or failed. Expected {dict(expected)}, reported {dict(actual)}.")
-print(f"All {len(cases)} release tests passed.")
-PY
+python3 "$script_dir/run_asato_release_tests.py" "$build_dir"
 
 app="$build_dir/ReloadedStandalone_artefacts/Release/Reloaded Standalone.app"
 executable="$app/Contents/MacOS/Reloaded Standalone"
