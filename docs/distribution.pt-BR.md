@@ -18,7 +18,7 @@ O ZIP `Reloaded-Asato-Windows-x64.zip` e o arquivo `.sha256` ficam em `build/asa
 Get-FileHash .\Reloaded-Asato-Windows-x64.zip -Algorithm SHA256
 ```
 
-O GitHub Actions usa Windows Server 2025 x64 para compilar e abrir o app extraído do ZIP com configurações novas do aplicativo. O relatório do pacote vincula as imagens de amplificador e gabinete, os controles de monitoração e a restauração da sessão ao hash do ZIP. Ficam pendentes o aceite no desktop do Windows 11 e o ensaio com dispositivos físicos. [Critérios de aceite do Windows](windows-build-plan.pt-BR.md) · [Workflow Windows](../.github/workflows/windows.yml)
+O GitHub Actions usa Windows Server 2025 x64 para compilar e abrir o app extraído do ZIP com configurações novas do aplicativo. O relatório do pacote vincula as imagens de amplificador e gabinete, os controles de monitoração e a restauração da sessão ao hash do ZIP. Ficam pendentes o aceite no desktop do Windows 11 e o ensaio com dispositivos físicos. [Workflow Windows](../.github/workflows/windows.yml)
 
 ## macOS ARM64
 

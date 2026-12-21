@@ -32,8 +32,10 @@ Os três ícones selecionam Clean, Crunch e Lead. O gabinete pode acompanhar o a
 
 ## Compilar a partir do código-fonte
 
-- **Windows x64** · Execute `python scripts/build-windows.py` com as ferramentas Visual C++ x64 do Visual Studio, um SDK do Windows, CMake, Ninja e Python.
-- **macOS ARM64** · Execute `bash scripts/build-macos.sh` em Apple Silicon com o SDK do macOS 27.2, CMake, Ninja e Python.
+- **Windows x64** · Execute `python scripts/build-windows.py` com as ferramentas Visual C++ x64 do Visual Studio e um SDK do Windows. O ZIP e o checksum ficam em `build/asato-windows-x64/dist/`.
+- **macOS ARM64** · Execute `bash scripts/build-macos.sh` em Apple Silicon com o SDK do macOS 27.2. O ZIP e o checksum ficam em `build/asato-macos-arm64/dist/`.
+
+Instale CMake 3.25 ou posterior, Ninja e Python 3.9 ou posterior para qualquer uma das builds.
 
 Os dois workflows do GitHub Actions compilam em Release, exigem oito CTests e conferem os **281 XMLs**, incluindo **219 presets**, no checkout e no pacote. O workflow Windows também abre o app extraído e verifica Tocar, Silenciar e restauração da sessão com áudio sintético. [Compilação e validação](docs/distribution.pt-BR.md) · [Notas da v0.2.0 e escopo dos testes](docs/releases/v0.2.0.pt-BR.md)
 

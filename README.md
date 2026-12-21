@@ -32,8 +32,10 @@ The three amp icons select Clean, Crunch and Lead. The cabinet can follow the se
 
 ## Build from source
 
-- **Windows x64** · Run `python scripts/build-windows.py` with the Visual Studio C++ x64 tools, a Windows SDK, CMake, Ninja and Python.
-- **macOS ARM64** · Run `bash scripts/build-macos.sh` on Apple Silicon with the macOS 27.2 SDK, CMake, Ninja and Python.
+- **Windows x64** · Run `python scripts/build-windows.py` with the Visual Studio C++ x64 tools and a Windows SDK. The ZIP and checksum are written to `build/asato-windows-x64/dist/`.
+- **macOS ARM64** · Run `bash scripts/build-macos.sh` on Apple Silicon with the macOS 27.2 SDK. The ZIP and checksum are written to `build/asato-macos-arm64/dist/`.
+
+Install CMake 3.25 or later, Ninja and Python 3.9 or later for either build.
 
 Both GitHub Actions workflows build Release, require eight CTests and verify the **281 XML files**, including **219 presets**, in the checkout and the package. The Windows workflow also opens the extracted app and exercises Play, Mute and session restore with synthetic audio. [Build and validation](docs/distribution.md) · [v0.2.0 release notes and test scope](docs/releases/v0.2.0.md)
 
