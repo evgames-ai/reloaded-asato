@@ -15,6 +15,7 @@
 #endif
 #if defined(RELOADED_UI_SMOKE_FLOWS)
  #include "UiSmokeFlow.h"
+ #include "PackageSmokeAudio.h"
 #endif
 #include <cstdlib>
 #include <cstdio>
@@ -58,6 +59,15 @@ static void requestAudioInputAccess (std::function<void (bool)> completion)
 static bool isUiSmokeTest()
 {
     return juce::JUCEApplicationBase::getCommandLineParameterArray().contains ("--ui-smoke");
+}
+
+static bool usesSyntheticAudio()
+{
+   #if defined(RELOADED_UI_SMOKE_FLOWS)
+    return isPackageAudioValidation();
+   #else
+    return false;
+   #endif
 }
 
 static juce::File uiSmokeDataDirectory()
@@ -864,7 +874,8 @@ public:
         coverage.setScrollbarsShown (true);
         const auto names = tabLabels();
         juce::Component* pages[] { product.get(), parameters.get(), &utilitiesViewport, &midiMappingsViewport,
-            isUiSmokeTest() ? static_cast<juce::Component*> (&deviceFreeSelector) : &deviceSettingsPage, &coverage };
+            isUiSmokeTest() && ! usesSyntheticAudio()
+                ? static_cast<juce::Component*> (&deviceFreeSelector) : &deviceSettingsPage, &coverage };
         for (int i = 0; i < names.size(); ++i)
             tabs.addTab (names[i], reloadedChromeLook::panel(), pages[i], false);
         tabs.setOutline(0);tabs.setIndent(0);
@@ -885,9 +896,10 @@ public:
         midiMappings->setEnabled(!midiController->isReadOnly());
         midiMappings->refresh();midiMappings->beginNew();
         midi.setEventCallback([this]{drainMidiEvents();});
+        if (!isUiSmokeTest() || usesSyntheticAudio())
+            devices.addAudioCallback (&audio);
         if (!isUiSmokeTest())
         {
-            devices.addAudioCallback (&audio);
             devices.addMidiInputDeviceCallback ({}, &midi);
             midiDeviceChanges = juce::MidiDeviceListConnection::make([this] { reconnectMidiInputs(); });
         }
@@ -909,9 +921,9 @@ public:
         audio.enabled.store (false);
         if (!isUiSmokeTest()) devices.removeMidiInputDeviceCallback ({}, &midi);
         midi.stopNotifications();
-        if (!isUiSmokeTest()) devices.removeAudioCallback (&audio);
+        if (!isUiSmokeTest() || usesSyntheticAudio()) devices.removeAudioCallback (&audio);
         saveSession (false);
-        if (!isUiSmokeTest()) devices.closeAudioDevice();
+        if (!isUiSmokeTest() || usesSyntheticAudio()) devices.closeAudioDevice();
         tabs.clearTabs();
         engineMode.setLookAndFeel (nullptr);
         listenToggle.setLookAndFeel (nullptr);
@@ -994,7 +1006,7 @@ private:
     {
         const auto selectDevices = uiText ("Connect your interface and choose an input and output here.",
                                            "Conecte sua interface e escolha a entrada e a saída aqui.");
-        if (isUiSmokeTest())
+        if (isUiSmokeTest() && ! usesSyntheticAudio())
         {
             showListeningSetup (selectDevices);
             return;
@@ -1007,7 +1019,7 @@ private:
             showListeningSetup (selectDevices);
             return;
         }
-        if (! permissionGranted && ! canAccessAudioInput())
+        if (! permissionGranted && ! usesSyntheticAudio() && ! canAccessAudioInput())
         {
             listenToggle.setEnabled (false);
             juce::Component::SafePointer<MainComponent> safe (this);
@@ -1080,7 +1092,11 @@ private:
     UtilityLookAndFeel reloadedChrome;
     ParameterCatalog catalog;
     PresetDocument document;
+   #if defined(RELOADED_UI_SMOKE_FLOWS)
+    PackageSmokeDeviceManager devices { usesSyntheticAudio() };
+   #else
     juce::AudioDeviceManager devices;
+   #endif
     KernelAudio audio;
     NativeIRCache impulseCache;
     MidiCapture midi;
@@ -1118,12 +1134,13 @@ private:
     bool parameterValidationStatusActive = false;
    #if defined(RELOADED_UI_SMOKE_FLOWS)
     std::unique_ptr<UiSmokeFlow> smokeFlow;
+    float syntheticSmokePeak = 0.0f;
    #endif
 
     static juce::File presetRoot()
     {
        #if defined(RELOADED_UI_SMOKE_FLOWS)
-        if(uiSmokeFlowMode().isNotEmpty()&&!isPackagePreview())return uiSmokeDataDirectory().getChildFile("presets");
+        if(uiSmokeFlowMode().isNotEmpty()&&!useBundledSmokePresets())return uiSmokeDataDirectory().getChildFile("presets");
        #endif
         const auto bundled = bundledResources().getChildFile ("presets");
         return bundled.isDirectory() ? bundled : projectRoot().getChildFile (
@@ -1233,7 +1250,7 @@ private:
             false);
        #endif
         coverage.applyFontToAllText (uiFont (15.f));
-        if (! isUiSmokeTest())
+        if (! isUiSmokeTest() || usesSyntheticAudio())
         {
             // JUCE snapshots the translated labels when it creates this view.
             // Keep the existing AudioDeviceManager and its active stream.
@@ -1473,6 +1490,18 @@ private:
             const auto error = restoreAudioDevices (devices, audioXml.get());
             if (error.isNotEmpty()) lastStatus = uiText ("Audio: ", "Áudio: ") + error;
         }
+       #if defined(RELOADED_UI_SMOKE_FLOWS)
+        else if (usesSyntheticAudio())
+        {
+            juce::AudioDeviceManager::AudioDeviceSetup setup;
+            setup.inputDeviceName = PackageSmokeDevice::deviceName;
+            setup.outputDeviceName = PackageSmokeDevice::deviceName;
+            setup.sampleRate = PackageSmokeDevice::sampleRate;
+            setup.bufferSize = PackageSmokeDevice::blockSize;
+            const auto error = devices.initialise (1, 2, nullptr, false, {}, &setup);
+            if (error.isNotEmpty()) lastStatus = error;
+        }
+       #endif
         else if (lastStatus.isEmpty())
             lastStatus = uiText ("Visual inspection. Audio devices are closed.", "Inspeção visual: nenhum dispositivo de áudio aberto.");
         if (parameters != nullptr) parameters->refresh();
@@ -1713,6 +1742,85 @@ private:
             return juce::Result::fail("MIDI route ID/type/target/CC/channel differs");
         return midiController->validateForm(row);
     }
+    void addPackageAudioSmokeChecks (const juce::File& data)
+    {
+        const auto ok = [] { return juce::Result::ok(); };
+        const auto savedPreset = data.getChildFile ("expected-package-preset.state");
+        if (uiSmokeFlowMode() == "package-restore")
+        {
+            smokeFlow->add ("restore", ok, [this, savedPreset]
+            {
+                contracts::PresetDocument expected;
+                const auto loaded = expected.load (savedPreset);
+                if (loaded.failed()) return loaded;
+                return UiSmokeFlow::expect (isPortuguese() && !audio.enabled.load()
+                    && document.tree().isEquivalentTo (expected.tree()),
+                    "The saved language or preset did not restore with monitoring muted");
+            });
+            return;
+        }
+
+        const auto defaultName = document.getName();
+        smokeFlow->add ("bundled-default", ok, [this]
+        {
+            return UiSmokeFlow::expect (document.getName() == "Default" && !isPortuguese()
+                && presetFiles.size() == 219u && presetRoot() == bundledResources().getChildFile ("presets"),
+                "The packaged Default preset, 219 presets and English must be available");
+        });
+        smokeFlow->add ("devices", [this] { return UiSmokeFlow::click (product->uiSmokeButton ("tool", 2)); },
+            [this]
+            {
+                const auto setup = devices.getAudioDeviceSetup();
+                return UiSmokeFlow::expect (tabs.getCurrentTabIndex() == 4 && selector != nullptr
+                    && setup.inputDeviceName == PackageSmokeDevice::deviceName
+                    && setup.outputDeviceName == PackageSmokeDevice::deviceName,
+                    "Audio and MIDI did not show the selected synthetic device");
+            });
+        smokeFlow->add ("back-to-instrument", [this] { return UiSmokeFlow::click (&backToProduct); },
+            [this] { return UiSmokeFlow::expect (tabs.getCurrentTabIndex() == 0, "Instrument page did not return"); },
+            false);
+        smokeFlow->add ("play", [this] { return UiSmokeFlow::click (&listenToggle); }, [this]
+        {
+            auto* device = dynamic_cast<PackageSmokeDevice*> (devices.getCurrentAudioDevice());
+            syntheticSmokePeak = device->measureOutput();
+            return UiSmokeFlow::expect (audio.enabled.load() && audio.nativePathSupported.load()
+                && audio.nonFiniteOutputSamples.load() == 0 && std::isfinite (syntheticSmokePeak)
+                && syntheticSmokePeak > 0.0f && syntheticSmokePeak <= 1.0f,
+                "Play did not render finite, audible synthetic input through the monitoring callback");
+        });
+        smokeFlow->add ("mute", [this] { return UiSmokeFlow::click (&listenToggle); }, [this]
+        {
+            auto* device = dynamic_cast<PackageSmokeDevice*> (devices.getCurrentAudioDevice());
+            syntheticSmokePeak = device->measureOutput();
+            return UiSmokeFlow::expect (!audio.enabled.load() && syntheticSmokePeak == 0.0f,
+                "Mute did not silence the monitoring callback");
+        });
+        smokeFlow->add ("preset-at-150-percent", [this]
+        {
+            juce::Desktop::getInstance().setGlobalScaleFactor (1.5f);
+            return UiSmokeFlow::click (product->uiSmokeButton ("next"));
+        }, [this, defaultName]
+        {
+            const auto* next = product->uiSmokeButton ("next");
+            return UiSmokeFlow::expect (document.getName() != defaultName && next != nullptr
+                && juce::Desktop::getInstance().getGlobalScaleFactor() == 1.5f
+                && product->getLocalBounds().contains (product->getLocalArea (next, next->getLocalBounds())),
+                "Preset navigation or the next button layout failed at 150% client scale");
+        });
+        smokeFlow->add ("portuguese", [this]
+        {
+            juce::Desktop::getInstance().setGlobalScaleFactor (1.0f);
+            return UiSmokeFlow::click (product->uiSmokeButton ("language", 1));
+        }, [] { return UiSmokeFlow::expect (isPortuguese(), "The PT language button did not take effect"); });
+        smokeFlow->add ("save-session", [this] { return UiSmokeFlow::click (product->uiSmokeButton ("session")); },
+            [this, savedPreset]
+            {
+                if (!sessionFile().existsAsFile() || savedPreset.exists() || savedPreset.isSymbolicLink())
+                    return juce::Result::fail ("The isolated session could not be saved");
+                return document.save (savedPreset);
+            }, false);
+    }
+
     void createUiSmokeFlow()
     {
         const auto data=uiSmokeDataDirectory();
@@ -1729,6 +1837,13 @@ private:
             state->setProperty("dirty",dirty);
             state->setProperty("device_open",devices.getCurrentAudioDevice()!=nullptr);
             state->setProperty("audio_enabled",audio.enabled.load());
+            if (usesSyntheticAudio())
+            {
+                state->setProperty ("synthetic_audio_peak", syntheticSmokePeak);
+                state->setProperty ("monitor_sample_rate", PackageSmokeDevice::sampleRate);
+                state->setProperty ("monitor_block_size", PackageSmokeDevice::blockSize);
+                state->setProperty ("client_scale", juce::Desktop::getInstance().getGlobalScaleFactor());
+            }
             state->setProperty("midi_route_count",midiController->map().numRoutes());
             state->setProperty("midi_learning",midiController->isLearning());
             state->setProperty("midi_editor",midiMappings->uiSmokeState());
@@ -1741,6 +1856,11 @@ private:
         auto section=[this](const juce::String& expected){
             return UiSmokeFlow::expect(tabs.getCurrentTabIndex()==0&&product->view.currentSection()==expected,"Unexpected section: "+product->view.currentSection());
         };
+        if (isPackageAudioValidation())
+        {
+            addPackageAudioSmokeChecks (data);
+            return;
+        }
         if(isPackagePreview()){
             const juce::StringArray amps{"clean","crunch","lead"};
             const auto amp=amps[juce::jlimit(0,2,document.getValue("selectedAmp").toString().getIntValue())];
@@ -1970,7 +2090,12 @@ private:
                                   +juce::String(audio.nativePathSupported.load()?1:0)+":"+description;
         if (nativeSignature!=lastNativeSignature) {lastNativeSignature=nativeSignature;updateNativeStatus();}
        #if defined(RELOADED_UI_SMOKE_FLOWS)
-        if(smokeFlow)smokeFlow->advance(*this,!audio.enabled.load()&&device==nullptr&&engineMode.getSelectedId()==1);
+        if (smokeFlow)
+        {
+            const auto safe = usesSyntheticAudio() ? dynamic_cast<PackageSmokeDevice*> (device) != nullptr
+                : !audio.enabled.load() && device == nullptr && engineMode.getSelectedId() == 1;
+            smokeFlow->advance (*this, safe);
+        }
        #endif
     }
 };
@@ -1993,7 +2118,7 @@ public:
         auto inspection = validateUiSmokeDataDirectory();
        #if defined(RELOADED_UI_SMOKE_FLOWS)
         if(inspection.wasOk())inspection=validateUiSmokeFlowOptions(isUiSmokeTest(),uiSmokeDataDirectory());
-        if(inspection.wasOk()&&uiSmokeFlowMode().isNotEmpty()&&!isPackagePreview()){
+        if(inspection.wasOk()&&uiSmokeFlowMode().isNotEmpty()&&!useBundledSmokePresets()){
             ParameterCatalog flowCatalog;
             inspection=flowCatalog.load(modelDirectory());
             if(inspection.wasOk())
@@ -2015,7 +2140,7 @@ public:
        #if defined(RELOADED_UI_SMOKE_FLOWS)
         // The existing scenario has Portuguese assertions. Normal launches
         // and the native bilingual test use the persisted preference.
-        if (uiSmokeFlowMode().isNotEmpty() && !isPackagePreview()) language = UiLanguage::portuguese;
+        if (uiSmokeFlowMode().isNotEmpty() && !useBundledSmokePresets()) language = UiLanguage::portuguese;
        #endif
         setUiLanguage (language);
         refreshNativeMenu();

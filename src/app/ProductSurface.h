@@ -97,6 +97,13 @@ public:
 
     std::function<void(UiLanguage)> onLanguageRequested;
 
+   #if defined(RELOADED_UI_SMOKE_FLOWS)
+    juce::Button* uiSmokeButton (UiLanguage language) noexcept
+    {
+        return language == UiLanguage::english ? &english : &portuguese;
+    }
+   #endif
+
     void refreshLanguage()
     {
         english.refreshLanguage();
@@ -642,6 +649,7 @@ public:
         if(action=="previous")return &previous;
         if(action=="next")return &next;
         if(action=="session")return &saveSession;
+        if(action=="language")return languageSelector.uiSmokeButton(index==0?UiLanguage::english:UiLanguage::portuguese);
         return nullptr;
     }
    #endif

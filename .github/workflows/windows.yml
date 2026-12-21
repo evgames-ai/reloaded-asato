@@ -36,6 +36,7 @@ jobs:
           path: |
             build/asato-windows-x64/dist/Asato-Windows-*.png
             build/asato-windows-x64/dist/windows-preview.json
+            build/asato-windows-x64/dist/windows-smoke.json
             build/asato-windows-x64/asato-release-ctest.xml
             build/asato-windows-x64/runtime-test-results.json
           if-no-files-found: ignore

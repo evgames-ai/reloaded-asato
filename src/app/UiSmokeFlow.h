@@ -19,13 +19,24 @@ inline bool isPackagePreview()
     return uiSmokeFlowMode()=="package-preview";
 }
 
+inline bool isPackageAudioValidation()
+{
+    const auto mode=uiSmokeFlowMode();
+    return mode=="package-audio"||mode=="package-restore";
+}
+
+inline bool useBundledSmokePresets()
+{
+    return isPackagePreview()||isPackageAudioValidation();
+}
+
 inline juce::Result validateUiSmokeFlowOptions(bool smoke,const juce::File& data)
 {
     const auto args=juce::JUCEApplicationBase::getCommandLineParameterArray();
     int count=0;for(const auto& arg:args)if(arg=="--ui-smoke-flow")++count;
     if(count==0)return juce::Result::ok();
     const auto mode=uiSmokeFlowMode();
-    if(count!=1||!smoke||data==juce::File{}||(mode!="exercise"&&mode!="restore"&&!isPackagePreview())
+    if(count!=1||!smoke||data==juce::File{}||(mode!="exercise"&&mode!="restore"&&!useBundledSmokePresets())
        ||args.contains("--preset")||args.contains("--section"))
         return juce::Result::fail("UI flow requires --ui-smoke, one private data directory, a supported flow, and no preset/section override.");
     if(data.getChildFile("flow-"+mode+".json").exists())
@@ -85,10 +96,10 @@ public:
         button->triggerClick();
         return juce::Result::ok();
     }
-    void advance(juce::Component& root,bool devicesClosed)
+    void advance(juce::Component& root,bool safeAudioEnvironment)
     {
         if(done)return;
-        if(!devicesClosed){finish(false,"Smoke device/output invariant failed");return;}
+        if(!safeAudioEnvironment){finish(false,"Smoke device/output invariant failed");return;}
         if(position==steps.size()){finish(true,{});return;}
         auto& step=steps[position];
         if(!pending){
