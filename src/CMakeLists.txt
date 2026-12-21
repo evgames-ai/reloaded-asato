@@ -59,7 +59,8 @@ add_library(RecoveredDsp STATIC dsp/RecoveredGain.cpp dsp/RecoveredRingDelay.cpp
     dsp/timefx/tape/tap/RecoveredTapEstimator.cpp dsp/timefx/tape/tap/RecoveredTapMath.cpp dsp/timefx/tape/tap/RecoveredGuiTap.cpp
     dsp/timefx/late/RecoveredLatePrimitives.cpp dsp/timefx/late/RecoveredLateNetworkA.cpp
     dsp/timefx/late/RecoveredLateNetworkB.cpp dsp/timefx/late/RecoveredLatePreparation.cpp
-    dsp/timefx/late/RecoveredReverbProcessing.cpp dsp/timefx/late/RecoveredReverbControls.cpp
+    dsp/timefx/late/RecoveredReverbProcessing.cpp dsp/timefx/late/RecoveredReverbProfiles.cpp
+    dsp/timefx/late/RecoveredReverbControls.cpp
     dsp/timefx/late/RecoveredReverb.cpp)
 target_include_directories(RecoveredDsp PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/dsp" "${CMAKE_CURRENT_SOURCE_DIR}")
 if(APPLE AND CMAKE_SYSTEM_PROCESSOR MATCHES "^(arm64|aarch64)$")
@@ -1652,7 +1653,6 @@ if(APPLE AND CMAKE_OSX_ARCHITECTURES STREQUAL "arm64")
         dsp/mac_room_v1/Room.cpp
         dsp/mac_room_v1/StockRoom.cpp
         dsp/mac_room_v1/Wave.cpp
-        dsp/timefx/late/RecoveredReverbProfiles.cpp
         dsp/timefx/late/mac/RecoveredMacReverbAMix.cpp
         dsp/timefx/late/mac/RecoveredMacReverbArithmetic.cpp
         dsp/timefx/late/mac/RecoveredMacReverbBInput.cpp
