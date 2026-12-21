@@ -17,7 +17,7 @@ struct Entry
 };
 
 // Message/worker-thread catalog, with no audio-thread or concurrent access.
-// New keys use originalPresetPathKeyUtf8(full POSIX path), including its raw
+// New keys use originalPresetPathKeyUtf8(full native path), including its raw
 // 64 bits. Existing saved keys survive factoryRoot relocation through the
 // explicit "bundle:<relative/path>" identity. No name-based reassociation of
 // imported Windows keys is performed.
@@ -28,7 +28,7 @@ public:
 
     // The default invalid tree creates a new catalog. A supplied tree must be
     // midiPresetCatalog version1. Owned child type "preset": key (signed
-    // decimal64 string), location (bundle-relative or full POSIX), label.
+    // decimal64 string), location (bundle-relative or full native path), label.
     // Unknown fields/children are retained in copies; failures are atomic.
     juce::Result configure (juce::File factoryRoot, juce::ValueTree savedCatalog = {});
 

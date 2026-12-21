@@ -17,14 +17,37 @@ int main(int argc,char** argv){try{
     contracts::ParameterCatalog catalog;ok(catalog.load(root.getChildFile("models")),"catalog");
     contracts::PresetDocument doc;ok(doc.load(root.getChildFile("presets/Default.xml")),"source preset");
     ok(doc.setValue("/parameters:inputGain",-12.),"alpha value");const auto alpha=fixtures.getChildFile("Alpha.xml");ok(doc.save(alpha),"alpha fixture");
-    ok(doc.setValue("/parameters:inputGain",12.),"beta value");const auto beta=fixtures.getChildFile("Beta.xml");ok(doc.save(beta),"beta fixture");
+    ok(doc.setValue("/parameters:inputGain",12.),"beta value");const auto beta=fixtures.getChildFile("Bank/Beta.xml");
+    ok(beta.getParentDirectory().createDirectory(),"nested preset directory");ok(doc.save(beta),"beta fixture");
     ok(doc.load(alpha),"restore alpha");const auto initial=doc.toBytes();
     using Route=NativeMidiController::Route;
     auto route=[](juce::String type,juce::String target,int number=74,int second=75,juce::var value={}){Route r;r.type=type;r.target=target;r.data1=number;r.data2=second;r.value=value;return r;};
     NativeMidiController control(catalog,doc);ok(control.initialize(fixtures,{alpha,beta}),"initialize");control.loadedFile(alpha);
     auto add=[&](const Route& row){std::uint32_t id=0;ok(control.map().nextUnusedRoutingID(1,id),"new id");ok(control.map().appendRoute(id,row),"append route");control.rebuild();return control.map().numRoutes()-1;};
     auto send=[&](std::initializer_list<std::uint8_t> bytes,double ms=1000.){return control.process(bytes.begin(),bytes.size(),ms);};
-    const auto alphaKey=*control.presets().keyForFile(alpha),betaKey=*control.presets().keyForFile(beta);
+    const auto alphaKeyForFile=control.presets().keyForFile(alpha),betaKeyForFile=control.presets().keyForFile(beta);
+    require(alphaKeyForFile.has_value()&&betaKeyForFile.has_value(),"native preset catalog keys missing");
+    const auto alphaKey=*alphaKeyForFile,betaKey=*betaKeyForFile;
+    require(!control.isReadOnly()&&control.presets().find(betaKey)->location=="bundle:Bank/Beta.xml",
+        "native preset catalog must use portable nested paths");
+#if JUCE_WINDOWS
+    const auto catalogState=control.presets().toTree();
+    for (const auto* location : {R"(bundle:Bank\..\Beta.xml)", "bundle:Bank/.. /Beta.xml",
+                                  "bundle:C:/Beta.xml", "C:Beta.xml", "/Beta.xml"})
+    {
+        auto invalid=catalogState.createCopy();
+        invalid.getChild(1).setProperty("location",location,nullptr);
+        midiHost::PresetLibrary library;
+        require(library.configure(fixtures,invalid).failed(),"nonportable or incomplete Windows path accepted");
+    }
+    const auto external=fixtures.getSiblingFile(fixtures.getFileName()+"-external.xml");
+    ok(doc.save(external),"external native path fixture");
+    midiHost::PresetLibrary externalLibrary;
+    ok(externalLibrary.configure(fixtures),"external native path catalog");
+    ok(externalLibrary.reconcile({external}),"register external native path");
+    ok(externalLibrary.configure(fixtures,externalLibrary.toTree()),"restore full Windows external path");
+    require(externalLibrary.keyForFile(external).has_value(),"external native path key missing after restore");
+#endif
     add(route("cc_absolute","inputGain"));auto event=send({0xb0,74,127});
     require(event.dispatch.handled&&event.parametersChanged==1&&event.editedAfterLastPreset,"parameter event and dirty");
     require(doc.getValue("/parameters:inputGain").toString().getDoubleValue()==24.,"parameter physical mapping");
@@ -231,6 +254,6 @@ int main(int argc,char** argv){try{
     ok(explicitLaunch.initialize(fixtures,{alpha,beta},betaState,{},alpha),"explicit preset overrides old session key");
     require(explicitLaunch.stateForSave().getProperty("currentPresetKey").toString()==NativeMidiController::keyText(alphaKey),"old MIDI session overrode explicit preset");
     auto* report=new juce::DynamicObject();report->setProperty("passed",true);report->setProperty("checks",int(checks));report->setProperty("devices_opened",false);
-    report->setProperty("scope","Native controller: qualified dispatcher/mappings/learner plus explicit Mac preset, persistence and tap policy. No hardware MIDI or full Windows host execution.");
+    report->setProperty("scope","Native MIDI dispatcher, learn, mapping, presets, session and tap behavior with synthetic messages.");
     const auto json=juce::JSON::toString(juce::var(report),true);require(evidence.getChildFile("report.json").replaceWithText(json+"\n"),"write report");std::cout<<json<<'\n';return 0;
 }catch(const std::exception& e){std::cerr<<"Native MIDI controller: "<<e.what()<<'\n';return 1;}}

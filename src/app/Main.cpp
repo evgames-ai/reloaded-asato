@@ -1753,7 +1753,7 @@ private:
                 contracts::PresetDocument expected;
                 const auto loaded = expected.load (savedPreset);
                 if (loaded.failed()) return loaded;
-                return UiSmokeFlow::expect (isPortuguese() && !audio.enabled.load()
+                return UiSmokeFlow::expect (isPortuguese() && !audio.enabled.load() && !midiController->isReadOnly()
                     && document.tree().isEquivalentTo (expected.tree()),
                     "The saved language or preset did not restore with monitoring muted");
             });
@@ -1764,8 +1764,9 @@ private:
         smokeFlow->add ("bundled-default", ok, [this]
         {
             return UiSmokeFlow::expect (document.getName() == "Default" && !isPortuguese()
-                && presetFiles.size() == 219u && presetRoot() == bundledResources().getChildFile ("presets"),
-                "The packaged Default preset, 219 presets and English must be available");
+                && presetFiles.size() == 219u && presetRoot() == bundledResources().getChildFile ("presets")
+                && !midiController->isReadOnly() && midiController->presets().entries().size() == presetFiles.size(),
+                "The packaged Default preset, writable MIDI catalog, 219 presets and English must be available");
         });
         smokeFlow->add ("devices", [this] { return UiSmokeFlow::click (product->uiSmokeButton ("tool", 2)); },
             [this]
@@ -1845,6 +1846,7 @@ private:
                 state->setProperty ("client_scale", juce::Desktop::getInstance().getGlobalScaleFactor());
             }
             state->setProperty("midi_route_count",midiController->map().numRoutes());
+            state->setProperty("midi_read_only",midiController->isReadOnly());
             state->setProperty("midi_learning",midiController->isLearning());
             state->setProperty("midi_editor",midiMappings->uiSmokeState());
             juce::MemoryOutputStream midiBytes;midiController->stateForSave().writeToStream(midiBytes);
@@ -1867,7 +1869,7 @@ private:
             smokeFlow->add("amplifier",[this]{return UiSmokeFlow::click(product->uiSmokeButton("family",1));},
                 [this,section,amp]{
                     if(presetFiles.size()!=219u||presetRoot()!=bundledResources().getChildFile("presets")
-                        ||document.getName()!="Default")
+                        ||document.getName()!="Default"||midiController->isReadOnly())
                         return juce::Result::fail("Package preview did not load the bundled Default preset and library");
                     return section(amp);
                 });

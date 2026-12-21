@@ -2,6 +2,7 @@
 #include "../storage/RecoveredPresetKey.hpp"
 #include <algorithm>
 #include <cstring>
+#include <filesystem>
 #include <limits>
 #include <map>
 #include <set>
@@ -53,12 +54,38 @@ juce::String keyText (std::uint64_t key)
     return juce::String (signedValue);
 }
 
+bool isFullNativePath (const juce::String& path)
+{
+   #if JUCE_WINDOWS
+    return std::filesystem::path (path.toWideCharPointer()).is_absolute();
+   #else
+    return path.startsWithChar ('/');
+   #endif
+}
+
+juce::String pathIndexKey (const juce::String& path)
+{
+   #if JUCE_WINDOWS
+    return path.toLowerCase();
+   #else
+    return path;
+   #endif
+}
+
 bool relativeIdentity (const juce::String& text)
 {
     if (text.isEmpty() || text.startsWithChar ('/') || text.endsWithChar ('/') || text.contains ("//")) return false;
+   #if JUCE_WINDOWS
+    if (text.containsAnyOf ("\\:")) return false;
+   #endif
     const auto parts = juce::StringArray::fromTokens (text, "/", "");
     for (const auto& part : parts)
+    {
         if (part.isEmpty() || part == "." || part == "..") return false;
+       #if JUCE_WINDOWS
+        if (part.endsWithChar ('.') || part.endsWithChar (' ')) return false;
+       #endif
+    }
     return true;
 }
 
@@ -83,14 +110,14 @@ struct Index
     {
         if (! keys.emplace (entry.key, index).second) return juce::Result::fail ("Duplicate preset key or key collision");
         if (! locations.emplace (entry.location, index).second) return juce::Result::fail ("Duplicate preset location");
-        if (! paths.emplace (entry.file.getFullPathName(), index).second) return juce::Result::fail ("Duplicate resolved preset path");
+        if (! paths.emplace (pathIndexKey (entry.file.getFullPathName()), index).second) return juce::Result::fail ("Duplicate resolved preset path");
         return juce::Result::ok();
     }
 
     std::optional<std::size_t> matching (const juce::String& location, const juce::File& file) const
     {
         if (const auto found = locations.find (location); found != locations.end()) return found->second;
-        if (const auto found = paths.find (file.getFullPathName()); found != paths.end()) return found->second;
+        if (const auto found = paths.find (pathIndexKey (file.getFullPathName())); found != paths.end()) return found->second;
         return std::nullopt;
     }
 };
@@ -106,7 +133,7 @@ juce::Result PresetLibrary::resolve (const juce::File& root, const juce::String&
     }
     else
     {
-        if (! location.startsWithChar ('/')) return juce::Result::fail ("External preset location must be a full POSIX path");
+        if (! isFullNativePath (location)) return juce::Result::fail ("External preset location must be a full native path");
         file = juce::File (location);
     }
     if (file.getFullPathName().isEmpty()) return juce::Result::fail ("Empty preset path");
@@ -117,10 +144,11 @@ juce::String PresetLibrary::locationFor (const juce::File& file) const
 {
     const auto path = file.getFullPathName();
     auto prefix = factoryDirectory.getFullPathName();
-    if (! prefix.endsWithChar ('/')) prefix += '/';
-    if (path.startsWith (prefix))
+    const auto separator = juce::File::getSeparatorChar();
+    if (! prefix.endsWithChar (separator)) prefix += separator;
+    if (pathIndexKey (path).startsWith (pathIndexKey (prefix)))
     {
-        const auto relative = path.substring (prefix.length());
+        const auto relative = path.substring (prefix.length()).replaceCharacter (separator, '/');
         if (relativeIdentity (relative)) return "bundle:" + relative;
     }
     return path;
@@ -128,7 +156,7 @@ juce::String PresetLibrary::locationFor (const juce::File& file) const
 
 juce::Result PresetLibrary::configure (juce::File root, juce::ValueTree saved)
 {
-    if (root.getFullPathName().isEmpty() || ! root.getFullPathName().startsWithChar ('/') || root.existsAsFile())
+    if (! isFullNativePath (root.getFullPathName()) || root.existsAsFile())
         return juce::Result::fail ("Factory preset root must be a directory path");
     auto candidate = saved.isValid() ? saved.createCopy() : juce::ValueTree (catalogType);
     if (saved.isValid())
@@ -182,10 +210,10 @@ juce::Result PresetLibrary::reconcile (const std::vector<juce::File>& files)
     std::set<std::size_t> selected;
     for (const auto& file : files)
     {
-        if (file.getFullPathName().isEmpty() || ! file.getFullPathName().startsWithChar ('/') || file.isDirectory())
+        if (! isFullNativePath (file.getFullPathName()) || file.isDirectory())
             return juce::Result::fail ("Empty or nonabsolute preset path");
         const auto location = locationFor (file);
-        if (! suppliedLocations.insert (location).second || ! suppliedPaths.insert (file.getFullPathName()).second)
+        if (! suppliedLocations.insert (location).second || ! suppliedPaths.insert (pathIndexKey (file.getFullPathName())).second)
             return juce::Result::fail ("Duplicate supplied preset path");
         auto matched = index.matching (location, file);
         if (! matched)
@@ -250,8 +278,9 @@ std::optional<std::uint64_t> PresetLibrary::keyForFile (juce::File file) const
 {
     if (! configured || file.getFullPathName().isEmpty()) return std::nullopt;
     const auto location = locationFor (file);
+    const auto path = pathIndexKey (file.getFullPathName());
     for (const auto& entry : items)
-        if (entry.location == location || entry.file.getFullPathName() == file.getFullPathName()) return entry.key;
+        if (entry.location == location || pathIndexKey (entry.file.getFullPathName()) == path) return entry.key;
     return std::nullopt;
 }
 
