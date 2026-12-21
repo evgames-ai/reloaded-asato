@@ -215,7 +215,7 @@ void queuedLearnCase (const reloaded::contracts::ParameterCatalog& catalog,
     {
         check (index == (selected ? 1 : -1), "Learn used a different row");
         accepted = draft;
-        start = controller.beginLearning (draft);
+        start = controller.beginLearning (draft, index);
         panel.setLearning (start.wasOk());
     };
     panel.onCancelLearn = [&]
@@ -379,10 +379,440 @@ int runQueuedLearn (const juce::File& resources, const juce::File& output)
     std::cout << json << '\n';
     return passed == cases.size() ? 0 : 1;
 }
+
+struct MidiEditFixture
+{
+    using Controller = reloaded::app::NativeMidiController;
+
+    juce::File presetRoot, defaultPreset;
+    const reloaded::contracts::ParameterCatalog& catalog;
+    reloaded::contracts::PresetDocument preset;
+    Controller controller;
+    Panel panel;
+    juce::String status;
+    juce::Result armed = juce::Result::fail ("The panel has not requested Learn");
+    std::optional<double> capturedFrom;
+
+    MidiEditFixture (const reloaded::contracts::ParameterCatalog& catalog, const juce::File& root)
+        : presetRoot (root), defaultPreset (root.getChildFile ("Default.xml")),
+          catalog (catalog), controller (catalog, preset), panel (controller.map())
+    {
+        check (preset.load (defaultPreset).wasOk(), "Could not load Default");
+        check (controller.initialize (presetRoot, {defaultPreset}).wasOk(), "Could not start MIDI controller");
+        panel.targetsForType = [] (const juce::String&)
+        {
+            return std::vector<Panel::Choice> {{"inputGain", "Input gain"}, {"outputGain", "Output gain"},
+                                               {"gateActive", "Gate"}, {"drive1Active", "Drive"}};
+        };
+        panel.parseValue = [&] (const auto& row, const auto& text, auto& out) { return controller.parseEditorValue (row, text, out); };
+        panel.validateRoute = [&] (const auto& row) { return controller.validateForm (row); };
+        panel.onMappingsChanged = [&] { controller.rebuild(); };
+        panel.onRouteSaved = [&] (int index, bool chosen) { controller.routeSaved (index, chosen); };
+        panel.onLearnRequested = [&] (int index, const auto& row)
+        {
+            armed = controller.beginLearning (row, index, capturedFrom);
+            panel.setLearning (armed.wasOk());
+        };
+        panel.onCancelLearn = [&] { controller.cancelLearning(); panel.setLearning (false); };
+        panel.onStatus = [&] (const auto& text) { status = text; };
+        panel.setVisible (true);
+        panel.beginNew();
+    }
+
+    void mode (const juce::String& id, juce::NotificationType notification = juce::sendNotificationSync)
+    {
+        const auto& types = reloaded::midi::storage::midiTypes();
+        const auto found = std::find_if (types.begin(), types.end(), [&] (const auto& spec) { return spec.id == id; });
+        check (found != types.end(), "Missing test mode");
+        named<juce::ComboBox> (panel, reloaded::app::uiText ("MIDI mode", "Modo MIDI"))
+            .setSelectedId (static_cast<int> (found - types.begin()) + 1, notification);
+    }
+
+    juce::ComboBox& target() { return named<juce::ComboBox> (panel, reloaded::app::uiText ("MIDI target", "Destino MIDI")); }
+    juce::TextEditor& value() { return named<juce::TextEditor> (panel, reloaded::app::uiText ("MIDI value", "Valor MIDI")); }
+
+    void learn()
+    {
+        click (button (panel, reloaded::app::uiText ("Learn event", "Aprender evento")), false);
+    }
+
+    void cancel()
+    {
+        click (button (panel, reloaded::app::uiText ("Cancel learning", "Cancelar aprendizado")), false);
+    }
+
+    Controller::ProcessResult send (std::uint8_t statusByte, std::uint8_t number, std::uint8_t level, double time)
+    {
+        const std::array bytes {statusByte, number, level};
+        auto result = controller.process (bytes.data(), bytes.size(), time);
+        panel.setLearning (controller.isLearning());
+        return result;
+    }
+};
+
+void applyDraftCase (MidiEditFixture& app, std::string_view action)
+{
+    using reloaded::app::uiText;
+    const bool paired = action == "paired-number";
+    auto& map = app.controller.map();
+    fixture (map, juce::var (-8.0), paired ? "cc_dec_inc" : "cc_value", "inputGain", paired ? 79 : 255);
+    app.controller.rebuild();
+    app.panel.selectRoute (0);
+    drainLearnCallbacks();
+    const auto before = map.toBytes();
+    const auto old = map.routeAt (0);
+
+    if (action == "live-target")
+    {
+        app.target().showEditor();
+        juce::TextEditor* editor = nullptr;
+        for (auto* child : app.target().getChildren())
+            if (auto* label = dynamic_cast<juce::Label*> (child))
+                editor = label->getCurrentTextEditor();
+        check (editor != nullptr, "The editable target has no live editor");
+        editor->setText ("outputGain", false);
+        check (app.panel.form().target == "outputGain", "The draft did not include the live editor text");
+    }
+    else if (action == "selections" || action == "mode")
+    {
+        check (app.target().keyPressed (juce::KeyPress (juce::KeyPress::downKey)), "Cannot queue target selection");
+        named<juce::ComboBox> (app.panel, uiText ("MIDI channel", "Canal MIDI")).setSelectedId (3, juce::sendNotificationAsync);
+        if (action == "mode") app.mode ("cc_relative", juce::sendNotificationAsync);
+    }
+    else if (action == "typed-target" || action == "invalid-target")
+        app.target().setText (action == "typed-target" ? "outputGain" : "unmappedTarget", juce::sendNotificationAsync);
+    else if (paired)
+        named<juce::Slider> (app.panel, uiText ("MIDI number 2", "Número MIDI 2")).setValue (80, juce::sendNotificationAsync);
+    else
+    {
+        app.value().setText (action == "invalid-value" ? "bad value" : uiText ("-3.25", "−3,25"), true);
+        if (action == "reverted-value")
+        {
+            drainLearnCallbacks();
+            app.value().setText (old.value.toString(), true);
+        }
+    }
+
+    auto& apply = button (app.panel, uiText ("Apply changes", "Aplicar alterações"));
+    if (action == "live-target")
+        apply.triggerClick(); // Command activation while the label's modal editor still has focus.
+    else
+        click (apply, false);
+    drainLearnCallbacks();
+    const auto saved = map.routeAt (0);
+    check (map.numRoutes() == 1 && saved.routingID == old.routingID, "Apply changed row identity");
+    if (action == "invalid-value" || action == "invalid-target")
+    {
+        check (map.toBytes() == before && app.status.isNotEmpty() && app.status != uiText ("Mapping saved.", "Mapeamento salvo."),
+               "Apply accepted an invalid visible draft");
+        return;
+    }
+
+    check (saved.raw.getChildWithName ("futureRouteNode").isEquivalentTo (old.raw.getChildWithName ("futureRouteNode"))
+               && sameVariant (saved.raw["futureFlag"], old.raw["futureFlag"]), "Apply discarded future fields");
+    if (action == "selections" || action == "mode")
+        check (saved.target == "outputGain" && saved.midiChannel == 2, "Apply lost the pending destination or channel");
+    if (action == "mode")
+        check (saved.type == "cc_relative" && saved.data2 == 0, "Apply lost the mode or kept its incompatible sentinel");
+    if (action == "typed-target" || action == "live-target")
+        check (saved.target == "outputGain", "Apply lost the typed destination");
+    if (paired)
+        check (saved.data2 == 80 && saved.data1 == 74, "Apply lost the pending second MIDI number");
+    if (action == "value")
+    {
+        check (saved.value.toString() == "-3.25", "Apply lost the queued localized value");
+        check (app.preset.setValue ("/parameters:inputGain", 0.0).wasOk(), "Cannot prepare gain fixture");
+        check (app.send (0xbf, 74, 127, 1000).parametersChanged == 1
+               && app.preset.getValue ("/parameters:inputGain").toString().getDoubleValue() == -3.25,
+               "The committed value did not reach the parameter");
+    }
+    else
+        check (sameVariant (saved.value, old.value), "Apply reinterpreted an unchanged stored value");
+}
+
+void applyUnresolvedPreset (MidiEditFixture& app, std::string_view)
+{
+    using reloaded::app::NativeMidiController;
+    using reloaded::app::uiText;
+    const auto key = NativeMidiController::keyText (*app.controller.presets().keyForFile (app.defaultPreset));
+    auto& map = app.controller.map();
+    fixture (map, juce::var ("1"), "cc_preset", key, 255);
+    auto state = app.controller.stateForSave();
+    juce::ValueTree foreign ("route");
+    foreign.setProperty ("id", juce::int64 (map.routeAt (0).routingID), nullptr);
+    state.getChildWithName ("unresolvedPresets").appendChild (foreign, nullptr);
+    check (app.controller.initialize (app.presetRoot, {app.defaultPreset}, state).wasOk(), "Cannot restore an unresolved preset mapping");
+    app.panel.targetsForType = [&] (const juce::String&) { return std::vector<Panel::Choice> {{key, "Default"}}; };
+    app.panel.unresolvedPreset = [&] (const Route& row) { return app.controller.isUnresolvedPreset (row); };
+    app.panel.selectRoute (0);
+    drainLearnCallbacks();
+    check (app.target().getSelectedId() == 0 && app.controller.isUnresolvedPreset (map.routeAt (0)),
+           "The recovered mapping did not display as unresolved");
+    auto& apply = button (app.panel, uiText ("Apply changes", "Aplicar alterações"));
+    named<juce::ComboBox> (app.panel, uiText ("MIDI channel", "Canal MIDI")).setSelectedId (3, juce::sendNotificationAsync);
+    click (apply, false);
+    drainLearnCallbacks();
+    check (map.routeAt (0).target == key && map.routeAt (0).midiChannel == 2 && app.controller.isUnresolvedPreset (map.routeAt (0)),
+           "An unrelated edit resolved or rewrote the foreign preset");
+    app.mode ("pc_preset", juce::sendNotificationAsync);
+    click (apply, false);
+    drainLearnCallbacks();
+    check (map.routeAt (0).type == "pc_preset" && app.controller.isUnresolvedPreset (map.routeAt (0))
+               && app.target().getSelectedId() == 0, "Changing the mode chose a local preset without user input");
+    app.target().setSelectedId (1, juce::sendNotificationAsync);
+    click (apply, false);
+    drainLearnCallbacks();
+    check (map.routeAt (0).target == key && !app.controller.isUnresolvedPreset (map.routeAt (0)),
+           "An explicit local preset choice with the same ID did not resolve the mapping");
+}
+
+void relearnRouteCase (MidiEditFixture& app, std::string_view action)
+{
+    using reloaded::app::NativeMidiController;
+    auto& map = app.controller.map();
+    fixture (map, action == "same-target" ? juce::var ("  -8.0  ") : juce::var (-8.0), "cc_value", "inputGain", 255);
+    auto original = map.routeAt (0);
+    Route unrelated;
+    unrelated.type = "cc_absolute";
+    unrelated.target = "outputGain";
+    unrelated.midiChannel = 1;
+    unrelated.data1 = 12;
+    check (map.appendRoute (300, unrelated).wasOk(), "Cannot seed unrelated route");
+    if (action == "full")
+    {
+        for (int i = 0; i < 98; ++i)
+        {
+            unrelated.data1 = i;
+            check (map.appendRoute (400 + i, unrelated).wasOk(), "Cannot fill the map");
+        }
+    }
+    if (action == "conflict")
+    {
+        Route conflict;
+        conflict.type = "cc_preset";
+        conflict.target = NativeMidiController::keyText (*app.controller.presets().keyForFile (app.defaultPreset));
+        conflict.midiChannel = 3;
+        conflict.data1 = 82;
+        check (map.appendRoute (301, conflict).wasOk(), "Cannot seed preset conflict");
+        auto tree = map.mapTree();
+        tree.getChildWithName ("listElements").moveChild (2, 0, nullptr);
+        check (map.copyFromTree (tree).wasOk(), "Cannot place the conflict before the selection");
+    }
+    if (action == "duplicate-id")
+    {
+        auto tree = map.mapTree();
+        tree.getChildWithName ("listElements").getChild (1).setProperty ("routingID", juce::int64 (original.routingID), nullptr);
+        check (map.copyFromTree (tree).wasOk(), "Cannot seed the duplicate identity");
+    }
+    app.controller.rebuild();
+    const int selected = action == "conflict" ? 1 : 0;
+    const int count = map.numRoutes();
+    const auto before = map.toBytes();
+    const auto other = map.routeAt (selected + 1).raw;
+    if (action == "new")
+    {
+        app.panel.beginNew();
+        app.mode ("cc_value");
+        app.target().setSelectedId (2, juce::sendNotificationSync);
+        app.value().setText ("-8", true);
+    }
+    else
+    {
+        app.panel.selectRoute (selected);
+        if (action != "same-target")
+            app.target().setSelectedId (2, juce::sendNotificationAsync);
+    }
+    app.learn();
+    drainLearnCallbacks();
+    if (action == "duplicate-id")
+    {
+        check (app.armed.failed() && !app.controller.isLearning() && map.toBytes() == before,
+               "An ambiguous selected ID armed Learn");
+        return;
+    }
+    check (app.armed.wasOk() && app.controller.isLearning(), app.armed.getErrorMessage());
+    check (!app.send (0xb3, 82, 127, 1000).learned, "The pedal learned before its release");
+    if (action == "cancel" || action == "import")
+    {
+        if (action == "cancel")
+            app.cancel();
+        else
+        {
+            const auto packet = app.controller.exportMappings();
+            check (app.controller.importMappings (packet.getData(), packet.getSize()).wasOk(), "Cannot restore the map while learning");
+        }
+        check (!app.send (0xb3, 82, 0, 1100).learned && map.toBytes() == before,
+               "Cancel or import changed the selected binding");
+        return;
+    }
+
+    const auto learned = app.send (0xb3, 82, 0, 1100);
+    check (learned.learned && learned.error.isEmpty(), "Did not persist the learned binding: " + learned.error);
+    const bool added = action == "new";
+    const auto expectedIndex = added ? count : 0;
+    check (learned.learnedIndex == expectedIndex
+               && map.numRoutes() == count + (added ? 1 : action == "conflict" ? -1 : 0),
+           "Learn added or selected the wrong row");
+    const auto replacement = map.routeAt (expectedIndex);
+    if (!added)
+    {
+        check (replacement.routingID == original.routingID && sameVariant (replacement.value, original.value)
+                   && sameVariant (replacement.raw["futureFlag"], original.raw["futureFlag"])
+                   && replacement.raw.getChildWithName ("futureRouteNode").isEquivalentTo (original.raw.getChildWithName ("futureRouteNode")),
+               "Relearning rewrote the selected identity, stored value or metadata");
+    }
+    check (map.routeAt (1).raw.isEquivalentTo (other), "An unrelated mapping changed");
+    check (replacement.data1 == 82 && replacement.midiChannel == 3, "Learn stored the wrong event");
+
+    const auto packet = app.controller.exportMappings();
+    NativeMidiController reopened (app.catalog, app.preset);
+    check (reopened.initialize (app.presetRoot, {app.defaultPreset}).wasOk(), "Cannot initialize reopened session");
+    check (reopened.importMappings (packet.getData(), packet.getSize()).wasOk(), "Cannot reopen the learned maps");
+    check (app.preset.setValue ("/parameters:inputGain", 0.0).wasOk()
+               && app.preset.setValue ("/parameters:outputGain", 0.0).wasOk(), "Cannot arm replay fixture");
+    const std::array<std::uint8_t,3> oldEvent {0xbf, 74, 127}, newEvent {0xb3, 82, 127};
+    check (reopened.process (oldEvent.data(), oldEvent.size(), 2000).parametersChanged == (added ? 1u : 0u),
+           "The former MIDI binding still acts after reopening");
+    check (reopened.process (newEvent.data(), newEvent.size(), 2100).parametersChanged == 1, "The learned event did not play after reopening");
+    const auto path = action == "same-target" ? "/parameters:inputGain" : "/parameters:outputGain";
+    check (app.preset.getValue (path).toString().getDoubleValue() == -8.0, "The reopened event controlled the wrong destination or value");
+}
+
+void rearmCase (MidiEditFixture& app, std::string_view action)
+{
+    const bool note = action == "note-off" || action == "note-zero";
+    const std::uint8_t press = note ? 0x92 : 0xb2;
+    const std::uint8_t oldRelease = action == "note-off" ? 0x82 : press;
+    const bool releaseInactive = action == "cc-release-inactive";
+    const bool queuedBeforeArm = action == "queued-before-arm";
+    const bool mapped = action == "dispatch-old-release";
+    const auto arm = [&] (int target)
+    {
+        app.panel.beginNew();
+        app.mode (note ? "note_gate" : "cc_gate");
+        app.target().setSelectedId (target, juce::sendNotificationSync);
+        app.learn();
+        check (app.armed.wasOk() && app.controller.isLearning(), app.armed.getErrorMessage());
+    };
+    if (action == "cc-zero-first")
+    {
+        arm (4);
+        check (!app.send (press, 74, 0, 1000).learned, "A leading zero alone learned");
+        check (app.send (press, 74, 127, 1100).learned, "A fresh zero-first CC gesture stopped working");
+        return;
+    }
+    if (action == "edit-invalid-zero")
+    {
+        fixture (app.controller.map(), juce::var (0.0));
+        app.controller.rebuild();
+        app.panel.selectRoute (0);
+        app.learn();
+        check (app.armed.wasOk() && app.controller.isLearning(), app.armed.getErrorMessage());
+        app.value().setText ("invalid", true);
+        drainLearnCallbacks();
+        check (!app.controller.isLearning(), "Invalid text looked like the stored numeric zero and left Learn active");
+        return;
+    }
+    if (mapped)
+    {
+        fixture (app.controller.map(), juce::var{}, "cc_gate", "gateActive", 127);
+        const juce::NamedValueSet channel {{ "midiChannel", 2 }};
+        check (app.controller.map().patchRouteAt (0, channel).wasOk(), "Cannot seed mapped pedal");
+        check (app.preset.setValue ("/parameters:gateActive", false).wasOk(), "Cannot reset gate");
+        app.controller.rebuild();
+    }
+    arm (3);
+    if (!queuedBeforeArm)
+        check (!app.send (press, 74, 127, 1000).learned, "First down should wait for an up");
+    if (mapped)
+        check (bool (app.preset.getValue ("/parameters:gateActive")), "The existing pedal did not open the gate");
+    app.cancel();
+    if (releaseInactive)
+        check (!app.send (oldRelease, 74, 0, 1030).learned, "A release while cancelled learned");
+    if (queuedBeforeArm)
+        app.capturedFrom = 1045.0;
+    arm (4);
+    if (queuedBeforeArm)
+        check (!app.send (press, 74, 127, 1040).learned, "A down captured before arming learned");
+
+    const std::uint8_t freshPress = action == "cc-other-channel" ? 0xb6 : press;
+    const std::uint8_t freshNumber = action == "cc-same" || action == "cc-other-channel" || releaseInactive ? 74 : 75;
+    if (note)
+        check (!app.send (freshPress, freshNumber, 127, 1040).learned, "A fresh note learned without up");
+    if (!releaseInactive)
+        check (!app.send (oldRelease, 74, 0, 1050).learned && app.controller.isLearning(),
+               "An old released gesture completed the rearmed lesson");
+    if (mapped)
+        check (!bool (app.preset.getValue ("/parameters:gateActive")), "The old release did not reach an existing route");
+    if (!note)
+        check (!app.send (freshPress, freshNumber, 127, 1070).learned, "A stale zero paired with the fresh press");
+    const auto final = app.send (freshPress, freshNumber, 0, 1100);
+    check (final.learned && final.error.isEmpty(), "A complete fresh gesture did not learn");
+    const auto row = app.controller.map().routeAt (final.learnedIndex);
+    check (row.target == "drive1Active" && row.data1 == freshNumber && row.midiChannel == (freshPress & 15),
+           "The rearmed lesson bound a different gesture");
+}
+
+int runMappingEdits (const juce::File& resources, const juce::File& output)
+{
+    using namespace reloaded::app;
+    juce::ScopedJuceInitialiser_GUI gui;
+    reloaded::contracts::ParameterCatalog catalog;
+    check (catalog.load (resources.getChildFile ("models")).wasOk(), "Could not load the parameter catalog");
+    juce::Array<juce::var> cases;
+    int passed = 0;
+    for (const auto language : {UiLanguage::english, UiLanguage::portuguese})
+    {
+        setUiLanguage (language);
+        const auto runGroup = [&] (const char* group, auto scenario, std::initializer_list<const char*> actions)
+        {
+            for (const auto* action : actions)
+            {
+                auto result = std::make_unique<juce::DynamicObject>();
+                result->setProperty ("language", language == UiLanguage::english ? "en" : "pt");
+                result->setProperty ("group", group);
+                result->setProperty ("case", action);
+                try
+                {
+                    MidiEditFixture app (catalog, resources.getChildFile ("presets"));
+                    scenario (app, action);
+                    result->setProperty ("passed", true);
+                    ++passed;
+                }
+                catch (const std::exception& error)
+                {
+                    result->setProperty ("passed", false);
+                    result->setProperty ("failure", utf8 (error.what()));
+                    std::cerr << group << '/' << action << ": " << error.what() << '\n';
+                }
+                cases.add (juce::var (result.release()));
+            }
+        };
+        runGroup ("apply", applyDraftCase, {"selections", "mode", "value", "invalid-value", "reverted-value",
+                                           "typed-target", "live-target", "invalid-target", "paired-number"});
+        runGroup ("apply", applyUnresolvedPreset, {"same-id-preset"});
+        runGroup ("relearn", relearnRouteCase, {"retarget", "same-target", "conflict", "full", "cancel", "import", "duplicate-id", "new"});
+        runGroup ("rearm", rearmCase, {"cc-other", "cc-same", "cc-other-channel", "cc-release-inactive", "note-off",
+                                      "note-zero", "cc-zero-first", "dispatch-old-release", "edit-invalid-zero", "queued-before-arm"});
+    }
+    juce::DynamicObject::Ptr report = new juce::DynamicObject;
+    report->setProperty ("cases", cases);
+    report->setProperty ("passed", passed);
+    report->setProperty ("physical_devices_opened", false);
+    check (output.getParentDirectory().createDirectory().wasOk(), "Could not create MIDI evidence directory");
+    check (output.replaceWithText (juce::JSON::toString (juce::var (report.get()), true) + "\n"), "Could not write MIDI evidence");
+    std::cout << passed << '/' << cases.size() << " MIDI editing and learning cases passed\n";
+    return passed == cases.size() ? 0 : 1;
+}
 } // namespace
 
 int main (int argc, char** argv)
 {
+    if (argc == 4 && juce::String (argv[1]) == "--mapping-edits")
+    {
+        try { return runMappingEdits (juce::File (utf8 (argv[2])), juce::File (utf8 (argv[3]))); }
+        catch (const std::exception& error) { std::cerr << error.what() << '\n'; return 1; }
+    }
     if (argc == 4 && juce::String (argv[1]) == "--queued-learn")
     {
         try { return runQueuedLearn (juce::File (utf8 (argv[2])), juce::File (utf8 (argv[3]))); }

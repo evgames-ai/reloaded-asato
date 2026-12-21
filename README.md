@@ -37,7 +37,7 @@ The three amp icons select Clean, Crunch and Lead. The cabinet can follow the se
 
 Install CMake 3.25 or later, Ninja and Python 3.9 or later for either build.
 
-Both GitHub Actions workflows build Release, run nine CTests and verify the **281 XML files**, including **219 presets**, in the checkout and the package. The checks include the MIDI Learn regression. The Windows workflow also opens the extracted app and exercises Play, Mute and session restore with synthetic audio. [Build and validation](docs/distribution.md) · [v0.1.2 release notes](docs/releases/v0.1.2.md)
+Both GitHub Actions workflows build Release, run ten CTests and verify the **281 XML files**, including **219 presets**, in the checkout and the package. The checks cover editing and learning MIDI mappings with synthetic events. The Windows workflow also opens the extracted app and exercises Play, Mute and session restore with synthetic audio. [Build and validation](docs/distribution.md) · [v0.1.3 release notes](docs/releases/v0.1.3.md)
 
 ## Intellectual Property & Clean-Room Disclaimer
 

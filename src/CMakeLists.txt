@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.25)
-project(StandaloneReconstruction VERSION 0.1.2 LANGUAGES C CXX)
+project(StandaloneReconstruction VERSION 0.1.3 LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 if(MSVC)
@@ -584,6 +584,8 @@ target_link_libraries(MidiMappingsPanelTests PRIVATE NativeMidiHost ReloadedInte
 add_test(NAME native-midi-editor COMMAND MidiMappingsPanelTests "${CMAKE_BINARY_DIR}/midi-panel-evidence")
 add_test(NAME native-midi-queued-learn COMMAND MidiMappingsPanelTests --queued-learn
     "${RELOADED_RESOURCE_DIR}" "${CMAKE_BINARY_DIR}/midi-panel-evidence/queued-learn.json")
+add_test(NAME native-midi-mapping-edits COMMAND MidiMappingsPanelTests --mapping-edits
+    "${RELOADED_RESOURCE_DIR}" "${CMAKE_BINARY_DIR}/midi-panel-evidence/mapping-edits.json")
 
 if(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
     juce_add_console_app(NativeMidiControllerSanitizerTests PRODUCT_NAME "Native MIDI Controller Sanitizer Tests")

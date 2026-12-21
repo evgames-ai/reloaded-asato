@@ -16,6 +16,7 @@ TESTS = (
     "standalone-adapter",
     "native-midi-controller",
     "native-midi-queued-learn",
+    "native-midi-mapping-edits",
     "native-host-stream",
     "native-custom-ir-files",
 )

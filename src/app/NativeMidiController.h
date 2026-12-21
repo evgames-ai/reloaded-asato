@@ -6,10 +6,13 @@
 #include "midi/learn/RecoveredMidiLearn.hpp"
 #include "midi/storage/RecoveredMidiInteger.hpp"
 #include "../dsp/timefx/tape/tap/RecoveredGuiTap.hpp"
+#include <algorithm>
+#include <bitset>
 #include <functional>
 #include <optional>
 #include <cstring>
 #include <tuple>
+#include <utility>
 
 namespace reloaded::app {
 // Own Mac session/GUI policy around separately qualified numeric components.
@@ -31,6 +34,7 @@ public:
                             const juce::ValueTree& saved={},const std::vector<std::tuple<juce::String,int,int>>& legacy={},
                             const juce::File& activePreset={})
     {
+        cancelLearning();
         factoryRoot=root;factoryFiles=files;
         if(saved.isValid()&&(saved.hasProperty("storageVersion")||!saved.hasType("midiState")||!isExactStorageVersionOne(saved.getProperty("version",0)))){
             stateBase=saved.createCopy();preserveUnsupportedState=true;library.configure(root);library.reconcile(files);rebuild();
@@ -104,16 +108,29 @@ public:
         if(!compiled.compiled)return juce::Result::fail(uiText ("Invalid target value. ", "Valor inválido para o destino. ")+translatedDiagnostic(compiled.diagnostic));
         value=text;return juce::Result::ok();
     }
-    juce::Result beginLearning(Route row)
+    juce::Result beginLearning(Route row,int editingIndex=-1,std::optional<double> capturedFrom=std::nullopt)
     {
         if(preserveUnsupportedState)return juce::Result::fail(uiText ("MIDI state from another version is preserved. Editing is unavailable.", "Estado MIDI de outra versão preservado; edição indisponível."));
+        std::optional<std::uint32_t> routingID;
+        bool keepStoredValue = false;
+        if (editingIndex >= 0)
+        {
+            const auto selected = mappings.routeAt(editingIndex);
+            const auto rows = mappings.routes();
+            if (!selected.hasRoutingID || !selected.recognizedDefinition
+                || std::count_if(rows.begin(), rows.end(), [&selected](const auto& item)
+                   { return item.hasRoutingID && item.routingID == selected.routingID; }) != 1)
+                return juce::Result::fail(uiText("Select a mapping with a unique MIDI ID.", "Selecione um mapeamento com um ID MIDI único."));
+            routingID = selected.routingID;
+            keepStoredValue = row.value.equalsWithSameType(selected.value);
+        }
         row.hasRoutingID=true;row.recognizedDefinition=true;row.diagnostics.clear();
         if(row.type.endsWith("_value")&&row.value.toString().trim().isEmpty()){
             const auto* target=engine.targetForID(row.target);if(target){auto value=document.getValue(target->path);
                 if(value.isVoid()){const auto* spec=catalog.find(target->path);value=spec&&spec->hasDeclaredDefault?juce::var(spec->defaultValue):
                     target->mapping.kind==midi::parameters::ParameterKind::boolean?juce::var(false):juce::var{};}row.value=value;}
         }
-        else if (row.type.endsWith("_value") && row.value.isString())
+        else if (row.type.endsWith("_value") && row.value.isString() && !keepStoredValue)
         {
             const auto parsed = parseEditorValue(row, row.value.toString(), row.value);
             if (parsed.failed())
@@ -132,9 +149,21 @@ public:
         }else if(compiled.targetKind==midi::storage::TargetKind::preset)target.kind=Kind::preset;
         else if(compiled.targetKind==midi::storage::TargetKind::presetStep){target.kind=Kind::presetIncrement;target.increment=compiled.routing.route.increment;}
         else if(compiled.targetKind==midi::storage::TargetKind::action)target.kind=Kind::action;
-        learningTemplate=row;midi::learn::beginMidiLearn(target,learner);return juce::Result::ok();
+        cancelLearning();
+        midi::learn::resetMidiLearn(learner,learner.options);
+        learningTemplate=std::move(row);
+        learningRoutingID=routingID;
+        learningCapturedFrom=capturedFrom;
+        midi::learn::beginMidiLearn(target,learner);
+        return juce::Result::ok();
     }
-    void cancelLearning(){midi::learn::setMidiLearnActive(false,learner);}
+    void cancelLearning()
+    {
+        cancelledPresses |= learningPresses;
+        learningPresses.reset();
+        learningRoutingID.reset();
+        midi::learn::setMidiLearnActive(false,learner);
+    }
 
     std::function<juce::Result(const midiHost::Entry&)> onLoadPreset;
     void loadedFile(const juce::File& file)
@@ -144,8 +173,12 @@ public:
         ProcessResult result;
         if(!std::isfinite(milliseconds)||milliseconds<0.||milliseconds>=double(INT64_MAX)/48.)return result;
         const auto ticks=static_cast<std::int64_t>(milliseconds*48.);
-        const auto learned=midi::learn::processMidiLearn(bytes,size,ticks,learner);
+        const bool capturedBeforeLearn = learner.active && learningCapturedFrom && milliseconds < *learningCapturedFrom;
+        const bool cancelledRelease = updateLearningPresses(bytes,size,capturedBeforeLearn);
+        const auto learned = capturedBeforeLearn || cancelledRelease ? midi::learn::LearnResult{}
+                                                                  : midi::learn::processMidiLearn(bytes,size,ticks,learner);
         if(learned.complete){
+            learningPresses.reset();
             const auto saved=commitLearned(learned,result.learnedIndex);
             if(saved.failed())result.error=saved.getErrorMessage();else result.learned=true;
         }
@@ -228,7 +261,33 @@ private:
     juce::File factoryRoot;std::vector<juce::File> factoryFiles;juce::ValueTree stateBase;
     std::set<std::uint32_t> unresolved;std::optional<std::uint64_t> currentPreset;bool preserveUnsupportedState=false;
     midi::learn::LearnState learner;Route learningTemplate;
+    std::optional<std::uint32_t> learningRoutingID;
+    std::optional<double> learningCapturedFrom;
+    static constexpr unsigned keysPerMessageFamily = 16 * 128;
+    std::bitset<2 * keysPerMessageFamily> learningPresses, cancelledPresses;
     dsp::timefx::tape::tap::GuiTapState globalTap,delayTap;
+    bool updateLearningPresses(const std::uint8_t* bytes,std::size_t size,bool capturedBeforeLearn)
+    {
+        if (!bytes || size != 3 || bytes[1] >= 128 || bytes[2] >= 128)
+            return false;
+        const unsigned family = bytes[0] & 0xf0;
+        if (family != 0x80 && family != 0x90 && family != 0xb0)
+            return false;
+        const auto key = (bytes[0] & 15) * 128u + bytes[1] + (family == 0xb0 ? keysPerMessageFamily : 0u);
+        const bool released = family == 0x80 || bytes[2] == 0;
+        if (capturedBeforeLearn)
+        {
+            if (!learningPresses.test(key))
+                cancelledPresses.set(key,!released);
+            return false;
+        }
+        const bool cancelledRelease = released && cancelledPresses.test(key);
+        cancelledPresses.reset(key);
+        if (learner.active)
+            learningPresses.set(key,!released);
+        // The live router still receives every release, including this one.
+        return cancelledRelease;
+    }
     void markForeignPresets(){unresolved.clear();for(const auto& row:mappings.routes()){const auto* type=midi::storage::findMidiType(row.type);if(type&&type->targetKind==midi::storage::TargetKind::preset&&row.hasRoutingID)unresolved.insert(row.routingID);}}
     juce::Result restoreState(const juce::ValueTree& state)
     {
@@ -251,10 +310,19 @@ private:
     }
     juce::Result commitLearned(const midi::learn::LearnResult& result,int& index)
     {
+        const auto editID = std::exchange(learningRoutingID,std::nullopt);
         midi::storage::MidiMapDocument next;auto status=next.copyFromTree(mappings.mapTree());if(status.failed())return status;
-        for(int i=next.numRoutes();--i>=0;){const auto row=next.routeAt(i);const auto compiled=midi::storage::compileMidiRoute(row,engine.parameterTargets());if(!compiled.compiled)continue;
+        int editedIndex = -1;
+        for(int i=next.numRoutes();--i>=0;){
+            const auto row=next.routeAt(i);
+            if (editID && row.hasRoutingID && row.routingID == *editID)
+            {
+                editedIndex = i;
+                continue;
+            }
+            const auto compiled=midi::storage::compileMidiRoute(row,engine.parameterTargets());if(!compiled.compiled)continue;
             bool remove=false;for(unsigned n=0;n<result.removalCount;++n)remove=remove||midi::learn::matchesLearnRemoval(compiled.routing,result.removals[n]);
-            if(remove){status=next.removeRouteAt(i);if(status.failed())return status;}}
+            if(remove){status=next.removeRouteAt(i);if(status.failed())return status;if(i<editedIndex)--editedIndex;}}
         Route row=learningTemplate;const auto ordinal=static_cast<unsigned>(result.candidate.type);
         if(ordinal==0||ordinal>midi::storage::midiTypes().size())return juce::Result::fail(uiText ("Learned MIDI type is outside the supported schema.", "Tipo MIDI aprendido fora do esquema."));
         row.type=midi::storage::midiTypes()[ordinal-1].id;row.midiChannel=result.candidate.channel;
@@ -263,10 +331,34 @@ private:
         // learned row. Raw imported rows are preserved by the storage layer.
         row.data1=int(midi::storage::clampOriginalMidiInteger(result.candidate.data1,0,127));
         row.data2=int(midi::storage::clampOriginalMidiInteger(result.candidate.data2,0,127));
-        if(next.numRoutes()>=100){mappings.copyFromTree(next.mapTree());rebuild();return juce::Result::fail(uiText ("The limit of 100 MIDI mappings has been reached.", "Limite de 100 mapeamentos MIDI atingido."));}
-        if(row.type.endsWith("preset_inc"))row.value=result.candidate.increment;
-        std::uint32_t id=0;status=next.nextUnusedRoutingID(1,id);if(status.wasOk())status=next.appendRoute(id,row);if(status.failed())return status;
-        status=mappings.copyFromTree(next.mapTree());if(status.failed())return status;unresolved.erase(id);index=mappings.numRoutes()-1;rebuild();return juce::Result::ok();
+        if(!editID && row.type.endsWith("preset_inc"))row.value=result.candidate.increment;
+        std::uint32_t id=0;
+        if (editID)
+        {
+            id = *editID;
+            const auto before = next.routeAt(editedIndex);
+            juce::NamedValueSet fields;
+            if (row.enabled != before.enabled) fields.set("enabled",row.enabled);
+            if (row.type != before.type) fields.set("type",row.type);
+            if (row.target != before.target) fields.set("target",row.target);
+            if (row.midiChannel != before.midiChannel) fields.set("midiChannel",row.midiChannel);
+            if (row.data1 != before.data1) fields.set("data1",row.data1);
+            if (result.candidate.data2 == 255 && before.data2 == 255 && midi::storage::isValidMidiData2(row.type,255))
+                row.data2 = before.data2;
+            if (row.data2 != before.data2) fields.set("data2",row.data2);
+            if (!row.value.equalsWithSameType(before.value)) fields.set("value",row.value);
+            status = next.patchRoute(id,fields);
+        }
+        else
+        {
+            if (next.numRoutes()>=100)
+                return juce::Result::fail(uiText("The limit of 100 MIDI mappings has been reached.","Limite de 100 mapeamentos MIDI atingido."));
+            status=next.nextUnusedRoutingID(1,id);
+            if(status.wasOk())status=next.appendRoute(id,row);
+            editedIndex=next.numRoutes()-1;
+        }
+        if(status.failed())return status;
+        status=mappings.copyFromTree(next.mapTree());if(status.failed())return status;unresolved.erase(id);index=editedIndex;rebuild();return juce::Result::ok();
     }
 };
 }

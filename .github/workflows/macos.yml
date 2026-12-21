@@ -29,5 +29,6 @@ jobs:
             build/asato-macos-arm64/dist/Reloaded-Asato-macOS-arm64.zip.sha256
             build/asato-macos-arm64/asato-release-ctest.xml
             build/asato-macos-arm64/midi-panel-evidence/queued-learn.json
+            build/asato-macos-arm64/midi-panel-evidence/mapping-edits.json
           if-no-files-found: error
           retention-days: 7

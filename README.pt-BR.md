@@ -37,7 +37,7 @@ Os três ícones selecionam Clean, Crunch e Lead. O gabinete pode acompanhar o a
 
 Instale CMake 3.25 ou posterior, Ninja e Python 3.9 ou posterior para qualquer uma das builds.
 
-Os dois workflows do GitHub Actions compilam em Release, rodam nove CTests e conferem os **281 XMLs**, incluindo **219 presets**, no checkout e no pacote. Os testes incluem a regressão de Aprender MIDI. O workflow Windows também abre o app extraído e verifica Tocar, Silenciar e restauração da sessão com áudio sintético. [Compilação e validação](docs/distribution.pt-BR.md) · [Notas da v0.1.2](docs/releases/v0.1.2.pt-BR.md)
+Os dois workflows do GitHub Actions compilam em Release, rodam dez CTests e conferem os **281 XMLs**, incluindo **219 presets**, no checkout e no pacote. Os testes cobrem a edição e o aprendizado de mapeamentos MIDI com eventos sintéticos. O workflow Windows também abre o app extraído e verifica Tocar, Silenciar e restauração da sessão com áudio sintético. [Compilação e validação](docs/distribution.pt-BR.md) · [Notas da v0.1.3](docs/releases/v0.1.3.pt-BR.md)
 
 ## Propriedade intelectual e declaração de clean-room
 

@@ -32,12 +32,12 @@ public:
         for(auto* slider:{&first,&second}){slider->setRange(0,127,1);slider->setSliderStyle(juce::Slider::IncDecButtons);slider->setTextBoxStyle(juce::Slider::TextBoxLeft,false,60,26);}
         newButton.onClick=[this]{beginNew();};removeButton.onClick=[this]{removeSelected();};
         importButton.onClick=[this]{if(onImport)onImport();};exportButton.onClick=[this]{if(onExport)onExport();};
-        active.onClick=[this]{markEdited("enabled");};
+        active.onClick=[this]{draftChanged();};
         type.onChange = [this] { applyModeChange(); };
-        target.onChange=[this]{if(!populating){draftTargetID={};markEdited("target");}};
-        channel.onChange=[this]{markEdited("midiChannel");};
-        first.onValueChange=[this]{markEdited("data1");};second.onValueChange=[this]{markEdited("data2");};
-        value.onTextChange=[this]{if(!populating){valueEdited=true;markEdited("value");}};
+        target.onChange=[this]{draftChanged();};
+        channel.onChange=[this]{draftChanged();};
+        first.onValueChange=[this]{draftChanged();};second.onValueChange=[this]{draftChanged();};
+        value.onTextChange=[this]{draftChanged();};
         applyButton.onClick=[this]{commit();};
         learnButton.onClick = [this]
         {
@@ -46,7 +46,10 @@ public:
             applyModeChange();
             if (learningDraft && onCancelLearn)
                 onCancelLearn();
-            onLearnRequested(editingIndex, form());
+            auto draft = form();
+            if (target.isEnabled() && showingUnresolvedTarget())
+                draft.target.clear();
+            onLearnRequested(editingIndex, draft);
         };
         cancelLearnButton.onClick=[this]{if(onCancelLearn)onCancelLearn();};
         setLearning(false);
@@ -74,7 +77,7 @@ public:
         if (!learning)
             learningDraft.reset();
         else if (!learningDraft)
-            learningDraft = form();
+            learningDraft = visibleDraft();
         learnButton.setButtonText(learning ? uiText("Waiting for an event…","Aguardando evento...")
                                            : uiText("Learn event","Aprender evento"));
         cancelLearnButton.setEnabled(learning);
@@ -114,6 +117,7 @@ public:
         for (int i = 0; i < typeIDs.size(); ++i)
             type.changeItemText(i + 1, localizedTypeLabel(typeIDs[i]));
         if (selected > 0) type.setSelectedId(selected,juce::dontSendNotification);
+        const bool relabelUnresolved = showingUnresolvedTarget();
         refreshDestinations();
         refreshFieldLabels();
         refresh();
@@ -122,7 +126,7 @@ public:
         else
         {
             const auto& row = rows[static_cast<std::size_t>(editingIndex)];
-            if (! editedFields.contains("target") && unresolvedPreset && unresolvedPreset(row))
+            if (relabelUnresolved && unresolvedPreset && unresolvedPreset(row))
                 showUnresolvedTarget(row);
             showRouteDetails(row);
         }
@@ -139,10 +143,11 @@ public:
     }
     void beginNew()
     {
-        if(onCancelLearn)onCancelLearn();table.deselectAllRows();editingIndex=-1;draftTargetID={};editedFields.clear();populating=true;
+        if(onCancelLearn)onCancelLearn();table.deselectAllRows();editingIndex=-1;draftTargetID={};unresolvedTargetLabel={};populating=true;
         active.setToggleState(true,juce::dontSendNotification);type.setSelectedId(1,juce::dontSendNotification);
         channel.setSelectedId(1,juce::dontSendNotification);first.setValue(0,juce::dontSendNotification);second.setValue(0,juce::dontSendNotification);
-        value.setText({},false);target.setText({},juce::dontSendNotification);populating=false;valueEdited=false;refreshTargets();refreshFields();
+        value.setText({},false);target.setText({},juce::dontSendNotification);populating=false;refreshTargets();refreshFields();
+        shownValue = value.getText();
         detail.setText(uiText("New mapping","Novo mapeamento"),juce::dontSendNotification);
         removeButton.setEnabled(false);applyButton.setButtonText(uiText("Add","Adicionar"));
     }
@@ -150,9 +155,21 @@ public:
     {
         Route row;row.enabled=active.getToggleState();row.type=selectedType();row.midiChannel=channel.getSelectedId()-1;
         row.data1=juce::roundToInt(first.getValue());row.data2=juce::roundToInt(second.getValue());row.value=value.getText();
-        const int selected=target.getSelectedId()-1;
-        row.target=juce::isPositiveAndBelow(selected,static_cast<int>(targetChoices.size()))?targetChoices[static_cast<std::size_t>(selected)].id:
-            (draftTargetID.isNotEmpty()&&target.getText()==nameForTarget(draftTargetID)?draftTargetID:target.getText().trim());
+        const auto text = targetText();
+        const int selected = text == target.getText() ? target.getSelectedId() - 1 : -1;
+        if (juce::isPositiveAndBelow(selected, static_cast<int>(targetChoices.size())))
+            row.target = targetChoices[static_cast<std::size_t>(selected)].id;
+        else
+            row.target = draftTargetID.isNotEmpty() && (text == nameForTarget(draftTargetID) || showingUnresolvedTarget())
+                       ? draftTargetID : text.trim();
+
+        if (juce::isPositiveAndBelow(editingIndex, static_cast<int>(rows.size())))
+        {
+            const auto& stored = rows[static_cast<std::size_t>(editingIndex)];
+            if (!target.isEnabled()) row.target = stored.target;
+            if (!second.isEnabled() && row.type == stored.type) row.data2 = stored.data2;
+            if (!hasValueDraft()) row.value = stored.value;
+        }
         return row;
     }
    #if defined(RELOADED_UI_SMOKE_FLOWS)
@@ -289,18 +306,40 @@ private:
     juce::TextButton newButton,removeButton,importButton,exportButton,applyButton,learnButton,cancelLearnButton;
     juce::ToggleButton active;juce::ComboBox type,target,channel;juce::Slider first,second;
     MappingValueEditor value;
-    int editingIndex=-1;bool populating=false,valueEdited=false;juce::String draftTargetID;juce::StringArray editedFields;
+    int editingIndex=-1;
+    bool populating=false;
+    juce::String draftTargetID, shownValue, unresolvedTargetLabel;
     std::optional<Route> learningDraft;
     int appliedMode = 0;
     static void label(juce::Label& label,const juce::String& text,float size=14.f)
     {label.setText(text,juce::dontSendNotification);label.setFont(uiFont(size,size>=20.f));label.setColour(juce::Label::textColourId,juce::Colour(0xffdfe5eb));}
     juce::String selectedType()const {const int index=type.getSelectedId()-1;return juce::isPositiveAndBelow(index,typeIDs.size())?typeIDs[index]:type.getText();}
     juce::String nameForTarget(const juce::String& id)const {for(const auto& c:targetChoices)if(c.id==id)return c.name;return id;}
+    bool hasValueDraft() const { return value.isEnabled() && value.getText() != shownValue; }
+    juce::String targetText() const
+    {
+        for (const auto* child : target.getChildren())
+            if (const auto* field = dynamic_cast<const juce::Label*>(child))
+                if (const auto* editor = field->getCurrentTextEditor())
+                    return editor->getText();
+        return target.getText();
+    }
+    bool showingUnresolvedTarget() const
+    {
+        return unresolvedTargetLabel.isNotEmpty() && target.getSelectedId() == 0 && targetText() == unresolvedTargetLabel;
+    }
     void refreshTargets()
     {
+        const bool keepUnresolved = showingUnresolvedTarget();
         const auto old=form().target;targetChoices=targetsForType?targetsForType(selectedType()):std::vector<Choice>{};
         target.clear(juce::dontSendNotification);for(std::size_t i=0;i<targetChoices.size();++i)target.addItem(targetChoices[i].name,static_cast<int>(i)+1);
-        draftTargetID=old;int found=0;for(std::size_t i=0;i<targetChoices.size();++i)if(targetChoices[i].id==old)found=static_cast<int>(i)+1;
+        draftTargetID=old;
+        if (keepUnresolved)
+        {
+            target.setText(unresolvedTargetLabel,juce::dontSendNotification);
+            return;
+        }
+        int found=0;for(std::size_t i=0;i<targetChoices.size();++i)if(targetChoices[i].id==old)found=static_cast<int>(i)+1;
         if(found)target.setSelectedId(found,juce::dontSendNotification);else target.setText(old,juce::dontSendNotification);
     }
     void applyModeChange()
@@ -314,8 +353,7 @@ private:
             second.setValue(0, juce::dontSendNotification);
         refreshTargets();
         refreshFields();
-        markEdited("type");
-        markEdited("data2");
+        draftChanged();
     }
 
     void refreshFields()
@@ -341,8 +379,10 @@ private:
     }
     void showUnresolvedTarget(const Route& row)
     {
+        draftTargetID = row.target;
+        unresolvedTargetLabel = unresolvedName(row);
         target.setSelectedId(0,juce::dontSendNotification);
-        target.setText(unresolvedName(row),juce::dontSendNotification);
+        target.setText(unresolvedTargetLabel,juce::dontSendNotification);
     }
     void showRouteDetails(const Route& row)
     {
@@ -351,55 +391,60 @@ private:
     }
     void showRow(int index)
     {
-        if(index<0||index>=static_cast<int>(rows.size()))return;if(onCancelLearn)onCancelLearn();editingIndex=index;editedFields.clear();const auto& row=rows[static_cast<std::size_t>(index)];
+        if(index<0||index>=static_cast<int>(rows.size()))return;if(onCancelLearn)onCancelLearn();editingIndex=index;unresolvedTargetLabel={};const auto& row=rows[static_cast<std::size_t>(index)];
         populating=true;active.setToggleState(row.enabled,juce::dontSendNotification);const int id=typeIDs.indexOf(row.type)+1;
         type.setSelectedId(id,juce::dontSendNotification);if(id==0)type.setText(row.type,juce::dontSendNotification);
         draftTargetID=row.target;target.setText(row.target,juce::dontSendNotification);refreshTargets();
         if(unresolvedPreset&&unresolvedPreset(row))showUnresolvedTarget(row);
         channel.setSelectedId(row.midiChannel+1,juce::dontSendNotification);first.setValue(row.data1,juce::dontSendNotification);second.setValue(row.data2,juce::dontSendNotification);
-        value.setText(row.value.toString(),false);populating=false;valueEdited=false;refreshFields();applyButton.setButtonText(uiText("Apply changes","Aplicar alterações"));removeButton.setEnabled(true);
+        value.setText(row.value.toString(),false);shownValue=value.getText();populating=false;refreshFields();applyButton.setButtonText(uiText("Apply changes","Aplicar alterações"));removeButton.setEnabled(true);
         showRouteDetails(row);
     }
     void commit()
     {
+        applyModeChange();
         auto row=form();
-        if(editingIndex>=0){const auto before=document.routeAt(editingIndex);
-            if(!editedFields.contains("enabled"))row.enabled=before.enabled;if(!editedFields.contains("type"))row.type=before.type;
-            if(!editedFields.contains("target"))row.target=before.target;if(!editedFields.contains("midiChannel"))row.midiChannel=before.midiChannel;
-            if(!editedFields.contains("data1"))row.data1=before.data1;if(!editedFields.contains("data2"))row.data2=before.data2;
-            if(!valueEdited)row.value=before.value;
-        }
+        const bool editedValue = hasValueDraft();
         juce::var converted=row.value;
-        if((editingIndex<0||valueEdited)&&value.isEnabled()&&parseValue){const auto result=parseValue(row,value.getText(),converted);if(result.failed()){status(result.getErrorMessage());return;}}
+        if((editingIndex<0||editedValue)&&value.isEnabled()&&parseValue){const auto result=parseValue(row,value.getText(),converted);if(result.failed()){status(result.getErrorMessage());return;}}
         row.value=converted;if(validateRoute){const auto result=validateRoute(row);if(result.failed()){status(result.getErrorMessage());return;}}
         juce::Result result=juce::Result::ok();int selected=editingIndex;
+        bool destinationChosen = editingIndex < 0;
         if(editingIndex<0){if(document.numRoutes()>=100){status(uiText("The limit of 100 MIDI mappings has been reached.","Limite de 100 mapeamentos MIDI atingido."));return;}
             std::uint32_t id=0;result=document.nextUnusedRoutingID(1,id);if(result.wasOk())result=document.appendRoute(id,row);selected=document.numRoutes()-1;}
         else {
             const auto before=document.routeAt(editingIndex);juce::NamedValueSet patch;
+            destinationChosen = target.isEnabled() && !showingUnresolvedTarget()
+                && (row.target != before.target || unresolvedTargetLabel.isNotEmpty());
             if(before.enabled!=row.enabled)patch.set("enabled",row.enabled);if(before.type!=row.type)patch.set("type",row.type);
             if(before.target!=row.target)patch.set("target",row.target);if(before.midiChannel!=row.midiChannel)patch.set("midiChannel",row.midiChannel);
             if(before.data1!=row.data1)patch.set("data1",row.data1);if(before.data2!=row.data2)patch.set("data2",row.data2);
-            if(valueEdited)patch.set("value",row.value);result=document.patchRouteAt(editingIndex,patch);
+            if(editedValue)patch.set("value",row.value);result=document.patchRouteAt(editingIndex,patch);
         }
         if(result.failed()){status(result.getErrorMessage());return;}
-        if(onRouteSaved)onRouteSaved(selected,editingIndex<0||editedFields.contains("target"));
+        if(onRouteSaved)onRouteSaved(selected,destinationChosen);
         refresh();if(onMappingsChanged)onMappingsChanged();selectRoute(selected);status(uiText("Mapping saved.","Mapeamento salvo."));
     }
     static bool sameDraft(const Route& left, const Route& right)
     {
         return left.enabled == right.enabled && left.type == right.type && left.target == right.target
             && left.midiChannel == right.midiChannel && left.data1 == right.data1 && left.data2 == right.data2
-            && left.value == right.value;
+            && left.value.equalsWithSameType(right.value);
     }
 
-    void markEdited(const juce::String& field)
+    Route visibleDraft() const
+    {
+        auto draft = form();
+        draft.value = value.getText();
+        return draft;
+    }
+
+    void draftChanged()
     {
         if (populating)
             return;
-        editedFields.addIfNotAlreadyThere(field);
         // A notification queued before Learn can describe the draft already accepted.
-        if (onCancelLearn && (!learningDraft || !sameDraft(*learningDraft, form())))
+        if (onCancelLearn && (!learningDraft || !sameDraft(*learningDraft, visibleDraft())))
             onCancelLearn();
     }
     void removeSelected()

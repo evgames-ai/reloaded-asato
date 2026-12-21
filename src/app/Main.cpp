@@ -757,7 +757,7 @@ public:
         midiMappings->unresolvedPreset=[this](const auto& row){return midiController->isUnresolvedPreset(row);};
         midiMappings->routeDiagnostic=[this](const auto& row){return midiController->diagnostic(row);};
         midiMappings->onStatus=[this](const auto& text){setStatus(text);};
-        midiMappings->onLearnRequested=[this](int,const auto& row){startMidiLearning(row);};
+        midiMappings->onLearnRequested=[this](int index,const auto& row){startMidiLearning(row,index);};
         midiMappings->onCancelLearn=[this]{midiController->cancelLearning();midiMappings->setLearning(false);};
         midiMappings->onImport=[this]{chooseMidiMappings(false);};midiMappings->onExport=[this]{chooseMidiMappings(true);};
         midiMappingsViewport.setViewedComponent(midiMappings.get(),false);midiMappingsViewport.setScrollBarsShown(true,false);
@@ -1661,9 +1661,10 @@ private:
         });
     }
 
-    void startMidiLearning(const midi::storage::MidiRoute& row)
+    void startMidiLearning(const midi::storage::MidiRoute& row,int editingIndex=-1)
     {
-        const auto result=midiController->beginLearning(row);midiMappings->setLearning(result.wasOk());
+        const auto result=midiController->beginLearning(row,editingIndex,juce::Time::getMillisecondCounterHiRes());
+        midiMappings->setLearning(result.wasOk());
         setStatus(result.wasOk()?uiText ("MIDI Learn is active. Move a controller or press the buttons. Cancel to stop learning.", "Aprendendo MIDI: mova o controle ou pressione os botões. Cancelar encerra a coleta."):result.getErrorMessage());
     }
 
