@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<modelDefinition class="model" tags="session,preset">
+    <properties>
+        <!-- This model holds the amp section parameters -->
+        <boolProperty
+            id="sectionActive"
+            default="true"/>
+    </properties>
+    <submodels>
+        <submodel id="cleanAmp"  definition="cleanAmpParametersModel.xml"/>
+        <submodel id="crunchAmp" definition="crunchAmpParametersModel.xml"/>
+        <submodel id="leadAmp"   definition="leadAmpParametersModel.xml"/>
+    </submodels>
+</modelDefinition>

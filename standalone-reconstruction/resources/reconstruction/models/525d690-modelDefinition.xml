@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<modelDefinition class="model">
+    <properties>
+<!--    Properties that need to be implemented in the specific plugin's model-->
+        <virtualProperty id="selectedSection"/>
+        <virtualProperty id="selectedAmp"/>
+
+<!--    Properties common to all archetype plugin models-->
+        <intProperty
+            id="numInputChannels"
+            default="1"
+            min="1"
+            max="2"/>
+        <intProperty
+            id="numOutputChannels"
+            default="1"
+            min="1"
+            max="2"/>
+    </properties>
+    <submodels>
+        <submodel id="midiMap" definition="midiRoutingListModel.xml"/>
+        <submodel id="preset"  definition="presetModel.xml"/>
+    </submodels>
+</modelDefinition>

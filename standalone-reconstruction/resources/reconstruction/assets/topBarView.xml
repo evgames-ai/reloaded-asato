@@ -1,0 +1,420 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout>
+    <view
+        name="topBarView"
+        styleName="transparentView"
+        wantsKeyboardFocus="true"
+        bounds="x:0%, y:0%, w:100%, h:100%">
+        <actions>
+            <action id="showRightClickMenu" event="mousePopupMenu"/>
+        </actions>
+        <subviews>
+
+            <!-- ========================================================== -->
+            <!-- Section Selection -->
+            <sectionButton
+                name="pedalSectionButton"
+                styleName="pedalSectionButton"
+                bounds="x:373px, y:12px, w:54px, h:54px"
+                mouseCursor="pointingHand"
+                tooltip="Pre Effects"
+                toggle="true"
+                tag="0">
+                <actions>
+                    <action id="selectSection" event="mouseDown"/>
+                    <action id="sectionActive" event="valueChange"/>
+                </actions>
+            </sectionButton>
+            <sectionButton
+                name="ampSectionButton"
+                styleName="ampSectionButton"
+                bounds="x:429px, y:12px, w:54px, h:54px"
+                mouseCursor="pointingHand"
+                tooltip="Amp"
+                tag="1">
+                <actions>
+                    <action id="selectSection" event="mouseDown"/>
+                    <action id="sectionActive" event="valueChange"/>
+                </actions>
+            </sectionButton>
+            <sectionButton
+                name="cabSectionButton"
+                styleName="cabSectionButton"
+                bounds="x:485px, y:12px, w:54px, h:54px"
+                mouseCursor="pointingHand"
+                tooltip="Cab"
+                toggle="true"
+                tag="2">
+                <actions>
+                    <action id="selectSection" event="mouseDown"/>
+                    <action id="sectionActive" event="valueChange"/>
+                </actions>
+            </sectionButton>
+            <sectionButton
+                name="eqSectionButton"
+                styleName="eqSectionButton"
+                bounds="x:541px, y:12px, w:54px, h:54px"
+                mouseCursor="pointingHand"
+                tooltip="EQ"
+                toggle="true"
+                tag="3">
+                <actions>
+                    <action id="selectSection" event="mouseDown"/>
+                    <action id="sectionActive" event="valueChange"/>
+                </actions>
+            </sectionButton>
+            <sectionButton
+                name="fxSectionButton"
+                styleName="fxSectionButton"
+                bounds="x:597px, y:12px, w:54px, h:54px"
+                mouseCursor="pointingHand"
+                tooltip="Post Effects"
+                toggle="true"
+                tag="4">
+                <actions>
+                    <action id="selectSection" event="mouseDown"/>
+                    <action id="sectionActive" event="valueChange"/>
+                </actions>
+            </sectionButton>
+
+            <!-- ========================================================== -->
+            <!-- Utility Section -->
+
+            <!-- ====================================================== -->
+            <!-- Input -->
+            <view
+                name="inputMeterBkgMono"
+                styleName="meterBackgroundView"
+                bounds="rx:32px, ry:80px, w:7px, h:110px">
+                <subviews>
+                    <view
+                        name="inputClipMono"
+                        styleName="redView"
+                        bounds="rx:1px, ry:1px, w:5px, h:4px">
+                        <actions>
+                            <action id="resetInputMeterClips" event="mouseDown"/>
+                        </actions>
+                    </view>
+
+                    <barMeter
+                        name="inputMeterMono"
+                        styleName="barMeterVertical"
+                        setpoint="0.775"
+                        bounds="rx:1px, ry:5px, w:5px, h:104px">
+                        <actions>
+                            <action id="resetInputMeterClips" event="mouseDown"/>
+                        </actions>
+                    </barMeter>
+                </subviews>
+                <actions>
+                    <action id="resetInputMeterClips" event="mouseDown"/>
+                </actions>
+            </view>
+
+            <view
+                name="inputMeterBkgStereo"
+                styleName="meterBackgroundView"
+                bounds="rx:30px, ry:80px, w:11px, h:110px">
+                <subviews>
+                    <view
+                        name="inputClipL"
+                        styleName="redView"
+                        bounds="rx:1px, ry:1px, w:4px, h:4px">
+                        <actions>
+                            <action id="resetInputMeterClips" event="mouseDown"/>
+                        </actions>
+                    </view>
+                    <view
+                        name="inputClipR"
+                        styleName="redView"
+                        bounds="rx:6px, ry:1px, w:4px, h:4px">
+                        <actions>
+                            <action id="resetInputMeterClips" event="mouseDown"/>
+                        </actions>
+                    </view>
+
+                    <barMeter
+                        name="inputMeterL"
+                        styleName="barMeterVertical"
+                        setpoint="0.775"
+                        bounds="rx:1px, ry:5px, w:4px, h:104px">
+                        <actions>
+                            <action id="resetInputMeterClips" event="mouseDown"/>
+                        </actions>
+                    </barMeter>
+                    <barMeter
+                        name="inputMeterR"
+                        styleName="barMeterVertical"
+                        setpoint="0.775"
+                        bounds="rx:6px, ry:5px, w:4px, h:104px">
+                        <actions>
+                            <action id="resetInputMeterClips" event="mouseDown"/>
+                        </actions>
+                    </barMeter>
+                </subviews>
+                <actions>
+                    <action id="resetInputMeterClips" event="mouseDown"/>
+                </actions>
+            </view>
+
+            <textLabel
+                name="inputLabel"
+                styleName="topBarTextLabel"
+                bounds="x:61px, y:84px, w:50px, h:14px"
+                text="INPUT">
+            </textLabel>
+            <pluginKnob
+                name="inputKnob"
+                styleName="asatoPluginKnob"
+                bounds="x:55px, y:106px, w:60px, h:60px"
+                startFromCenter="true"/>
+
+            <pluginParameterTextEditor
+                name="inputEditor"
+                styleName="topBarTextEditor"
+                bounds="mx:87px, ry:166px, w:60px, h:14px"
+                maxNumChars="7"
+                wantsKeyboardFocus="true"
+                allowedChars="0123456789.,-"
+                tag="0"/>
+
+            <view
+                name="inputGateSeparator"
+                styleName="separatorView"
+                bounds="x:142px, y:80px, w:1px, h:100px"/>
+
+            <!-- ====================================================== -->
+            <!-- Gate -->
+
+            <textButton
+                name="gateSwitch"
+                styleName="topBarTextButton"
+                bounds="x:170px, y:81px, w:61px, h:20px"
+                text="GATE"
+                mouseCursor="pointingHand">
+                <subviews>
+                    <pluginSwitch
+                        name="smallGateSwitch"
+                        styleName="smallHorizontalPluginSwitch"
+                        mouseCursor="pointingHand"
+                        bounds="rx:36px, my:50%, w:20px, h:12px"/>
+                </subviews>
+            </textButton>
+
+            <pluginKnob
+                name="gateKnob"
+                styleName="asatoPluginKnob"
+                bounds="x:170px, y:106px, w:60px, h:60px"/>
+
+            <pluginParameterTextEditor
+                name="gateEditor"
+                styleName="topBarTextEditor"
+                bounds="mx:202px, ry:166px, w:64px, h:14px"
+                maxNumChars="7"
+                wantsKeyboardFocus="true"
+                allowedChars="0123456789.,-"
+                tag="0"/>
+
+            <!-- ====================================================== -->
+            <!-- Transpose -->
+            <textLabel
+                name="transposeLabel"
+                styleName="topBarTextLabel"
+                bounds="x:249px, y:84px, w:80px, h:14px"
+                text="TRANSPOSE">
+            </textLabel>
+
+            <pluginKnob
+                name="transposeKnob"
+                styleName="asatoPluginKnob"
+                bounds="x:259px, y:106px, w:60px, h:60px"
+                startFromCenter="true"/>
+
+            <pluginParameterTextEditor
+                name="transposeEditor"
+                styleName="topBarTextEditor"
+                bounds="mx:292px, ry:166px, w:50px, h:14px"
+                maxNumChars="7"
+                wantsKeyboardFocus="true"
+                allowedChars="0123456789-"
+                tag="0"/>
+
+            <!-- ====================================================== -->
+            <!-- input mode (mono/stereo) -->
+            <textLabel
+                name="stereoLabel"
+                styleName="topBarTextLabel"
+                bounds="x:345px, y:84px, w:80px, h:14px"
+                text="INPUT MODE">
+            </textLabel>
+
+            <textButton
+                name="stereoButton"
+                styleName="monoStereoTextButton"
+                bounds="x:375px, y:115px, w:45px, h:14px"
+                text="Stereo"
+                mouseCursor="pointingHand"
+                tag="1">
+            </textButton>
+
+            <textButton
+                name="monoButton"
+                styleName="monoStereoTextButton"
+                bounds="x:375px, y:140px, w:40px, h:14px"
+                text="Mono"
+                mouseCursor="pointingHand"
+                tag="0">
+            </textButton>
+
+            <pluginSwitch
+                name="stereoSwitch"
+                styleName="bigVerticalPluginSwitch"
+                bounds="x:351px, y:112px, w:22px, h:48px"
+                mouseCursor="pointingHand">
+            </pluginSwitch>
+
+            <!-- ====================================================== -->
+            <!-- Preset -->
+            <view
+                name="presetBarContainerView"
+                styleName="transparentView"
+                bounds="x:447px, y:80px, w:296px, h:100px"/>
+
+            <!-- ====================================================== -->
+            <!-- Doubler -->
+
+            <textButton
+                name="doublerSwitch"
+                styleName="topBarTextButton"
+                bounds="x:768px, y:81px, w:84px, h:20px"
+                text="DOUBLER"
+                mouseCursor="pointingHand">
+                <subviews>
+                    <pluginSwitch
+                        name="smallDoublerSwitch"
+                        styleName="smallHorizontalPluginSwitch"
+                        mouseCursor="pointingHand"
+                        bounds="rx:59px, my:50%, w:20px, h:12px"/>
+                </subviews>
+            </textButton>
+
+            <pluginKnob
+                name="doublerSpreadKnob"
+                styleName="asatoPluginKnob"
+                bounds="x:780px, y:106px, w:60px, h:60px"/>
+
+            <pluginParameterTextEditor
+                name="doublerSpreadEditor"
+                styleName="topBarTextEditor"
+                bounds="mx:812px, ry:166px, w:55px, h:14px"
+                maxNumChars="7"
+                wantsKeyboardFocus="true"
+                allowedChars="0123456789.,-"
+                tag="0"/>
+
+            <view
+                name="doublerOutputSeparator"
+                styleName="separatorView"
+                bounds="x:877px, y:80px, w:1px, h:100px"/>
+
+            <!-- ====================================================== -->
+            <!-- Output -->
+            <textLabel
+                name="outputLabel"
+                styleName="topBarTextLabel"
+                bounds="x:909px, y:84px, w:53px, h:14px"
+                text="OUTPUT">
+            </textLabel>
+
+            <pluginKnob
+                name="outputKnob"
+                styleName="asatoPluginKnob"
+                bounds="x:905px, y:106px, w:60px, h:60px"
+                startFromCenter="true"/>
+
+            <pluginParameterTextEditor
+                name="outputEditor"
+                styleName="topBarTextEditor"
+                bounds="mx:937px, ry:166px, w:64px, h:14px"
+                maxNumChars="7"
+                wantsKeyboardFocus="true"
+                allowedChars="0123456789.,-"
+                tag="0"/>
+
+            <view
+                name="outputMeterBkgMono"
+                styleName="meterBackgroundView"
+                bounds="rx:983px, ry:80px, w:7px, h:110px">
+                <subviews>
+                    <view
+                        name="outputClipMono"
+                        styleName="redView"
+                        bounds="rx:1px, ry:1px, w:5px, h:4px">
+                        <actions>
+                            <action id="resetOutputMeterClips" event="mouseDown"/>
+                        </actions>
+                    </view>
+                    <barMeter
+                        name="outputMeterMono"
+                        styleName="barMeterVertical"
+                        setpoint="0.775"
+                        bounds="rx:1px, ry:1px, w:5px, h:108px">
+                        <actions>
+                            <action id="resetOutputMeterClips" event="mouseDown"/>
+                        </actions>
+                    </barMeter>
+                </subviews>
+                <actions>
+                    <action id="resetOutputMeterClips" event="mouseDown"/>
+                </actions>
+            </view>
+
+            <view
+                name="outputMeterBkgStereo"
+                styleName="meterBackgroundView"
+                bounds="rx:981px, ry:80px, w:11px, h:110px">
+                <subviews>
+                    <view
+                        name="outputClipL"
+                        styleName="redView"
+                        bounds="rx:1px, ry:1px, w:4px, h:4px">
+                        <actions>
+                            <action id="resetOutputMeterClips" event="mouseDown"/>
+                        </actions>
+                    </view>
+                    <view
+                        name="outputClipR"
+                        styleName="redView"
+                        bounds="rx:6px, ry:1px, w:4px, h:4px">
+                        <actions>
+                            <action id="resetOutputMeterClips" event="mouseDown"/>
+                        </actions>
+                    </view>
+
+                    <barMeter
+                        name="outputMeterL"
+                        styleName="barMeterVertical"
+                        setpoint="0.775"
+                        bounds="rx:1px, ry:5px, w:4px, h:104px">
+                        <actions>
+                            <action id="resetOutputMeterClips" event="mouseDown"/>
+                        </actions>
+                    </barMeter>
+                    <barMeter
+                        name="outputMeterR"
+                        styleName="barMeterVertical"
+                        setpoint="0.775"
+                        bounds="rx:6px, ry:5px, w:4px, h:104px">
+                        <actions>
+                            <action id="resetOutputMeterClips" event="mouseDown"/>
+                        </actions>
+                    </barMeter>
+                </subviews>
+                <actions>
+                    <action id="resetOutputMeterClips" event="mouseDown"/>
+                </actions>
+            </view>
+
+        </subviews>
+    </view>
+</layout>

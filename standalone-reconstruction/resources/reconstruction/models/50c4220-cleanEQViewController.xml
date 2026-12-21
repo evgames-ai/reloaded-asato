@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<cleanEQViewController
+    layout="cleanEQView.xml"
+    attachedModelPath="/parameters/eqParameters/cleanEQ">
+    <children>
+    </children>
+    <controls>
+        <midiLearnControl widget="activeSwitch" parameterId="cleanEQActive"/>
+        <midiLearnControl widget="band1Slider"  parameterId="cleanEQBand1"/>
+        <midiLearnControl widget="band2Slider"  parameterId="cleanEQBand2"/>
+        <midiLearnControl widget="band3Slider"  parameterId="cleanEQBand3"/>
+        <midiLearnControl widget="band4Slider"  parameterId="cleanEQBand4"/>
+        <midiLearnControl widget="band5Slider"  parameterId="cleanEQBand5"/>
+        <midiLearnControl widget="band6Slider"  parameterId="cleanEQBand6"/>
+        <midiLearnControl widget="band7Slider"  parameterId="cleanEQBand7"/>
+        <midiLearnControl widget="band8Slider"  parameterId="cleanEQBand8"/>
+        <midiLearnControl widget="band9Slider"  parameterId="cleanEQBand9"/>
+        <midiLearnControl widget="hpfKnob"      parameterId="cleanEQHpf"/>
+        <midiLearnControl widget="lpfKnob"      parameterId="cleanEQLpf"/>
+
+        <midiLearnControl widget="band1Editor"  parameterId="cleanEQBand1"/>
+        <midiLearnControl widget="band2Editor"  parameterId="cleanEQBand2"/>
+        <midiLearnControl widget="band3Editor"  parameterId="cleanEQBand3"/>
+        <midiLearnControl widget="band4Editor"  parameterId="cleanEQBand4"/>
+        <midiLearnControl widget="band5Editor"  parameterId="cleanEQBand5"/>
+        <midiLearnControl widget="band6Editor"  parameterId="cleanEQBand6"/>
+        <midiLearnControl widget="band7Editor"  parameterId="cleanEQBand7"/>
+        <midiLearnControl widget="band8Editor"  parameterId="cleanEQBand8"/>
+        <midiLearnControl widget="band9Editor"  parameterId="cleanEQBand9"/>
+        <midiLearnControl widget="hpfEditor"    parameterId="cleanEQHpf"/>
+        <midiLearnControl widget="lpfEditor"    parameterId="cleanEQLpf"/>
+
+        <buttonOnOffControl widget="activeSwitch" property="cleanEQActive"/>
+        <buttonOnOffControl widget="activeLed"    property="cleanEQActive"/>
+        <sliderControl      widget="band1Slider"  property="cleanEQBand1" incrementStep="0.1" bigIncrementMult="10"/>
+        <sliderControl      widget="band2Slider"  property="cleanEQBand2" incrementStep="0.1" bigIncrementMult="10"/>
+        <sliderControl      widget="band3Slider"  property="cleanEQBand3" incrementStep="0.1" bigIncrementMult="10"/>
+        <sliderControl      widget="band4Slider"  property="cleanEQBand4" incrementStep="0.1" bigIncrementMult="10"/>
+        <sliderControl      widget="band5Slider"  property="cleanEQBand5" incrementStep="0.1" bigIncrementMult="10"/>
+        <sliderControl      widget="band6Slider"  property="cleanEQBand6" incrementStep="0.1" bigIncrementMult="10"/>
+        <sliderControl      widget="band7Slider"  property="cleanEQBand7" incrementStep="0.1" bigIncrementMult="10"/>
+        <sliderControl      widget="band8Slider"  property="cleanEQBand8" incrementStep="0.1" bigIncrementMult="10"/>
+        <sliderControl      widget="band9Slider"  property="cleanEQBand9" incrementStep="0.1" bigIncrementMult="10"/>
+        <sliderControl      widget="hpfKnob"      property="cleanEQHpf"   incrementStep="0.1" bigIncrementMult="10"/>
+        <sliderControl      widget="lpfKnob"      property="cleanEQLpf"   incrementStep="0.1" bigIncrementMult="10"/>
+
+        <textEditorControl  widget="band1Editor"  property="cleanEQBand1"/>
+        <textEditorControl  widget="band2Editor"  property="cleanEQBand2"/>
+        <textEditorControl  widget="band3Editor"  property="cleanEQBand3"/>
+        <textEditorControl  widget="band4Editor"  property="cleanEQBand4"/>
+        <textEditorControl  widget="band5Editor"  property="cleanEQBand5"/>
+        <textEditorControl  widget="band6Editor"  property="cleanEQBand6"/>
+        <textEditorControl  widget="band7Editor"  property="cleanEQBand7"/>
+        <textEditorControl  widget="band8Editor"  property="cleanEQBand8"/>
+        <textEditorControl  widget="band9Editor"  property="cleanEQBand9"/>
+        <textEditorControl  widget="hpfEditor"    property="cleanEQHpf"/>
+        <textEditorControl  widget="lpfEditor"    property="cleanEQLpf"/>
+    </controls>
+</cleanEQViewController>

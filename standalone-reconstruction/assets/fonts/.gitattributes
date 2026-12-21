@@ -1,0 +1,2 @@
+# Package the upstream font license notices byte-for-byte.
+*-OFL.txt -text -whitespace

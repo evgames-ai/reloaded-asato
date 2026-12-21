@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout>
+    <ampView
+        name="crunchEQView"
+        styleName="asatoCrunchEQView"
+        wantsKeyboardFocus="true"
+        bounds="x:0%, y:0%, w:100%, h:100%">
+        <actions>
+            <action id="showRightClickMenu" event="mousePopupMenu"/>
+        </actions>
+        <subviews>
+            <imageButton
+                name="activeSwitch"
+                styleName="eqViewSwitch"
+                bounds="rx:150px, ry:437px, w:65px, h:65px"/>
+            <imageButton
+                name="activeLed"
+                styleName="eqViewLED"
+                allowClicks="false"
+                bounds="rx:811px, ry:436px, w:63px, h:63px"/>
+            <rotaryFilmStripKnob
+                name="hpfKnob"
+                styleName="eqStarEQViewKnob"
+                bounds="rx:128px, ry:328px, w:110px, h:110px"
+                wantsKeyboardFocus="true"/>
+            <rotaryFilmStripKnob
+                name="lpfKnob"
+                styleName="eqStarEQViewKnob"
+                bounds="rx:785px, ry:328px, w:110px, h:110px"
+                wantsKeyboardFocus="true"/>
+            <imageSlider
+                name="band1Slider"
+                styleName="eqStarSlider"
+                bounds="rx:242px, ry:313px, w:60px, h:189px"/>
+            <imageSlider
+                name="band2Slider"
+                styleName="eqStarSlider"
+                bounds="rx:303px, ry:313px, w:60px, h:189px"/>
+            <imageSlider
+                name="band3Slider"
+                styleName="eqStarSlider"
+                bounds="rx:363px, ry:313px, w:60px, h:189px"/>
+            <imageSlider
+                name="band4Slider"
+                styleName="eqStarSlider"
+                bounds="rx:424px, ry:313px, w:60px, h:189px"/>
+            <imageSlider
+                name="band5Slider"
+                styleName="eqStarSlider"
+                bounds="rx:484px, ry:313px, w:60px, h:189px"/>
+            <imageSlider
+                name="band6Slider"
+                styleName="eqStarSlider"
+                bounds="rx:544px, ry:313px, w:60px, h:189px"/>
+            <imageSlider
+                name="band7Slider"
+                styleName="eqStarSlider"
+                bounds="rx:604px, ry:313px, w:60px, h:189px"/>
+            <imageSlider
+                name="band8Slider"
+                styleName="eqStarSlider"
+                bounds="rx:664px, ry:313px, w:60px, h:189px"/>
+            <imageSlider
+                name="band9Slider"
+                styleName="eqStarSlider"
+                bounds="rx:724px, ry:313px, w:60px, h:189px"/>
+            <pluginParameterTextEditor
+                name="hpfEditor"
+                styleName="asatoEQKnobsTextEditor"
+                bounds="rx:185px, ry:315px, w:57px, h:14px"
+                maxNumChars="7"
+                wantsKeyboardFocus="true"
+                allowedChars="0123456789.,-">
+                <actions>
+                    <action id="allowHpfEditorEditsFocusLost" event="focusLost"/>
+                </actions>
+            </pluginParameterTextEditor>
+            <pluginParameterTextEditor
+                name="hpfEditorOffLabel"
+                styleName="asatoEQKnobsTextEditor"
+                bounds="rx:185px, ry:315px, w:57px, h:14px"
+                maxNumChars="7"
+                wantsKeyboardFocus="true"
+                allowedChars="0123456789.,-">
+                <actions>
+                    <action id="allowHpfEditorEdits" event="mouseDown"/>
+                </actions>
+            </pluginParameterTextEditor>
+            <pluginParameterTextEditor
+                name="lpfEditor"
+                styleName="asatoEQKnobsTextEditor"
+                bounds="rx:840px, ry:315px, w:57px, h:14px"
+                maxNumChars="7"
+                wantsKeyboardFocus="true"
+                allowedChars="0123456789.,-">
+                <actions>
+                    <action id="allowLpfEditorEditsFocusLost" event="focusLost"/>
+                </actions>
+            </pluginParameterTextEditor>
+            <pluginParameterTextEditor
+                name="lpfEditorOffLabel"
+                styleName="asatoEQKnobsTextEditor"
+                bounds="rx:840px, ry:315px, w:57px, h:14px"
+                maxNumChars="7"
+                wantsKeyboardFocus="true"
+                allowedChars="0123456789.,-">
+                <actions>
+                    <action id="allowLpfEditorEdits" event="mouseDown"/>
+                </actions>
+            </pluginParameterTextEditor>
+            <pluginParameterTextEditor
+                name="band1Editor"
+                styleName="asatoEQTextEditor"
+                bounds="rx:249px, ry:315px, w:50px, h:13px"
+                maxNumChars="7"
+                wantsKeyboardFocus="true"
+                allowedChars="0123456789.,-"/>
+            <pluginParameterTextEditor
+                name="band2Editor"
+                styleName="asatoEQTextEditor"
+                bounds="rx:310px, ry:315px, w:50px, h:13px"
+                maxNumChars="7"
+                wantsKeyboardFocus="true"
+                allowedChars="0123456789.,-"/>
+            <pluginParameterTextEditor
+                name="band3Editor"
+                styleName="asatoEQTextEditor"
+                bounds="rx:373px, ry:315px, w:50px, h:13px"
+                maxNumChars="7"
+                wantsKeyboardFocus="true"
+                allowedChars="0123456789.,-"/>
+            <pluginParameterTextEditor
+                name="band4Editor"
+                styleName="asatoEQTextEditor"
+                bounds="rx:431px, ry:315px, w:50px, h:13px"
+                maxNumChars="7"
+                wantsKeyboardFocus="true"
+                allowedChars="0123456789.,-"/>
+            <pluginParameterTextEditor
+                name="band5Editor"
+                styleName="asatoEQTextEditor"
+                bounds="rx:491px, ry:315px, w:50px, h:13px"
+                maxNumChars="7"
+                wantsKeyboardFocus="true"
+                allowedChars="0123456789.,-"/>
+            <pluginParameterTextEditor
+                name="band6Editor"
+                styleName="asatoEQTextEditor"
+                bounds="rx:552px, ry:315px, w:50px, h:13px"
+                maxNumChars="7"
+                wantsKeyboardFocus="true"
+                allowedChars="0123456789.,-"/>
+            <pluginParameterTextEditor
+                name="band7Editor"
+                styleName="asatoEQTextEditor"
+                bounds="rx:612px, ry:315px, w:50px, h:13px"
+                maxNumChars="7"
+                wantsKeyboardFocus="true"
+                allowedChars="0123456789.,-"/>
+            <pluginParameterTextEditor
+                name="band8Editor"
+                styleName="asatoEQTextEditor"
+                bounds="rx:673px, ry:315px, w:50px, h:13px"
+                maxNumChars="7"
+                wantsKeyboardFocus="true"
+                allowedChars="0123456789.,-"/>
+            <pluginParameterTextEditor
+                name="band9Editor"
+                styleName="asatoEQTextEditor"
+                bounds="rx:733px, ry:315px, w:50px, h:13px"
+                maxNumChars="7"
+                wantsKeyboardFocus="true"
+                allowedChars="0123456789.,-"/>
+        </subviews>
+    </ampView>
+</layout>

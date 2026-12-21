@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<leadAmpCabViewController
+    layout="leadAmpCabView.xml"
+    attachedModelPath="/parameters/ampParameters/leadAmp">
+    <children>
+    </children>
+    <controls>
+        <midiLearnControl widget="activeSwitch" parameterId="ampActive"/>
+        <midiLearnControl widget="brightSwitch" parameterId="leadAmpBright"/>
+        <midiLearnControl widget="gainKnob"     parameterId="leadAmpGain"/>
+        <midiLearnControl widget="bassKnob"     parameterId="leadAmpBass"/>
+        <midiLearnControl widget="midKnob"      parameterId="leadAmpMid"/>
+        <midiLearnControl widget="trebleKnob"   parameterId="leadAmpTreble"/>
+        <midiLearnControl widget="shiftSwitch"  parameterId="leadAmpShift"/>
+        <midiLearnControl widget="masterKnob"   parameterId="leadAmpMaster"/>
+        <midiLearnControl widget="presenceKnob" parameterId="leadAmpPresence"/>
+        <midiLearnControl widget="outputKnob"   parameterId="leadAmpOutput"/>
+
+        <buttonOnOffControl widget="activeSwitch" property="/parameters/ampParameters:sectionActive"/>
+        <buttonOnOffControl widget="activeLed"    property="/parameters/ampParameters:sectionActive"/>
+        <sliderControl      widget="gainKnob"     property="leadAmpGain"     incrementStep="0.01" bigIncrementMult="10"/>
+        <buttonOnOffControl widget="brightSwitch" property="leadAmpBright"/>
+        <buttonOnOffControl widget="brightLed"    property="leadAmpBright"/>
+        <sliderControl      widget="bassKnob"     property="leadAmpBass"     incrementStep="0.01" bigIncrementMult="10"/>
+        <sliderControl      widget="midKnob"      property="leadAmpMid"      incrementStep="0.01" bigIncrementMult="10"/>
+        <sliderControl      widget="trebleKnob"   property="leadAmpTreble"   incrementStep="0.01" bigIncrementMult="10"/>
+        <buttonOnOffControl widget="shiftSwitch"  property="leadAmpShift"/>
+        <buttonOnOffControl widget="shiftLed"     property="leadAmpShift"/>
+        <sliderControl      widget="masterKnob"   property="leadAmpMaster"   incrementStep="0.01" bigIncrementMult="10"/>
+        <sliderControl      widget="presenceKnob" property="leadAmpPresence" incrementStep="0.01" bigIncrementMult="10"/>
+        <sliderControl      widget="outputKnob"   property="leadAmpOutput"   incrementStep="0.01" bigIncrementMult="10"/>
+    </controls>
+</leadAmpCabViewController>

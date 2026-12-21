@@ -1,0 +1,16 @@
+
+ {0x140619660,3998,true},{0x14061a600,1343,true},{0x140618ed0,929,true},{0x14061eeb0,2891,true},
+ {0x1405ab190,188,true},{0x1405ab250,188,true},{0x1421460a0,103,true},
+ {0x1406207b0,5301,true},{0x140581540,20,true},{0x140581560,20,true},{0x140584f40,20,true},
+ {0x1415fb3d0,1,true}, // only stack-probe shim; arithmetic entry bytes unmodified
+ {0x140581f40,382,true},{0x14057ed70,136,true},{0x1403e9550,9,true},
+ {0x1416429a8,100,true},{0x141642a0c,100,true},{0x1416464b0,73,true},
+ {0x1403e9630,11,true},{0x142193f14,577,true},{0x14044f710,5,true},{0x142194558,101,true},{0x1416463d8,213,true},
+ {0x145cdf768,0x2480,false},{0x14530bdc8,32,false},{0x14530bde8,16,false},
+ {0x145a49040,0x800,false},{0x1459a6d08,64,false},
+{0x14061e5e0,2244,true},{0x1421781c0,442,true},
+{0x14061d0a0,2054,true},{0x1405873f0,210,true},{0x142188300,544,true},
+{0x14061ae30,812,true},{0x142184260,724,true},{0x142183dd0,1158,true},
+{0x1403fd610,16,true},{0x1403e9610,11,true},{0x140485860,16,true},
+{0x145c65810,39220,false},{0x145c6f150,39220,false},
+{0x141620750,1424,true},{0x145eca8a0,4,false},

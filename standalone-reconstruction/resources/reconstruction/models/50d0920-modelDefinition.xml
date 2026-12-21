@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<modelDefinition class="model" tags="">
+    <properties>
+        <!-- This model holds the Modulation Pedal parameters -->
+        <boolProperty
+            id="modActive"
+            default="false"
+            tags="session,preset"/>
+        <doubleProperty
+            id="modSpeed"
+            textConversion="rate"
+            default="3.92"
+            min="0.69"
+            max="7.19"
+            tags="session,preset"/>
+        <doubleProperty
+            id="modIntensity"
+            textConversion="percentage"
+            default="0.5"
+            min="0.0"
+            max="1.0"
+            tags="session,preset"/>
+        <doubleProperty
+            id="modulationMeter"
+            default="0.5"
+            min="0.0"
+            max="1.0"/>
+        <enumProperty
+            id="modMode"
+            default="0"
+            type="intProperty"
+            tags="session,preset">
+            <enumValues>
+                <enumValue value="0" name="Tremolo"/>
+                <enumValue value="1" name="Chorus"/>
+                <enumValue value="2" name="Vibrato"/>
+            </enumValues>
+        </enumProperty>
+    </properties>
+    <submodels>
+    </submodels>
+</modelDefinition>

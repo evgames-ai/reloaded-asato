@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<topBarViewController
+    layout="topBarView.xml"
+    view="topBarView"
+    attachedModelPath="/parameters">
+    <controls>
+        <meterControl     widget="inputMeterMono" property="/meters:inputMeterMono"/>
+        <meterControl     widget="inputMeterL"    property="/meters:inputMeterL"/>
+        <meterControl     widget="inputMeterR"    property="/meters:inputMeterR"/>
+
+        <meterControl     widget="outputMeterMono" property="/meters:outputMeterMono"/>
+        <meterControl     widget="outputMeterL"    property="/meters:outputMeterL"/>
+        <meterControl     widget="outputMeterR"    property="/meters:outputMeterR"/>
+
+        <midiLearnControl widget="inputKnob"           parameterId="inputGain"/>
+        <midiLearnControl widget="inputEditor"         parameterId="inputGain"/>
+        <midiLearnControl widget="outputKnob"          parameterId="outputGain"/>
+        <midiLearnControl widget="outputEditor"        parameterId="outputGain"/>
+        <midiLearnControl widget="gateSwitch"          parameterId="gateActive"/>
+        <midiLearnControl widget="gateKnob"            parameterId="gateThreshold"/>
+        <midiLearnControl widget="gateEditor"          parameterId="gateThreshold"/>
+        <midiLearnControl widget="transposeKnob"       parameterId="transpose"/>
+        <midiLearnControl widget="transposeEditor"     parameterId="transpose"/>
+        <midiLearnControl widget="doublerSwitch"       parameterId="doublerActive"/>
+        <midiLearnControl widget="doublerSpreadKnob"   parameterId="doublerSpread"/>
+        <midiLearnControl widget="doublerSpreadEditor" parameterId="doublerSpread"/>
+
+        <buttonOnOffControl widget="stereoSwitch" property="/:selectedMode"/>
+        <buttonRadioControl widget="monoButton"   property="/:selectedMode" radioValue="0"/>
+        <buttonRadioControl widget="stereoButton" property="/:selectedMode" radioValue="1"/>
+
+        <sliderControl      widget="inputKnob"           property="inputGain"     incrementStep="0.1"  bigIncrementMult="10"/>
+        <textEditorControl  widget="inputEditor"         property="inputGain"/>
+        <sliderControl      widget="outputKnob"          property="outputGain"    incrementStep="0.1"  bigIncrementMult="10"/>
+        <textEditorControl  widget="outputEditor"        property="outputGain"/>
+        <buttonOnOffControl widget="gateSwitch"          property="gateActive"/>
+        <buttonOnOffControl widget="smallGateSwitch"     property="gateActive"/>
+        <sliderControl      widget="gateKnob"            property="gateThreshold" incrementStep="0.1"  bigIncrementMult="10"/>
+        <textEditorControl  widget="gateEditor"          property="gateThreshold"/>
+        <sliderControl      widget="transposeKnob"       property="transpose"     incrementStep="1"    bigIncrementMult="12"/>
+        <textEditorControl  widget="transposeEditor"     property="transpose"/>
+        <buttonOnOffControl widget="doublerSwitch"       property="doublerActive"/>
+        <buttonOnOffControl widget="smallDoublerSwitch"  property="doublerActive"/>
+        <sliderControl      widget="doublerSpreadKnob"   property="doublerSpread" incrementStep="0.01" bigIncrementMult="100"/>
+        <textEditorControl  widget="doublerSpreadEditor" property="doublerSpread"/>
+    </controls>
+    <children>
+        <child name="presetBarViewController" definition="presetBarViewController.xml"/>
+    </children>
+</topBarViewController>

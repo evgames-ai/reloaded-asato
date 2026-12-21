@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rightCabPanelViewController
+    layout="rightCabPanelView.xml"
+    attachedModelPath="/parameters/cabParameters">
+    <children>
+    </children>
+    <controls>
+        <midiLearnControl widget="cabActiveSwitch"          parameterId="rightCabActive"/>
+        <midiLearnControl widget="positionKnob"             parameterId="rightCabPosition"/>
+        <midiLearnControl widget="positionEditor"           parameterId="rightCabPosition"/>
+        <midiLearnControl widget="distanceKnob"             parameterId="rightCabDistance"/>
+        <midiLearnControl widget="distanceEditor"           parameterId="rightCabDistance"/>
+        <midiLearnControl widget="micLevelKnob"             parameterId="rightCabMicLevel"/>
+        <midiLearnControl widget="micLevelEditor"           parameterId="rightCabMicLevel"/>
+        <midiLearnControl widget="panKnob"                  parameterId="rightCabPan"/>
+        <midiLearnControl widget="panEditor"                parameterId="rightCabPan"/>
+        <midiLearnControl widget="roomSwitch"               parameterId="rightRoomActive"/>
+        <midiLearnControl widget="roomLevelKnob"            parameterId="rightRoomMicLevel"/>
+        <midiLearnControl widget="roomLevelEditor"          parameterId="rightRoomMicLevel"/>
+        <midiLearnControl widget="cabPhaseButton"           parameterId="rightCabPhase"/>
+        <midiLearnControl widget="micCab0SelectionComboBox" parameterId="rightCab0MicType"/>
+        <midiLearnControl widget="micCab1SelectionComboBox" parameterId="rightCab1MicType"/>
+        <midiLearnControl widget="micCab2SelectionComboBox" parameterId="rightCab2MicType"/>
+
+        <buttonOnOffControl widget="cabActiveSwitch" property="rightCabActive"/>
+        <sliderControl      widget="positionKnob"    property="rightCabPosition" incrementStep="0.001" bigIncrementMult="10"/>
+        <textEditorControl  widget="positionEditor"  property="rightCabPosition"/>
+        <sliderControl      widget="distanceKnob"    property="rightCabDistance" incrementStep="0.001" bigIncrementMult="10"/>
+        <textEditorControl  widget="distanceEditor"  property="rightCabDistance"/>
+        <sliderControl      widget="micLevelKnob"    property="rightCabMicLevel" incrementStep="0.1"   bigIncrementMult="10"/>
+        <textEditorControl  widget="micLevelEditor"  property="rightCabMicLevel"/>
+        <sliderControl      widget="panKnob"         property="rightCabPan"      incrementStep="1"     bigIncrementMult="10"/>
+        <textEditorControl  widget="panEditor"       property="rightCabPan"/>
+        <buttonOnOffControl widget="smallRoomSwitch" property="rightRoomActive"/>
+        <buttonOnOffControl widget="roomSwitch"      property="rightRoomActive"/>
+        <sliderControl      widget="roomLevelKnob"   property="rightRoomMicLevel" incrementStep="0.1"   bigIncrementMult="10"/>
+        <textEditorControl  widget="roomLevelEditor" property="rightRoomMicLevel"/>
+        <buttonOnOffControl widget="cabPhaseButton"  property="rightCabPhase"/>
+    </controls>
+</rightCabPanelViewController>

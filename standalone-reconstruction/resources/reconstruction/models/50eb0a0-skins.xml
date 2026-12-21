@@ -1,0 +1,971 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SKINS -->
+<skins name="Skins" extend="archetypeStyles.xml">
+    <!-- DEFAULT SKIN -->
+    <skin name="Default">
+
+        <!-- =============================================================== -->
+        <!-- COLOUR PALETTE -->
+        <!-- =============================================================== -->
+        <colourPalette
+            fallbackColour="FFFFFFFF">
+            <colours
+                backgroundColour="FFC5D0F0"
+                asatoOverlay="FFC5D0F0"
+                U0="FF1C284A"
+                U10="FF0A0A0A"
+                U20="FF121212"
+                U25="FF161616"
+                U30="FF1E2948"
+                U34="FF252525"
+                U40="FF0A0A0A"
+                U50="FF404040"
+                U60="FF1E2948"
+                U70="FF1E2948"
+                U80="FF515563"
+                U90="FFABABAB"
+                U94="FFACB8DC"
+                U96="FFACB8DC"
+                U97="FFEAEEFD"
+                U100="FFFFFFFF"
+                fxScreenTextColour="FFCCCCCC"
+                fxScreenEditableTextColour="FFE47A17"
+                fxScreenEditableTextHoverColour="FFFF9500"
+                asato="FF484848"/>
+
+            <!-- ======================================================= -->
+            <!-- WIDGET DEFAULT COLOURS -->
+            <!-- ======================================================= -->
+
+            <defaultColours>
+                <sectionButton
+                    normalBackgroundColour="transparent"
+                    overBackgroundColour="U96"
+                    originalIconColour="N30"
+                    iconColour="U30"
+                    selectedIndicatorColour="U30"/>
+            </defaultColours>
+        </colourPalette>
+
+        <!-- =============================================================== -->
+        <!-- STYLES -->
+        <!-- =============================================================== -->
+        <styles>
+
+            <!-- =========================================================== -->
+            <!-- VIEW -->
+            <!-- =========================================================== -->
+            <view
+                name="asatoBackgroundView"
+                opaque="false">
+                <colours
+                    normalBackgroundColour="backgroundColour"/>
+            </view>
+            <view
+                name="timeSignatureMenuView"
+                extend="N20ViewCorner12"
+                roundTopLeft="true"
+                roundTopRight="true"
+                roundBottomLeft="true"
+                roundBottomRight="true"/>
+
+            <view
+                name="asatoMask"
+                opaque="false"
+                borderCorner="0.0">
+                <colours
+                    normalBackgroundColour="asatoOverlay"/>
+            </view>
+
+            <meter
+                name="reverbScreenMeter"
+                numBlocks="7"
+                blocksSpacing="2"
+                cornerSize="2"
+                borderThickness="0"
+                blockHeight="4"
+                blockWidth="8"/>
+
+            <!-- =========================================================== -->
+            <!-- PLUGIN KNOB -->
+            <!-- =========================================================== -->
+            <pluginKnob
+                name="asatoPluginKnob"
+                trackRadius="30"
+                trackThickness="3"
+                trackBackgroundRadius="30"
+                trackBackgroundThickness="3"
+                thumbRadius="22"
+                thumbThickness="2.0"
+                thumbBackgroundRadius="22"
+                thumbBackgroundThickness="0"
+                thumbBackgroundThicknessHover="1">
+                <colours
+                    trackColour="U0"
+                    trackBackgroundColour="U96"
+                    thumbColour="U0"
+                    normalThumbBackgroundColour="U97"
+                    overThumbBackgroundColour="U100"
+                    normalThumbBackgroundBorderColour="transparent"
+                    overThumbBackgroundBorderColour="U94"/>
+            </pluginKnob>
+
+            <!-- =========================================================== -->
+            <!-- ROTARY FILM STRIP -->
+            <!-- =========================================================== -->
+            <opacityModulatedMeter
+                name="modulationLED"
+                fullBrightnessImage="AsatoPreLEDON.png"
+                disabledThumbnail="AsatoPreLEDOFF.png"/>
+            <!-- =================================================== -->
+            <!-- AMP VIEW KNOBS -->
+            <rotaryFilmStripKnob
+                name="ampSectionD30Knob"
+                numImages="101"
+                filmStrip="AsatoAmpSectionD30Knob.png"/>
+            <rotaryFilmStripKnob
+                name="ampSectionStarKnob"
+                numImages="101"
+                filmStrip="AsatoAmpSectionStarKnob.png"/>
+            <rotaryFilmStripKnob
+                name="ampSectionVishnuKnob"
+                numImages="101"
+                filmStrip="AsatoAmpSectionVishnuKnob.png"/>
+
+            <!-- =================================================== -->
+            <!-- EQ VIEW KNOBS -->
+            <rotaryFilmStripKnob
+                name="eqD30EQViewKnob"
+                filmStrip="AsatoEqSectionD30ViewKnob.png"/>
+            <rotaryFilmStripKnob
+                name="eqStarEQViewKnob"
+                filmStrip="AsatoEqSectionStarViewKnob.png"/>
+            <rotaryFilmStripKnob
+                name="eqVishnuEQViewKnob"
+                filmStrip="AsatoEqSectionVishnuViewKnob.png"/>
+
+            <!-- =================================================== -->
+            <!-- CAB VIEW KNOBS -->
+            <rotaryFilmStripKnob
+                name="cabSectionD30Knob"
+                numImages="101"
+                filmStrip="AsatoCabSectionD30Knob.png"/>
+            <rotaryFilmStripKnob
+                name="cabSectionStarKnob"
+                numImages="101"
+                filmStrip="AsatoCabSectionStarKnob.png"/>
+            <rotaryFilmStripKnob
+                name="cabSectionVishnuKnob"
+                numImages="101"
+                filmStrip="AsatoCabSectionVishnuKnob.png"/>
+
+            <!-- =================================================== -->
+            <!-- PEDAL VIEW KNOBS -->
+            <rotaryFilmStripKnob
+                name="delayKnob"
+                filmStrip="AsatoPostSectionKnob.png"/>
+            <rotaryFilmStripKnob
+                name="delayBlackKnob"
+                filmStrip="AsatoPostSectionDelayBlackKnob.png"/>
+            <rotaryFilmStripKnob
+                name="delayOrangeKnob"
+                filmStrip="AsatoPostSectionDelayOrangeKnob.png"/>
+            <rotaryFilmStripKnob
+                name="delayActiveHeadsSwitch"
+                filmStrip="AsatoPostSectionDelayModeSelectorKnob.png"/>
+            <rotaryFilmStripKnob
+                name="delaySyncSwitch"
+                filmStrip="AsatoPostSectionSyncSwitch.png"/>
+
+            <rotaryFilmStripKnob
+                name="preKnob"
+                filmStrip="AsatoPreKnob.png"/>
+            <rotaryFilmStripKnob
+                name="delayVUMeter"
+                filmStrip="AsatoPostVUMeter.png"/>
+
+            <!-- =========================================================== -->
+            <!-- DRAWABLE IMAGE -->
+            <!-- =========================================================== -->
+            <drawableImage
+                name="delayModeSelectorLabel"
+                backgroundImage="AsatoPostSectionModeSelectorLabel.svg"/>
+
+            <image
+                name="reverbScreenDimmer"
+                backgroundImage="AsatoPostSectionReverbScreenDimmer.png"/>
+            <image
+                name="delayScreenDimmer"
+                backgroundImage="AsatoPostSectionDelayScreenDimmer.png"/>
+            <image
+                name="asatoModLedAsset"
+                backgroundImage="AsatoPreLEDON.png"/>
+
+            <!-- =========================================================== -->
+            <!-- IMAGE SLIDER -->
+            <!-- =========================================================== -->
+            <imageSlider
+                name="eqD30Slider"
+                handleWidth="60"
+                handleHeight="60"
+                dragInHandleArea="true"
+                activeImage="AsatoEQSectionD30Slider.png"
+                inactiveImage="AsatoEQSectionD30Slider.png"/>
+            <imageSlider
+                name="eqStarSlider"
+                handleWidth="60"
+                handleHeight="60"
+                dragInHandleArea="true"
+                activeImage="AsatoEQSectionStarSlider.png"
+                inactiveImage="AsatoEQSectionStarSlider.png"/>
+            <imageSlider
+                name="eqVishnuSlider"
+                handleWidth="60"
+                handleHeight="60"
+                dragInHandleArea="true"
+                activeImage="AsatoEQSectionVishnuSlider.png"
+                inactiveImage="AsatoEQSectionVishnuSlider.png"/>
+            <imageSlider
+                name="reverbWhiteSlider"
+                handleWidth="48"
+                handleHeight="48"
+                dragInHandleArea="true"
+                activeImage="AsatoPostSectionReverbWhiteSlider.png"
+                inactiveImage="AsatoPostSectionReverbWhiteSlider.png"/>
+            <imageSlider
+                name="reverbOrangeSlider"
+                handleWidth="48"
+                handleHeight="48"
+                dragInHandleArea="true"
+                activeImage="AsatoPostSectionReverbOrangeSlider.png"
+                inactiveImage="AsatoPostSectionReverbOrangeSlider.png"/>
+
+            <!-- =========================================================== -->
+            <!-- DRAWABLE SWITCHES -->
+            <!-- =========================================================== -->
+            <drawableSwitch
+                name="monoStereoDrawableSwitch"
+                useViewBounds="true"
+                normalImage="monoStereoSwitchMono.svg"
+                normalSelectedImage="monoStereoSwitchStereo.svg"
+                downImage="monoStereoSwitchMono.svg"
+                downSelectedImage="monoStereoSwitchStereo.svg"
+                overImage="monoStereoSwitchMonoHover.svg"
+                overSelectedImage="monoStereoSwitchStereoHover.svg">
+            </drawableSwitch>
+            <drawableSwitch
+                name="doublerDrawableSwitch"
+                useViewBounds="true"
+                normalImage="doublerSwitchInactive.svg"
+                normalSelectedImage="doublerSwitchActive.svg"
+                downImage="doublerSwitchInactive.svg"
+                downSelectedImage="doublerSwitchActive.svg"
+                overImage="doublerSwitchInactiveHover.svg"
+                overSelectedImage="doublerSwitchActiveHover.svg">
+            </drawableSwitch>
+            <drawableSwitch
+                name="gateDrawableSwitch"
+                useViewBounds="true"
+                normalImage="gateSwitchInactive.svg"
+                normalSelectedImage="gateSwitchActive.svg"
+                downImage="gateSwitchInactive.svg"
+                downSelectedImage="gateSwitchActive.svg"
+                overImage="gateSwitchInactiveHover.svg"
+                overSelectedImage="gateSwitchActiveHover.svg">
+            </drawableSwitch>
+
+            <drawableSwitch
+                name="cabsimBypassSwitch"
+                useViewBounds="true"
+                normalImage="cabsimBypassButton.svg"
+                normalSelectedImage="cabsimBypassButton.svg"
+                downImage="cabsimBypassButton.svg"
+                downSelectedImage="cabsimBypassButton.svg"
+                overImage="cabsimBypassButton.svg"
+                overSelectedImage="cabsimBypassButton.svg"
+                borderCorner="8"
+                borderThickness="2"
+                replaceImageColour="true"
+                roundTopLeft="false"
+                roundTopRight="true"
+                roundBottomLeft="false"
+                roundBottomRight="true">
+                <colours
+                    normalBackgroundColour="U25"
+                    normalSelectedBackgroundColour="U97"
+                    downBackgroundColour="U97"
+                    downSelectedBackgroundColour="U97"
+                    overBackgroundColour="U0"
+                    overSelectedBackgroundColour="U100"
+
+                    originalImageColour="N0"
+
+                    normalImageColour="U100"
+                    normalSelectedImageColour="U0"
+                    downImageColour="U100"
+                    downSelectedImageColour="U0"
+                    overImageColour="U100"
+                    overSelectedImageColour="U0"
+
+                    overSelectedBorderColour="U94"/>
+            </drawableSwitch>
+
+            <!-- =========================================================== -->
+            <!-- TEXT LABEL -->
+            <!-- =========================================================== -->
+            <textLabel
+                name="plateHallLabel"
+                fontHeight="21"
+                fontName="Baloo2-Medium.ttf"
+                fontExtraKerningFactor="0.09"
+                justification="left">
+                <colours
+                    normalTextColour="fxScreenTextColour"/>
+            </textLabel>
+            <textLabel
+                name="appDawLabel"
+                fontHeight="9"
+                fontName="Montserrat-Regular.ttf"
+                justification="centred">
+                <colours
+                    normalTextColour="FF1E1E1E"/>
+            </textLabel>
+
+            <!-- =========================================================== -->
+            <!-- TEXT BUTTON -->
+            <!-- =========================================================== -->
+            <textButton
+                name="reverbScreenTextButton"
+                fontName="Baloo2-Medium.ttf"
+                fontHeight="15"
+                justification="centre"
+                underlineText="never">
+                <colours
+                    normalBackgroundColour="transparent"
+                    selectedBackgroundColour="transparent"
+                    overBackgroundColour="transparent"
+                    overTextColour="N100"
+                    normalTextColour="N100"
+                    selectedTextColour="N100"/>
+            </textButton>
+            <textButton
+                name="invisibleButton"
+                fontName="Baloo2-Medium.ttf"
+                fontHeight="15"
+                justification="centre"
+                underlineText="never">
+                <colours
+                    normalBackgroundColour="transparent"
+                    selectedBackgroundColour="transparent"
+                    overBackgroundColour="transparent"
+                    overTextColour="transparent"
+                    normalTextColour="transparent"
+                    selectedTextColour="transparent"/>
+            </textButton>
+
+            <parameterValueMeter
+                name="reverbScreenMeter"
+                borderThickness="1"
+                cornerSize="0">
+                <colours
+                    normalBackgroundColour="transparent"
+                    normalForegroundColour="fxScreenTextColour"/>
+            </parameterValueMeter>
+
+            <!-- =========================================================== -->
+            <!-- NUMBER EDITOR -->
+            <!-- =========================================================== -->
+            <numberEditor
+                name="delayTimeNumberEditor"
+                fontHeight="14"
+                fontName="Baloo2-Medium.ttf"
+                justification="left"
+                borderCorner="0.0">
+                <colours
+                    normalBackgroundColour="transparent"
+                    normalTextColour="fxScreenEditableTextColour"
+                    overTextColour="fxScreenEditableTextHoverColour"
+                    textEditorNormalTextColour="fxScreenEditableTextColour"
+                    textEditorSelectedBackgroundColour="eq"
+                    caretColour="fxScreenTextColour"
+                    shadowColour="fxScreenTextColour"
+                    textEditorSelectedTextColour="fxScreenTextColour"/>
+            </numberEditor>
+
+            <numberEditor
+                name="delayTempoNumberEditor"
+                extend="delayTimeNumberEditor"
+                justification="right">
+            </numberEditor>
+
+            <!-- =========================================================== -->
+            <!-- TEXT EDITOR -->
+            <!-- =========================================================== -->
+            <pluginParameterTextEditor
+                name="asatoEQKnobsTextEditor"
+                fontHeight="12.68"
+                justification="left"
+                extend="textEditorWhite18">
+                <colours
+                    normalTextColour="N0"/>
+            </pluginParameterTextEditor>
+
+            <pluginParameterTextEditor
+                name="asatoEQTextEditor"
+                fontHeight="12.68"
+                extend="textEditorWhite18">
+                <colours
+                    normalTextColour="N0"/>
+            </pluginParameterTextEditor>
+
+            <pluginParameterTextEditor
+                name="delayTempoTextEditor"
+                fontHeight="14"
+                fontName="Baloo2-Medium.ttf"
+                justification="right"
+                borderCorner="0.0">
+                <colours
+                    normalBackgroundColour="transparent"
+                    normalTextColour="fxScreenTextColour"
+                    textEditorSelectedBackgroundColour="eq"
+                    caretColour="fxScreenTextColour"
+                    textEditorSelectedTextColour="fxScreenTextColour"/>
+            </pluginParameterTextEditor>
+            <pluginParameterTextEditor
+                name="delayTimeNoteEditor"
+                fontHeight="14"
+                fontName="Baloo2-Medium.ttf"
+                justification="left"
+                borderCorner="0.0">
+                <colours
+                    normalBackgroundColour="transparent"
+                    normalTextColour="fxScreenTextColour"
+                    textEditorSelectedBackgroundColour="eq"
+                    caretColour="fxScreenTextColour"
+                    textEditorSelectedTextColour="N100"/>
+            </pluginParameterTextEditor>
+
+            <pluginParameterTextEditor
+                name="reverbScreenEditor"
+                fontHeight="14"
+                fontName="Baloo2-Medium.ttf"
+                borderCorner="0.0"
+                justification="left">
+                <colours
+                    normalBackgroundColour="transparent"
+                    normalTextColour="fxScreenTextColour"
+                    textEditorSelectedBackgroundColour="eq"
+                    caretColour="fxScreenTextColour"
+                    textEditorSelectedTextColour="fxScreenTextColour"/>
+            </pluginParameterTextEditor>
+
+            <pluginParameterTextEditor
+                name="reverbHcfEditor"
+                extend="reverbScreenEditor">
+                <colours
+                    normalBackgroundColour="transparent"
+                    normalTextColour="fxScreenTextColour"
+                    textEditorSelectedBackgroundColour="eq"
+                    caretColour="fxScreenTextColour"
+                    textEditorSelectedTextColour="fxScreenTextColour"/>
+            </pluginParameterTextEditor>
+
+            <pluginParameterTextEditor
+                name="reverbLcfEditor"
+                extend="reverbHcfEditor"
+                justification="right">
+            </pluginParameterTextEditor>
+
+            <comboBox
+                name="asatoCabComboBox"
+                extend="cabComboBox"
+                fontKerning="-0.01">
+                <colours
+                    buttonNormalBackgroundColour="U97"
+                    buttonOverBackgroundColour="U97"
+                    buttonSelectedBackgroundColour="U25"
+                    buttonDisabledBackgroundColour="U96"
+
+                    buttonNormalBorderColour="transparent"
+                    buttonOverBorderColour="U94"
+                    buttonSelectedBorderColour="transparent"
+                    buttonDisabledBorderColour="transparent"
+
+                    buttonNormalTextColour="N60"
+                    buttonSelectedTextColour="N100"
+                    buttonOverTextColour="N60"
+
+                    buttonNormalArrowColour="U70"
+                    buttonSelectedArrowColour="U70"
+
+                    itemNormalBackgroundColour="lightGray"
+                    itemOverBackgroundColour="darkGray"
+
+                    itemNormalTextColour="U0"
+                    itemOverTextColour="U100"
+                    itemDisabledTextColour="U40"
+
+                    itemSeparatorColour="U0"/>
+            </comboBox>
+
+
+            <!-- =========================================================== -->
+            <!-- DRAWABLE BUTTON -->
+            <!-- =========================================================== -->
+            <drawableButton
+                name="selectorLightCleanButton"
+                useViewBounds="true"
+                normalImage="SelectorDC30NotSelected.svg"
+                downImage="SelectorDC30Selected.svg"
+                overImage="SelectorDC30Hover.svg"/>
+            <drawableButton
+                name="selectorLightCleanButtonLinked"
+                useViewBounds="true"
+                normalImage="SelectorDC30LinkedNotSelected.svg"
+                downImage="SelectorDC30LinkedSelected.svg"
+                overImage="SelectorDC30LinkedHover.svg"/>
+            <drawableButton
+                name="selectorLightCrunchButton"
+                useViewBounds="true"
+                normalImage="SelectorLonestarNotSelected.svg"
+                downImage="SelectorLonestarSelected.svg"
+                overImage="SelectorLonestarHover.svg"/>
+            <drawableButton
+                name="selectorLightCrunchButtonLinked"
+                useViewBounds="true"
+                normalImage="SelectorLonestarLinkedNotSelected.svg"
+                downImage="SelectorLonestarLinkedSelected.svg"
+                overImage="SelectorLonestarLinkedHover.svg"/>
+            <drawableButton
+                name="selectorLightLeadButton"
+                useViewBounds="true"
+                normalImage="SelectorShivaNotSelected.svg"
+                downImage="SelectorShivaSelected.svg"
+                overImage="SelectorShivaHover.svg"/>
+            <drawableButton
+                name="selectorLightLeadButtonLinked"
+                useViewBounds="true"
+                normalImage="SelectorShivaLinkedNotSelected.svg"
+                downImage="SelectorShivaLinkedSelected.svg"
+                overImage="SelectorShivaLinkedHover.svg"/>
+            <drawableButton
+                name="selectorCabButton"
+                useViewBounds="true"
+                normalImage="SelectorCabNotSelected.svg"
+                downImage="SelectorCabSelected.svg"
+                overImage="SelectorCabHover.svg"/>
+            <drawableButton
+                name="selectorAmpCabLinkButton"
+                useViewBounds="true"
+                normalImage="SelectorAmpCabLinkUnselected.svg"
+                downImage="SelectorAmpCabLinkSelected.svg"
+                overDownImage="SelectorAmpCabLinkHover.svg"
+                overImage="SelectorAmpCabLinkHover.svg"/>
+            <drawableButton
+                name="selectorDarkCleanButton"
+                useViewBounds="true"
+                normalImage="SelectorDarkCleanOFF.svg"
+                downImage="SelectorDarkCleanON.svg"
+                overImage="SelectorDarkCleanOFF.svg"/>
+            <drawableButton
+                name="selectorDarkCrunchButton"
+                useViewBounds="true"
+                normalImage="SelectorDarkCrunchOFF.svg"
+                downImage="SelectorDarkCrunchON.svg"
+                overImage="SelectorDarkCrunchOFF.svg"/>
+            <drawableButton
+                name="selectorDarkLeadButton"
+                useViewBounds="true"
+                normalImage="SelectorDarkLeadOFF.svg"
+                downImage="SelectorDarkLeadON.svg"
+                overImage="SelectorDarkLeadOFF.svg"/>
+            <drawableButton
+                name="cabsimBypassButton"
+                useViewBounds="true"
+                normalImage="cabsimBypassActive.svg"
+                downImage="cabsimBypassNormal.svg"
+                overImage="cabsimBypassHover.svg"
+                allowOverWhenToggled="false"/>
+
+            <drawableButton
+                name="timeSignatureMenuIconButton"
+                useViewBounds="true"
+                normalImage="metronomeMenu.svg"
+                downImage="metronomeMenuOn.svg"
+                overImage="metronomeMenu.svg"
+                imagePlacement="fill">
+            </drawableButton>
+
+            <!-- =========================================================== -->
+            <!-- AMP VIEWS -->
+            <!-- =========================================================== -->
+            <ampView
+                name="starAmpView"
+                opaque="false"
+                ampImage="AsatoAmpSectionStarAmpImage.png"
+                tubesOffImage=""
+                tubesOnImage=""
+                labelsImage="AsatoAmpSectionStarLabels.svg">
+                <colours
+                    backgroundColour="transparent"/>
+            </ampView>
+            <ampView
+                name="d30AmpView"
+                opaque="false"
+                ampImage="AsatoAmpSectionD30AmpImage.png"
+                tubesOffImage=""
+                tubesOnImage=""
+                labelsImage="AsatoAmpSectionD30Labels.svg">
+                <colours
+                    backgroundColour="transparent"/>
+            </ampView>
+            <ampView
+                name="vishnuAmpView"
+                opaque="false"
+                ampImage="AsatoAmpSectionVishnuAmpImage.png"
+                tubesOffImage=""
+                tubesOnImage=""
+                labelsImage="AsatoAmpSectionVishnuLabels.svg">
+                <colours
+                    backgroundColour="transparent"/>
+            </ampView>
+
+            <!-- =========================================================== -->
+            <ampView
+                name="d30CabView"
+                opaque="false"
+                ampImage="AsatoCabSectionD30AmpImage.png"
+                tubesOffImage=""
+                tubesOnImage=""
+                labelsImage="AsatoCabSectionD30Labels.svg">
+                <colours
+                    backgroundColour="transparent"/>
+            </ampView>
+            <ampView
+                name="starCabView"
+                opaque="false"
+                ampImage="AsatoCabSectionStarAmpImage.png"
+                tubesOffImage=""
+                tubesOnImage=""
+                labelsImage="AsatoCabSectionStarLabels.svg">
+                <colours
+                    backgroundColour="transparent"/>
+            </ampView>
+            <ampView
+                name="vishnuCabView"
+                opaque="false"
+                ampImage="AsatoCabSectionVishnuAmpImage.png"
+                tubesOffImage=""
+                tubesOnImage=""
+                labelsImage="AsatoCabSectionVishnuLabels.svg">
+                <colours
+                    backgroundColour="transparent"/>
+            </ampView>
+
+            <!-- =========================================================== -->
+
+            <ampView
+                name="asatoCleanEQView"
+                opaque="false"
+                ampImage="AsatoEqSectionD30View.png"
+                tubesOffImage=""
+                tubesOnImage=""
+                labelsImage="AsatoEqSectionD30Labels.svg">
+                <colours
+                    backgroundColour="transparent"/>
+            </ampView>
+            <ampView
+                name="asatoCrunchEQView"
+                opaque="false"
+                ampImage="AsatoEqSectionStarView.png"
+                tubesOffImage=""
+                tubesOnImage=""
+                labelsImage="AsatoEqSectionStarLabels.svg">
+                <colours
+                    backgroundColour="transparent"/>
+            </ampView>
+            <ampView
+                name="asatoLeadEQView"
+                opaque="false"
+                ampImage="AsatoEqSectionVishnuView.png"
+                tubesOffImage=""
+                tubesOnImage=""
+                labelsImage="AsatoEqSectionVishnuLabels.svg">
+                <colours
+                    backgroundColour="transparent"/>
+            </ampView>
+
+            <!-- =========================================================== -->
+            <!-- IMAGES-->
+            <!-- =========================================================== -->
+            <image
+                name="bottomShadow"
+                backgroundImage="bottomGradient.png"
+                opaque="false"/>
+            <image
+                name="ampSectionD30CabImage"
+                backgroundImage="AsatoAmpSectionD30CabImage.png"
+                opaque="false"/>
+            <image
+                name="ampSectionStarCabImage"
+                backgroundImage="AsatoAmpSectionStarCabImage.png"
+                opaque="false"/>
+            <image
+                name="ampSectionVishnuCabImage"
+                backgroundImage="AsatoAmpSectionVishnuCabImage.png"
+                opaque="false"/>
+
+            <!-- =================================================== -->
+            <image
+                name="cabSectionD30CabImage"
+                backgroundImage="AsatoCabSectionD30CabImage.png"
+                opaque="false"/>
+            <image
+                name="cabSectionStarCabImage"
+                backgroundImage="AsatoCabSectionStarCabImage.png"
+                opaque="false"/>
+            <image
+                name="cabSectionVishnuCabImage"
+                backgroundImage="AsatoCabSectionVishnuCabImage.png"
+                opaque="false"/>
+
+            <!-- =========================================================== -->
+            <!-- MIC VIEW -->
+            <!-- =========================================================== -->
+            <micView
+                name="asatoMicView"
+                closeMicScaler="0.55"
+                farMicScaler="0.65">
+            </micView>
+
+            <!-- =========================================================== -->
+            <!-- PEDAL VIEWS -->
+            <!-- =========================================================== -->
+            <pedalView
+                name="pedalSectionView"
+                opaque="false"
+                pedalImage="AsatoPreSection.png"
+                labelsImage="AsatoPreSectionLabels.svg">
+                <colours
+                    backgroundColour="transparent"/>
+            </pedalView>
+            <pedalView
+                name="compressorPedalView"
+                opaque="false"
+                pedalImage="AsatoPreCompPedal.png"
+                labelsImage="AsatoPreCompLabels.svg">
+                <colours
+                    backgroundColour="transparent"/>
+            </pedalView>
+            <pedalView
+                name="drive1PedalView"
+                opaque="false"
+                pedalImage="AsatoPreDrive1Pedal.png"
+                labelsImage="AsatoPreDrive1Labels.svg">
+                <colours
+                    backgroundColour="transparent"/>
+            </pedalView>
+            <pedalView
+                name="drive2PedalView"
+                opaque="false"
+                pedalImage="AsatoPreDrive2Pedal.png"
+                labelsImage="AsatoPreDrive2Labels.svg">
+                <colours
+                    backgroundColour="transparent"/>
+            </pedalView>
+            <pedalView
+                name="modPedalView"
+                opaque="false"
+                pedalImage="AsatoPreModPedal.png"
+                labelsImage="AsatoPreModLabels.svg">
+                <colours
+                    backgroundColour="transparent"/>
+            </pedalView>
+
+            <pedalView
+                name="fxSectionPedalView"
+                opaque="false"
+                pedalImage="AsatoPostSectionBackgroundImage.png"
+                labelsImage="AsatoPostSectionLabels.svg">
+                <colours
+                    backgroundColour="transparent"/>
+            </pedalView>
+
+            <!-- =========================================================== -->
+            <!-- IMAGE BUTTON -->
+            <!-- =========================================================== -->
+
+            <!-- =================================================== -->
+            <!-- AMP VIEW SWITCHES -->
+            <imageButton
+                name="ampSectionD30Switch"
+                normalImage="AsatoAmpSectionD30SwitchDown.png"
+                downImage="AsatoAmpSectionD30SwitchUp.png"/>
+            <imageButton
+                name="ampSectionD30Led"
+                normalImage="AsatoAmpSectionD30LedOff.png"
+                downImage="AsatoAmpSectionD30LedOn.png"/>
+
+            <!-- =================================================== -->
+            <imageButton
+                name="ampSectionStarModeSwitch"
+                normalImage="AsatoAmpSectionStarSwitchDown.png"
+                downImage="AsatoAmpSectionStarSwitchUp.png"/>
+            <imageButton
+                name="ampSectionStarPowerSwitch"
+                normalImage="AsatoAmpSectionStarSwitchDown.png"
+                downImage="AsatoAmpSectionStarSwitchUp.png"/>
+            <imageButton
+                name="ampSectionStarLed"
+                normalImage="AsatoAmpSectionStarLedOff.png"
+                downImage="AsatoAmpSectionStarLedOn.png"/>
+
+            <!-- =================================================== -->
+            <imageButton
+                name="ampSectionVishnuSwitch"
+                alwaysDrawToggleState="false"
+                normalImage="AsatoAmpSectionVishnuButtonOff.png"
+                downImage="AsatoAmpSectionVishnuButtonOn.png"/>
+            <imageButton
+                name="ampSectionVishnuBrightLed"
+                normalImage="AsatoAmpSectionVishnuWhiteOff.png"
+                downImage="AsatoAmpSectionVishnuWhiteOn.png"/>
+            <imageButton
+                name="ampSectionVishnuShiftLed"
+                normalImage="AsatoAmpSectionVishnuRedOff.png"
+                downImage="AsatoAmpSectionVishnuRedOn.png"/>
+            <imageButton
+                name="ampSectionVishnuPowerLed"
+                normalImage="AsatoAmpSectionVishnuGreenOff.png"
+                downImage="AsatoAmpSectionVishnuGreenOn.png"/>
+
+            <!-- =================================================== -->
+            <!-- CAB VIEW SWITCHES -->
+            <imageButton
+                name="cabSectionD30Switch"
+                normalImage="AsatoCabSectionD30SwitchDown.png"
+                downImage="AsatoCabSectionD30SwitchUp.png"/>
+            <imageButton
+                name="cabSectionD30Led"
+                normalImage="AsatoCabSectionD30LedOff.png"
+                downImage="AsatoCabSectionD30LedOn.png"/>
+
+            <!-- =================================================== -->
+            <imageButton
+                name="cabSectionStarModeSwitch"
+                normalImage="AsatoCabSectionStarSwitchDown.png"
+                downImage="AsatoCabSectionStarSwitchUp.png"/>
+            <imageButton
+                name="cabSectionStarPowerSwitch"
+                normalImage="AsatoCabSectionStarSwitchDown.png"
+                downImage="AsatoCabSectionStarSwitchUp.png"/>
+            <imageButton
+                name="cabSectionStarLed"
+                normalImage="AsatoCabSectionStarLedOff.png"
+                downImage="AsatoCabSectionStarLedOn.png"/>
+
+            <!-- =================================================== -->
+            <imageButton
+                name="cabSectionVishnuSwitch"
+                alwaysDrawToggleState="false"
+                normalImage="AsatoCabSectionVishnuButtonOff.png"
+                downImage="AsatoCabSectionVishnuButtonOn.png"/>
+            <imageButton
+                name="cabSectionVishnuBrightLed"
+                normalImage="AsatoCabSectionVishnuWhiteOff.png"
+                downImage="AsatoCabSectionVishnuWhiteOn.png"/>
+            <imageButton
+                name="cabSectionVishnuShiftLed"
+                normalImage="AsatoCabSectionVishnuRedOff.png"
+                downImage="AsatoCabSectionVishnuRedOn.png"/>
+            <imageButton
+                name="cabSectionVishnuPowerLed"
+                normalImage="AsatoCabSectionVishnuGreenOff.png"
+                downImage="AsatoCabSectionVishnuGreenOn.png"/>
+
+            <!-- =========================================================== -->
+            <threeWayImageSwitch
+                name="pedalThreeWay"
+                offImage="AsatoPreThreeWaySwitchOff.png"
+                midImage="AsatoPreThreeWaySwitchMid.png"
+                onImage="AsatoPreThreeWaySwitchOn.png"
+                horizontal="true"/>
+            <threeWayImageSwitch
+                name="ampSectionStarModeSwitch"
+                offImage="AsatoAmpSectionStarSwitchDown.png"
+                midImage="AsatoAmpSectionStarSwitchMid.png"
+                onImage="AsatoAmpSectionStarSwitchUp.png"
+                horizontal="false"/>
+            <threeWayImageSwitch
+                name="cabSectionStarModeSwitch"
+                offImage="AsatoCabSectionStarSwitchDown.png"
+                midImage="AsatoCabSectionStarSwitchMid.png"
+                onImage="AsatoCabSectionStarSwitchUp.png"
+                horizontal="false"/>
+            <imageButton
+                name="pedalActuator"
+                normalImage="AsatoPreActuatorUp.png"
+                downImage="AsatoPreActuatorDown.png"/>
+            <imageButton
+                name="pedalLED"
+                normalImage="AsatoPreLEDOFF.png"
+                downImage="AsatoPreLEDON.png"/>
+            <imageButton
+                name="eqViewSwitch"
+                normalImage="AsatoEqSectionSwitchDown.png"
+                downImage="AsatoEqSectionSwitchUp.png"/>
+            <imageButton
+                name="eqViewLED"
+                normalImage="AsatoEqSectionLEDOff.png"
+                downImage="AsatoEqSectionLEDOn.png"/>
+            <imageButton
+                name="reverseLED"
+                normalImage=""
+                downImage="APDelayLED.png"/>
+            <imageButton
+                name="preToggleSwitch"
+                normalImage="AsatoPreSwitchDown.png"
+                downImage="AsatoPreSwitchUp.png"/>
+            <imageButton
+                name="preDelayToggleSwitch"
+                normalImage="APPreSectionDelayToggleDown.png"
+                downImage="APPreSectionDelayToggleUp.png"/>
+
+            <!-- =========================================================== -->
+            <tapTempoLightButton
+                name="delayTapButton"
+                normalLightOnImage="AsatoPostSectionTapTempoButtonInOn.png"
+                normalLightOffImage="AsatoPostSectionTapTempoButtonOutOff.png"
+                downLightOnImage="AsatoPostSectionTapTempoButtonOutOn.png"/>
+            <imageButton
+                name="activeHeadsLed"
+                normalImage="AsatoPostSectionActiveHeadsLEDOff.png"
+                downImage="AsatoPostSectionActiveHeadsLEDOn.png"/>
+            <imageButton
+                name="delayLed"
+                normalImage="AsatoPostSectionDelayLEDOff.png"
+                downImage="AsatoPostSectionDelayLEDOn.png"/>
+            <imageButton
+                name="reverbLed"
+                normalImage="AsatoPostSectionReverbLEDOff.png"
+                downImage="AsatoPostSectionReverbLEDOn.png"/>
+            <imageButton
+                name="postSectionButton"
+                normalImage="AsatoPostSectionPowerButtonOff.png"
+                downImage="AsatoPostSectionPowerButtonOn.png"/>
+            <imageButton
+                name="reverbTypeSwitch"
+                normalImage="AsatoPostSectionReverbSwitchDown.png"
+                downImage="AsatoPostSectionReverbSwitchUp.png"/>
+
+            <textIconButton
+                name="asatoPhaseButton"
+                extend="phaseButton"
+                normalFontName="IBMPlexSans-Medium.ttf">
+                <colours
+                    normalBackgroundColour="U97"
+                    selectedBackgroundColour="U97"/>
+            </textIconButton>
+        </styles>
+    </skin>
+</skins>

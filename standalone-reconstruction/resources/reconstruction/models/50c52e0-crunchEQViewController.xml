@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<crunchEQViewController
+    layout="crunchEQView.xml"
+    attachedModelPath="/parameters/eqParameters/crunchEQ">
+    <children>
+    </children>
+    <controls>
+        <midiLearnControl widget="activeSwitch" parameterId="crunchEQActive"/>
+        <midiLearnControl widget="band1Slider"  parameterId="crunchEQBand1"/>
+        <midiLearnControl widget="band2Slider"  parameterId="crunchEQBand2"/>
+        <midiLearnControl widget="band3Slider"  parameterId="crunchEQBand3"/>
+        <midiLearnControl widget="band4Slider"  parameterId="crunchEQBand4"/>
+        <midiLearnControl widget="band5Slider"  parameterId="crunchEQBand5"/>
+        <midiLearnControl widget="band6Slider"  parameterId="crunchEQBand6"/>
+        <midiLearnControl widget="band7Slider"  parameterId="crunchEQBand7"/>
+        <midiLearnControl widget="band8Slider"  parameterId="crunchEQBand8"/>
+        <midiLearnControl widget="band9Slider"  parameterId="crunchEQBand9"/>
+        <midiLearnControl widget="hpfKnob"      parameterId="crunchEQHpf"/>
+        <midiLearnControl widget="lpfKnob"      parameterId="crunchEQLpf"/>
+
+        <midiLearnControl widget="band1Editor"  parameterId="crunchEQBand1"/>
+        <midiLearnControl widget="band2Editor"  parameterId="crunchEQBand2"/>
+        <midiLearnControl widget="band3Editor"  parameterId="crunchEQBand3"/>
+        <midiLearnControl widget="band4Editor"  parameterId="crunchEQBand4"/>
+        <midiLearnControl widget="band5Editor"  parameterId="crunchEQBand5"/>
+        <midiLearnControl widget="band6Editor"  parameterId="crunchEQBand6"/>
+        <midiLearnControl widget="band7Editor"  parameterId="crunchEQBand7"/>
+        <midiLearnControl widget="band8Editor"  parameterId="crunchEQBand8"/>
+        <midiLearnControl widget="band9Editor"  parameterId="crunchEQBand9"/>
+        <midiLearnControl widget="hpfEditor"    parameterId="crunchEQHpf"/>
+        <midiLearnControl widget="lpfEditor"    parameterId="crunchEQLpf"/>
+
+        <buttonOnOffControl widget="activeSwitch" property="crunchEQActive"/>
+        <buttonOnOffControl widget="activeLed"    property="crunchEQActive"/>
+        <sliderControl      widget="band1Slider"  property="crunchEQBand1" incrementStep="0.1" bigIncrementMult="10"/>
+        <sliderControl      widget="band2Slider"  property="crunchEQBand2" incrementStep="0.1" bigIncrementMult="10"/>
+        <sliderControl      widget="band3Slider"  property="crunchEQBand3" incrementStep="0.1" bigIncrementMult="10"/>
+        <sliderControl      widget="band4Slider"  property="crunchEQBand4" incrementStep="0.1" bigIncrementMult="10"/>
+        <sliderControl      widget="band5Slider"  property="crunchEQBand5" incrementStep="0.1" bigIncrementMult="10"/>
+        <sliderControl      widget="band6Slider"  property="crunchEQBand6" incrementStep="0.1" bigIncrementMult="10"/>
+        <sliderControl      widget="band7Slider"  property="crunchEQBand7" incrementStep="0.1" bigIncrementMult="10"/>
+        <sliderControl      widget="band8Slider"  property="crunchEQBand8" incrementStep="0.1" bigIncrementMult="10"/>
+        <sliderControl      widget="band9Slider"  property="crunchEQBand9" incrementStep="0.1" bigIncrementMult="10"/>
+        <sliderControl      widget="hpfKnob"      property="crunchEQHpf"   incrementStep="0.1" bigIncrementMult="10"/>
+        <sliderControl      widget="lpfKnob"      property="crunchEQLpf"   incrementStep="0.1" bigIncrementMult="10"/>
+
+        <textEditorControl  widget="band1Editor"  property="crunchEQBand1"/>
+        <textEditorControl  widget="band2Editor"  property="crunchEQBand2"/>
+        <textEditorControl  widget="band3Editor"  property="crunchEQBand3"/>
+        <textEditorControl  widget="band4Editor"  property="crunchEQBand4"/>
+        <textEditorControl  widget="band5Editor"  property="crunchEQBand5"/>
+        <textEditorControl  widget="band6Editor"  property="crunchEQBand6"/>
+        <textEditorControl  widget="band7Editor"  property="crunchEQBand7"/>
+        <textEditorControl  widget="band8Editor"  property="crunchEQBand8"/>
+        <textEditorControl  widget="band9Editor"  property="crunchEQBand9"/>
+        <textEditorControl  widget="hpfEditor"    property="crunchEQHpf"/>
+        <textEditorControl  widget="lpfEditor"    property="crunchEQLpf"/>
+    </controls>
+</crunchEQViewController>

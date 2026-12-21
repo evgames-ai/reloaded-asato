@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<modelDefinition class="model">
+    <properties>
+        <!-- This model holds values of fixed Kone modules parameters which are not controlled directly by user -->
+        <doubleProperty
+            id="summedStereoInputCompensationGain"
+            default="-6.0"
+            min="-6.1"
+            max="-5.9"/>
+    </properties>
+</modelDefinition>

@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<modelDefinition class="model" tags="session,preset">
+    <properties>
+        <!-- This model holds the cab section parameters -->
+        <boolProperty
+            id="sectionActive"
+            default="true"/>
+        <enumProperty
+            id="leftCab0MicType"
+            default="0"
+            type="intProperty">
+            <enumValues>
+                <enumValue value="0" name="Dynamic 57"/>
+                <enumValue value="1" name="Dynamic 57 Off-Axis"/>
+                <enumValue value="2" name="Dynamic 409"/>
+                <enumValue value="3" name="Dynamic 421"/>
+                <enumValue value="4" name="Condenser 184"/>
+                <enumValue value="5" name="Condenser 414"/>
+                <enumValue value="6" name="Condenser 4006"/>
+                <enumValue value="7" name="Condenser U47"/>
+                <enumValue value="8" name="Ribbon 121"/>
+                <enumValue value="9" name="Ribbon 160"/>
+                <enumValue value="10" name="Custom IR"/>
+            </enumValues>
+        </enumProperty>
+        <enumProperty
+            id="leftCab1MicType"
+            default="0"
+            type="intProperty">
+            <enumValues>
+                <enumValue value="0" name="Dynamic 57"/>
+                <enumValue value="1" name="Dynamic 57 Off-Axis"/>
+                <enumValue value="2" name="Dynamic 409"/>
+                <enumValue value="3" name="Dynamic 421"/>
+                <enumValue value="4" name="Condenser 184"/>
+                <enumValue value="5" name="Condenser 414"/>
+                <enumValue value="6" name="Condenser 4006"/>
+                <enumValue value="7" name="Condenser U47"/>
+                <enumValue value="8" name="Ribbon 121"/>
+                <enumValue value="9" name="Ribbon 160"/>
+                <enumValue value="10" name="Custom IR"/>
+            </enumValues>
+        </enumProperty>
+        <enumProperty
+            id="leftCab2MicType"
+            default="0"
+            type="intProperty">
+            <enumValues>
+                <enumValue value="0" name="Dynamic 57"/>
+                <enumValue value="1" name="Dynamic 57 Off-Axis"/>
+                <enumValue value="2" name="Dynamic 409"/>
+                <enumValue value="3" name="Dynamic 421"/>
+                <enumValue value="4" name="Condenser 184"/>
+                <enumValue value="5" name="Condenser 414"/>
+                <enumValue value="6" name="Condenser 4006"/>
+                <enumValue value="7" name="Condenser U47"/>
+                <enumValue value="8" name="Ribbon 121"/>
+                <enumValue value="9" name="Ribbon 160"/>
+                <enumValue value="10" name="Custom IR"/>
+            </enumValues>
+        </enumProperty>
+        <stringProperty
+            id="leftCab0ChosenIRFilePath"
+            default=""/>
+        <stringProperty
+            id="leftCab1ChosenIRFilePath"
+            default=""/>
+        <stringProperty
+            id="leftCab2ChosenIRFilePath"
+            default=""/>
+        <doubleProperty
+            id="leftCabPosition"
+            default="0.500"
+            min="0.000"
+            max="1.000"
+            textConversion="3decimals"/>
+        <doubleProperty
+            id="leftCabDistance"
+            default="0.000"
+            min="0.000"
+            max="1.000"
+            textConversion="3decimals"/>
+        <doubleProperty
+            id="leftCabMicLevel"
+            default="0.0"
+            min="-40.0"
+            max="6.0"
+            skew="4.9595"
+            textConversion="levelDecibels"/>
+        <doubleProperty
+            id="leftCabPan"
+            textConversion="pan"
+            default="0.0"
+            min="-50.0"
+            max="50.0"/>
+        <boolProperty
+            id="leftCabActive"
+            default="true"/>
+        <boolProperty
+            id="leftCabPhase"
+            default="false"/>
+        <boolProperty
+            id="leftCabStereo"
+            default="false"/>
+        <boolProperty
+            id="leftRoomActive"
+            default="false"/>
+        <enumProperty
+            id="leftRoomMicType"
+            default="0"
+            type="intProperty">
+            <enumValues>
+                <enumValue value="0" name=""/>
+                <enumValue value="1" name=""/>
+                <enumValue value="2" name=""/>
+            </enumValues>
+        </enumProperty>
+        <doubleProperty
+            id="leftRoomMicLevel"
+            default="-6.0"
+            min="-40.0"
+            max="6.0"
+            skew="4.9595"
+            textConversion="levelDecibels"/>
+        <enumProperty
+            id="rightCab0MicType"
+            default="8"
+            type="intProperty">
+            <enumValues>
+                <enumValue value="0" name="Dynamic 57"/>
+                <enumValue value="1" name="Dynamic 57 Off-Axis"/>
+                <enumValue value="2" name="Dynamic 409"/>
+                <enumValue value="3" name="Dynamic 421"/>
+                <enumValue value="4" name="Condenser 184"/>
+                <enumValue value="5" name="Condenser 414"/>
+                <enumValue value="6" name="Condenser 4006"/>
+                <enumValue value="7" name="Condenser U47"/>
+                <enumValue value="8" name="Ribbon 121"/>
+                <enumValue value="9" name="Ribbon 160"/>
+                <enumValue value="10" name="Custom IR"/>
+            </enumValues>
+        </enumProperty>
+        <enumProperty
+            id="rightCab1MicType"
+            default="8"
+            type="intProperty">
+            <enumValues>
+                <enumValue value="0" name="Dynamic 57"/>
+                <enumValue value="1" name="Dynamic 57 Off-Axis"/>
+                <enumValue value="2" name="Dynamic 409"/>
+                <enumValue value="3" name="Dynamic 421"/>
+                <enumValue value="4" name="Condenser 184"/>
+                <enumValue value="5" name="Condenser 414"/>
+                <enumValue value="6" name="Condenser 4006"/>
+                <enumValue value="7" name="Condenser U47"/>
+                <enumValue value="8" name="Ribbon 121"/>
+                <enumValue value="9" name="Ribbon 160"/>
+                <enumValue value="10" name="Custom IR"/>
+            </enumValues>
+        </enumProperty>
+        <enumProperty
+            id="rightCab2MicType"
+            default="8"
+            type="intProperty">
+            <enumValues>
+                <enumValue value="0" name="Dynamic 57"/>
+                <enumValue value="1" name="Dynamic 57 Off-Axis"/>
+                <enumValue value="2" name="Dynamic 409"/>
+                <enumValue value="3" name="Dynamic 421"/>
+                <enumValue value="4" name="Condenser 184"/>
+                <enumValue value="5" name="Condenser 414"/>
+                <enumValue value="6" name="Condenser 4006"/>
+                <enumValue value="7" name="Condenser U47"/>
+                <enumValue value="8" name="Ribbon 121"/>
+                <enumValue value="9" name="Ribbon 160"/>
+                <enumValue value="10" name="Custom IR"/>
+            </enumValues>
+        </enumProperty>
+        <stringProperty
+            id="rightCab0ChosenIRFilePath"
+            default=""/>
+        <stringProperty
+            id="rightCab1ChosenIRFilePath"
+            default=""/>
+        <stringProperty
+            id="rightCab2ChosenIRFilePath"
+            default=""/>
+        <doubleProperty
+            id="rightCabPosition"
+            default="0.500"
+            min="0.000"
+            max="1.000"
+            textConversion="3decimals"/>
+        <doubleProperty
+            id="rightCabDistance"
+            default="0.000"
+            min="0.000"
+            max="1.000"
+            textConversion="3decimals"/>
+        <doubleProperty
+            id="rightCabMicLevel"
+            default="0.0"
+            min="-40.0"
+            max="6.0"
+            skew="4.9595"
+            textConversion="levelDecibels"/>
+        <doubleProperty
+            id="rightCabPan"
+            textConversion="pan"
+            default="0.0"
+            min="-50.0"
+            max="50.0"/>
+        <boolProperty
+            id="rightCabActive"
+            default="true"/>
+        <boolProperty
+            id="rightCabPhase"
+            default="false"/>
+        <boolProperty
+            id="rightCabStereo"
+            default="false"/>
+        <boolProperty
+            id="rightRoomActive"
+            default="false"/>
+        <enumProperty
+            id="rightRoomMicType"
+            default="0"
+            type="intProperty">
+            <enumValues>
+                <enumValue value="0" name=""/>
+                <enumValue value="1" name=""/>
+                <enumValue value="2" name=""/>
+            </enumValues>
+        </enumProperty>
+        <doubleProperty
+            id="rightRoomMicLevel"
+            default="-6.0"
+            min="-40.0"
+            max="6.0"
+            skew="4.9595"
+            textConversion="levelDecibels"/>
+    </properties>
+</modelDefinition>

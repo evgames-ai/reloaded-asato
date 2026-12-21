@@ -1,0 +1,30 @@
+// Selected normal Source model fields; excludes all inactive fixed3x16 tails.
+constexpr ModelPin frontModelPins[]{
+    {"input",48,"b6ab8b263f514cea319bb20041979d975a64e28e871b2324bcf582c693a67972"},
+    {"output",16,"500feb6fc7f002db6dae44305c1eb05f0e2fcd092ca2e75152b66cab8df11317"},
+    {"recurrentFirst",768,"1ac60cb80c21cd1df727c13538e1b5d8787e62bb2842fda5b7ef6ad6e6341ed7"},
+    {"inputUpper",768,"a385555c7e576efe7c65b1d306ac61490e1566d03132352b773c6bf64f985e7f"},
+    {"recurrentUpper",768,"3e094dd15524f4adc3fa9a821ef3491ffb9767bc83d3a812904bb2b0a6bad5e9"},
+    {"biases",192,"b5d70894c17aa5a80111fd9c82b8bd67749cec49a4d3ed5313a090412e86e95b"},
+    {"outputBias",1,"df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"},
+    {"scaleBias",192,"41121fcf258be16356b313c563d22d05907d40941f897f509a8777371986ca46"},
+    {"offsetBias",192,"579d622a18e9e4e91ea9d0ca29acb0c846253b9d9f14f4fc05924654d4f30939"},
+    {"scaleMatrix",6144,"a3053831c2ef42594192a6f23990f60675c3fd59542c6129ade42c7f31c58b9d"},
+    {"offsetMatrix",6144,"f2de7a43ba4f3f24392b9cd0b0cbe082df956e757706379adc3e54c69d2f6a0b"},
+    {"hyperWeights",2720,"fc0659158e8daaf2374da72bdf29caf3f6c604e6b86243663647b3f26c2b96f6"},
+    {"hyperBias",96,"2d8e7c22a6514f7168931a169950950a451e35a5a89416d68c15dc7c8c420d1a"},
+    {"embeddings",128,"21b18e5dd401d64d474a8d3e1eefdc6d476f4126f8395cfc9c8d075c89bf7e1e"},
+};
+constexpr ModelPin backModelPins[]{
+    {"input",48,"194fdf1d02c525b68073d0f36f5beba657f9b21d818503e70a5f2ebd5559510b"},
+    {"output",16,"83b30d6a03ab412b072eca5e12481760ddedacf9de8446c41ec8641e5ed8a374"},
+    {"recurrentFirst",768,"52b26bee0967a7ae531ae1b3560647198c3a73b2004727a04adb0d51959e9f33"},
+    {"biases",96,"cc7b3704e2ccf7aa5f5cffc318260339fbd8097e45444ee47ca5169f0f1ad7aa"},
+    {"outputBias",1,"df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"},
+    {"scaleBias",96,"7ca274948efe4299cc1b4ad288185e158d6db2b947549fe7028cf4dd95473416"},
+    {"offsetBias",96,"43a31203f015b061eaf2dd091926b2b7463564d195a0f42d3cfd3489c122f290"},
+    {"scaleMatrix",3072,"f68d3145c702aa6b78187bc0a212b334146b69ac31d1319d474b50be7c42d940"},
+    {"offsetMatrix",3072,"4447c314b25ce9b3834ebdebec6309619664104e250929095892aaa870dfb2c2"},
+    {"hyperWeights",2176,"712c422bed285212ec42af1619e96a8cfbf889cd9521efb1124d8bf8e901e4e6"},
+    {"hyperBias",96,"0be592f983d13f0033c87d48ac947fbab8ceeff38f6e948ce69a856a30f2a683"},
+};

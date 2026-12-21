@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<cleanAmpViewController
+    layout="cleanAmpView.xml"
+    attachedModelPath="/parameters/ampParameters/cleanAmp">
+    <children>
+    </children>
+    <controls>
+        <midiLearnControl widget="activeSwitch" parameterId="ampActive"/>
+        <midiLearnControl widget="volumeKnob"   parameterId="cleanAmpVolume"/>
+        <midiLearnControl widget="bassKnob"     parameterId="cleanAmpBass"/>
+        <midiLearnControl widget="cutKnob"      parameterId="cleanAmpCut"/>
+        <midiLearnControl widget="masterKnob"   parameterId="cleanAmpMaster"/>
+        <midiLearnControl widget="outputKnob"   parameterId="cleanAmpOutput"/>
+
+        <buttonOnOffControl widget="activeSwitch" property="/parameters/ampParameters:sectionActive"/>
+        <buttonOnOffControl widget="activeLed"    property="/parameters/ampParameters:sectionActive"/>
+        <sliderControl widget="volumeKnob"        property="cleanAmpVolume" incrementStep="0.01" bigIncrementMult="10"/>
+        <sliderControl widget="bassKnob"          property="cleanAmpBass"   incrementStep="0.01" bigIncrementMult="10"/>
+        <sliderControl widget="cutKnob"           property="cleanAmpCut"    incrementStep="0.01" bigIncrementMult="10"/>
+        <sliderControl widget="masterKnob"        property="cleanAmpMaster" incrementStep="0.01" bigIncrementMult="10"/>
+        <sliderControl widget="outputKnob"        property="cleanAmpOutput" incrementStep="0.01" bigIncrementMult="10"/>
+    </controls>
+</cleanAmpViewController>

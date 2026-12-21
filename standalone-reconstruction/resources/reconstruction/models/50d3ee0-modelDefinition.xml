@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<modelDefinition class="model" tags="session,preset">
+    <properties>
+        <!-- This model holds the EQ section parameters -->
+        <boolProperty
+            id="sectionActive"
+            default="true"/>
+    </properties>
+    <submodels>
+        <submodel id="cleanEQ"  definition="cleanEQParametersModel.xml"/>
+        <submodel id="crunchEQ" definition="crunchEQParametersModel.xml"/>
+        <submodel id="leadEQ"   definition="leadEQParametersModel.xml"/>
+    </submodels>
+</modelDefinition>

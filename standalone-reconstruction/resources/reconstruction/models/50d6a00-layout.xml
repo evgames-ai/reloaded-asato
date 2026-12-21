@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout>
+    <ampView
+        name="vishnuAmpView"
+        styleName="vishnuAmpView"
+        bounds="x:0%, y:0%, w:100%, h:100%">
+        <actions>
+            <action id="showRightClickMenu" event="mousePopupMenu"/>
+        </actions>
+        <subviews>
+            <!-- =========================================================== -->
+            <!-- CAB BACKGROUND IMAGES-->
+            <!-- =========================================================== -->
+            <image
+                name="ampSectionD30CabBackgroundImage"
+                styleName="ampSectionD30CabImage"
+                bounds="x:0%, y:0%, w:100%, h:100%"
+                allowClicks="false"/>
+            <image
+                name="ampSectionStarCabBackgroundImage"
+                styleName="ampSectionStarCabImage"
+                bounds="x:0%, y:0%, w:100%, h:100%"
+                allowClicks="false"/>
+            <image
+                name="ampSectionVishnuCabBackgroundImage"
+                styleName="ampSectionVishnuCabImage"
+                bounds="x:0%, y:0%, w:100%, h:100%"
+                allowClicks="false"/>
+
+            <!-- =========================================================== -->
+            <imageButton
+                name="brightLed"
+                styleName="ampSectionVishnuBrightLed"
+                allowClicks="false"
+                bounds="rx:290px, ry:595px, w:24px, h:16px"/>
+            <imageButton
+                name="brightSwitch"
+                styleName="ampSectionVishnuSwitch"
+                bounds="rx:291px, ry:611px, w:22px, h:22px"/>
+            <rotaryFilmStripKnob
+                name="gainKnob"
+                styleName="ampSectionVishnuKnob"
+                bounds="rx:341px, ry:593px, w:49px, h:49px"
+                wantsKeyboardFocus="true"/>
+            <rotaryFilmStripKnob
+                name="bassKnob"
+                styleName="ampSectionVishnuKnob"
+                bounds="rx:408px, ry:593px, w:49px, h:49px"
+                wantsKeyboardFocus="true"/>
+            <rotaryFilmStripKnob
+                name="midKnob"
+                styleName="ampSectionVishnuKnob"
+                bounds="rx:475px, ry:593px, w:49px, h:49px"
+                wantsKeyboardFocus="true"/>
+            <rotaryFilmStripKnob
+                name="trebleKnob"
+                styleName="ampSectionVishnuKnob"
+                bounds="rx:542px, ry:593px, w:49px, h:49px"
+                wantsKeyboardFocus="true"/>
+            <imageButton
+                name="shiftLed"
+                styleName="ampSectionVishnuShiftLed"
+                allowClicks="false"
+                bounds="rx:617px, ry:595px, w:24px, h:16px"/>
+            <imageButton
+                name="shiftSwitch"
+                styleName="ampSectionVishnuSwitch"
+                bounds="rx:618px, ry:611px, w:22px, h:22px"/>
+            <rotaryFilmStripKnob
+                name="masterKnob"
+                styleName="ampSectionVishnuKnob"
+                bounds="rx:665px, ry:593px, w:49px, h:49px"
+                wantsKeyboardFocus="true"/>
+            <rotaryFilmStripKnob
+                name="presenceKnob"
+                styleName="ampSectionVishnuKnob"
+                bounds="rx:732px, ry:593px, w:49px, h:49px"
+                wantsKeyboardFocus="true"/>
+            <rotaryFilmStripKnob
+                name="outputKnob"
+                styleName="ampSectionVishnuKnob"
+                bounds="rx:798px, ry:593px, w:49px, h:49px"
+                wantsKeyboardFocus="true"/>
+            <imageButton
+                name="activeLed"
+                styleName="ampSectionVishnuPowerLed"
+                allowClicks="false"
+                bounds="rx:871px, ry:595px, w:24px, h:16px"/>
+            <imageButton
+                name="activeSwitch"
+                styleName="ampSectionVishnuSwitch"
+                bounds="rx:872px, ry:611px, w:22px, h:22px">
+            </imageButton>
+        </subviews>
+    </ampView>
+</layout>

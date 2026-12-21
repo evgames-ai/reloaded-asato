@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<modelDefinition class="model" >
+    <properties>
+        <!-- This model holds the Tuner properties -->
+        <boolProperty
+            id="tunerActive"
+            default="true"/>
+        <doubleProperty
+            id="tunerReferenceFrequency"
+            tags="session"
+            default="440.0"
+            min="420.0"
+            max="460.0"/>
+        <!-- Used to change mute state -->
+        <boolProperty
+            id="tunerMuteActive"
+            default="false"/>
+        <!-- Used to save mute state while tuner window is closed and between sessions -->
+        <boolProperty
+            id="tunerPopupMuteActive"
+            tags="session"
+            default="true"/>
+        <boolProperty
+            id="showHertzValue"
+            tags="session"
+            default="false"/>
+        <doubleProperty
+            id="tunerFrequency"
+            default="0.0"/>
+        <intProperty
+            id="tunerNoteIndex"
+            default="0"
+            min="0"
+            max="12"/>
+        <doubleProperty
+            id="tunerDifferenceInCents"
+            default="0.0"
+            min="-100.0"
+            max="100.0"/>
+        <boolProperty
+            id="tunerValueIsValid"
+            default="false"/>
+        <boolProperty
+            id="liveTunerVisible"
+            default="false"/>
+    </properties>
+</modelDefinition>

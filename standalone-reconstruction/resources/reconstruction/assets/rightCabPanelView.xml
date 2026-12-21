@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout>
+    <view
+        name="cabPanelView"
+        styleName="transparentView"
+        wantsKeyboardFocus="true"
+        bounds="x:832px, y:205px, w:160px, h:527px">
+        <actions>
+            <action id="showRightClickMenu" event="mousePopupMenu"/>
+        </actions>
+        <subviews>
+
+            <!-- ========================================================== -->
+            <!-- Microphone Selection -->
+            <comboBox
+                name="micCab0SelectionComboBox"
+                styleName="asatoCabComboBox"
+                bounds="rx:0px, ry:28px, w:127px, h:32px"
+                wantsKeyboardFocus="true"
+                mouseCursor="pointingHand">
+                <actions>
+                    <action id="chooseMic" event="valueChange"/>
+                </actions>
+            </comboBox>
+            <comboBox
+                name="micCab1SelectionComboBox"
+                styleName="asatoCabComboBox"
+                bounds="rx:0px, ry:28px, w:127px, h:32px"
+                wantsKeyboardFocus="true"
+                mouseCursor="pointingHand">
+                <actions>
+                    <action id="chooseMic" event="valueChange"/>
+                </actions>
+            </comboBox>
+            <comboBox
+                name="micCab2SelectionComboBox"
+                styleName="asatoCabComboBox"
+                bounds="rx:0px, ry:28px, w:127px, h:32px"
+                wantsKeyboardFocus="true"
+                mouseCursor="pointingHand">
+                <actions>
+                    <action id="chooseMic" event="valueChange"/>
+                </actions>
+            </comboBox>
+            <drawableSwitch
+                name="cabActiveSwitch"
+                styleName="cabsimBypassSwitch"
+                bounds="rx:128px, ry:28px, w:32px, h:32px"
+                mouseCursor="pointingHand"/>
+            <drawableButton
+                name="previousMicButton"
+                styleName="menuArrowLeftButton"
+                bounds="rx:0px, ry:0px, w:24px, h:20px"
+                wantsKeyboardFocus="true"
+                mouseCursor="pointingHand"
+                tag="0">
+                <actions>
+                    <action id="setMicFromArrow" event="mouseDown"/>
+                </actions>
+            </drawableButton>
+            <view
+                name="arrowSeparator"
+                styleName="separatorView"
+                bounds="rx:28px, ry:3px, w:1px, h:14px"/>
+            <drawableButton
+                name="nextMicButton"
+                styleName="menuArrowRightButton"
+                bounds="rx:33px, ry:0px, w:24px, h:20px"
+                wantsKeyboardFocus="true"
+                mouseCursor="pointingHand"
+                tag="1">
+                <actions>
+                    <action id="setMicFromArrow" event="mouseDown"/>
+                </actions>
+            </drawableButton>
+
+            <!-- ========================================================== -->
+            <!-- Position -->
+            <pluginKnob
+                name="positionKnob"
+                styleName="asatoPluginKnob"
+                bounds="rx:8px, ry:84px, w:60px, h:60px"
+                tag="0">
+                <actions>
+                    <action id="setPosition" event="valueChange"/>
+                </actions>
+            </pluginKnob>
+            <pluginParameterTextEditor
+                name="positionEditor"
+                styleName="cabTextEditor"
+                bounds="rx:22px, ry:144px, w:36px, h:14px"
+                maxNumChars="5"
+                wantsKeyboardFocus="true"
+                allowedChars="0123456789.,"
+                tag="0"/>
+            <textLabel
+                name="positionLabel"
+                styleName="cabTextLabel"
+                bounds="rx:10px, ry:162px, w:58px, h:13px"
+                text="POSITION">
+            </textLabel>
+
+            <!-- ========================================================== -->
+            <!-- Distance -->
+            <pluginKnob
+                name="distanceKnob"
+                styleName="asatoPluginKnob"
+                bounds="rx:92px, ry:84px, w:60px, h:60px"
+                tag="0">
+                <actions>
+                    <action id="setDistance" event="valueChange"/>
+                </actions>
+            </pluginKnob>
+            <pluginParameterTextEditor
+                name="distanceEditor"
+                styleName="cabTextEditor"
+                bounds="rx:107px, ry:144px, w:36px, h:14px"
+                maxNumChars="5"
+                wantsKeyboardFocus="true"
+                allowedChars="0123456789.,"
+                tag="0"/>
+            <textLabel
+                name="distanceLabel"
+                styleName="cabTextLabel"
+                bounds="rx:94px, ry:162px, w:60px, h:14px"
+                text="DISTANCE">
+            </textLabel>
+
+            <!-- ========================================================== -->
+            <!-- Level -->
+            <pluginKnob
+                name="micLevelKnob"
+                styleName="asatoPluginKnob"
+                bounds="rx:8px, ry:199px, w:60px, h:60px"
+                startFromCenter="true"
+                tag="0"/>
+            <pluginParameterTextEditor
+                name="micLevelEditor"
+                styleName="cabTextEditor"
+                bounds="rx:8px, ry:259px, w:60px, h:14px"
+                maxNumChars="7"
+                wantsKeyboardFocus="true"
+                allowedChars="0123456789.,-"
+                tag="0"/>
+            <textLabel
+                name="micLevelLabel"
+                styleName="cabTextLabel"
+                bounds="rx:8px, ry:277px, w:60px, h:13px"
+                text="MIC LEVEL">
+            </textLabel>
+
+            <!-- ========================================================== -->
+            <!-- Pan -->
+            <pluginKnob
+                name="panKnob"
+                styleName="asatoPluginKnob"
+                bounds="rx:92px, ry:199px, w:60px, h:60px"
+                startFromCenter="true"
+                tag="0"/>
+            <pluginParameterTextEditor
+                name="panEditor"
+                styleName="cabTextEditor"
+                bounds="rx:108px, ry:259px, w:32px, h:14px"
+                maxNumChars="5"
+                wantsKeyboardFocus="true"
+                allowedChars="0123456789.,- LRC"
+                tag="0"/>
+            <textLabel
+                name="panLabel"
+                styleName="cabTextLabel"
+                bounds="rx:106px, ry:277px, w:32px, h:13px"
+                text="PAN">
+            </textLabel>
+
+            <!-- ========================================================== -->
+            <!-- Room -->
+            <view
+                name="micRoomSeparator"
+                styleName="separatorView"
+                bounds="rx:0px, ry:314px, w:160px, h:1px"/>
+            <textButton
+                name="roomSwitch"
+                styleName="topBarTextButton"
+                bounds="rx:30px, ry:343px, w:107px, h:18px"
+                text="ROOM SEND"
+                mouseCursor="pointingHand">
+                <subviews>
+                    <pluginSwitch
+                        name="smallRoomSwitch"
+                        styleName="smallHorizontalPluginSwitch"
+                        mouseCursor="pointingHand"
+                        bounds="rx:84px, my:50%, w:20px, h:12px"/>
+                </subviews>
+            </textButton>
+            <pluginKnob
+                name="roomLevelKnob"
+                styleName="genericPluginKnob"
+                bounds="rx:50px, ry:365px, w:60px, h:60px"
+                startFromCenter="true"
+                tag="0"/>
+            <pluginParameterTextEditor
+                name="roomLevelEditor"
+                styleName="cabTextEditor"
+                bounds="rx:56px, ry:425px, w:50px, h:14px"
+                maxNumChars="5"
+                wantsKeyboardFocus="true"
+                allowedChars="0123456789.-"
+                tag="0"/>
+            <textLabel
+                name="roomLevelLabel"
+                styleName="cabTextLabel"
+                bounds="rx:61px, ry:443px, w:40px, h:13px"
+                text="LEVEL"/>
+
+            <!-- ========================================================== -->
+            <!-- Phase -->
+            <view
+                name="horizontalLine2"
+                styleName="separatorView"
+                bounds="rx:0px, ry:480px, w:160px, h:1px"/>
+            <textIconButton
+                name="cabPhaseButton"
+                styleName="asatoPhaseButton"
+                bounds="rx:41px, ry:501px, w:78px, h:24px"
+                text="PHASE"
+                mouseCursor="pointingHand">
+            </textIconButton>
+
+            <view
+                name="disabledOverlay"
+                styleName="asatoMask"
+                visible="false"
+                bounds="rx:0px, ry:0px, w:100%, h:100%"
+                allowClicksOnChildren="true">
+            </view>
+        </subviews>
+    </view>
+</layout>

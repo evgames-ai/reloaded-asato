@@ -1,0 +1,10 @@
+// Reviewed shared Chorus arithmetic closure. No startup/imports.
+            {0x1406071c0,1662,true},{0x1406063c0,101,true},{0x140606350,101,true},{0x1405f1fc0,177,true},{0x1404a2ed0,97,true},
+            {0x14058def0,129,true},{0x14058ceb0,129,true},{0x14062b4c0,196,true},
+            {0x140608790,1919,true},{0x1406084f0,664,true},{0x140608fa0,109,true},
+            {0x14062b0c0,911,true},{0x142188300,544,true},{0x142191940,0x110,true},
+            {0x1421960e4,652,true},{0x14164f194,31,true},{0x141653810,26,true},{0x141653d98,15,true},
+            {0x1403e9630,11,true},{0x1403e9550,9,true},
+            {0x1416429a8,100,true},{0x141642a0c,100,true},{0x1416464b0,73,true},
+            {0x145cdf750,0x1200,false},{0x145ce0df0,16,false},{0x145ce10f0,0x2c0,false},
+            {0x145ce3e10,308,false},

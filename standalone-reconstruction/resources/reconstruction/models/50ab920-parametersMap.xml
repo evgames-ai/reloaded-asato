@@ -1,0 +1,1376 @@
+<?xml version="1.0" encoding="utf-8"?>
+<parametersMap>
+<!--    external attribute is optional and defaults to "false" -->
+<!--    enableMidi attribute is optional and defaults to "true" -->
+<!--    externalID attribute is optional and defaults to the property name -->
+<!--    externalName attribute is optional and defaults to the externalID -->
+
+<!--    Main plugin parameters-->
+    <group id="utility_group" name="Utilities">
+
+        <parameter property="/parameters:inputGain"
+            external="true" versionHint="1" externalName="Input Gain">
+            <monoToMono           params="InputGainMono:gain"/>
+            <monoToStereo         params="InputGainMono:gain"/>
+            <stereoToStereoSummed params="InputGainMono:gain"/>
+            <stereoToMono         params="InputGainMono:gain"/>
+            <stereoToStereoDual   params="InputGainStereo:gain"/>
+        </parameter>
+        <parameter property="/parameters:outputGain"
+            external="true" versionHint="1" externalName="Output Gain">
+            <monoToMono           params="OutputGain:gain"/>
+            <monoToStereo         params="OutputGain:gain"/>
+            <stereoToStereoSummed params="OutputGain:gain"/>
+            <stereoToMono         params="OutputGain:gain"/>
+            <stereoToStereoDual   params="OutputGain:gain"/>
+        </parameter>
+
+        <parameterActiveToBypass property="/parameters:gateActive"
+            external="true" versionHint="1" externalName="Gate Active">
+            <monoToMono           params="InputGate:bypass"/>
+            <monoToStereo         params="InputGate:bypass"/>
+            <stereoToStereoSummed params="InputGate:bypass"/>
+            <stereoToMono         params="InputGate:bypass"/>
+            <stereoToStereoDual   params="InputGate:bypass, InputGateRight:bypass"/>
+        </parameterActiveToBypass>
+
+        <parameterRemapped property="/parameters:gateThreshold"
+            external="true" versionHint="1" externalName="Gate Threshold">
+            <monoToMono           params="InputGate:threshold"/>
+            <monoToStereo         params="InputGate:threshold"/>
+            <stereoToStereoSummed params="InputGate:threshold"/>
+            <stereoToMono         params="InputGate:threshold"/>
+            <stereoToStereoDual   params="InputGate:threshold, InputGateRight:threshold"/>
+        </parameterRemapped>
+
+        <parameter property="/parameters:transpose"
+            external="true" versionHint="1" externalName="Transpose">
+            <monoToMono           params="TransposeMono:semitones"/>
+            <monoToStereo         params="TransposeMono:semitones"/>
+            <stereoToStereoSummed params="TransposeMono:semitones"/>
+            <stereoToMono         params="TransposeMono:semitones"/>
+            <stereoToStereoDual   params="TransposeStereo:semitones"/>
+        </parameter>
+
+    <!--    Doubler parameters-->
+        <parameterActiveToBypass property="/parameters:doublerActive"
+            external="true" versionHint="1" externalName="Doubler Active">
+            <monoToMono           params=""/>
+            <monoToStereo         params="Doubler:mute"/>
+            <stereoToStereoSummed params="Doubler:mute"/>
+            <stereoToMono         params=""/>
+            <stereoToStereoDual   params=""/>
+        </parameterActiveToBypass>
+
+        <parameter property="/parameters:doublerSpread"
+            external="true" versionHint="1" externalName="Doubler Spread">
+            <monoToMono           params=""/>
+            <monoToStereo         params="Doubler:spread"/>
+            <stereoToStereoSummed params="Doubler:spread"/>
+            <stereoToMono         params=""/>
+            <stereoToStereoDual   params=""/>
+        </parameter>
+
+        <parameter property="/parameters:doublerBypassGainMute"
+            external="false" enableMidi="false">
+            <monoToMono           params=""/>
+            <monoToStereo         params="DoublerBypassGain:mute"/>
+            <stereoToStereoSummed params="DoublerBypassGain:mute"/>
+            <stereoToMono         params=""/>
+            <stereoToStereoDual   params=""/>
+        </parameter>
+
+        <parameter property="/fixedParameters:summedStereoInputCompensationGain"
+            external="false" enableMidi="false">
+            <monoToMono           params=""/>
+            <monoToStereo         params=""/>
+            <stereoToStereoSummed params="InputCompGain:gain"/>
+            <stereoToMono         params="InputCompGain:gain"/>
+            <stereoToStereoDual   params=""/>
+        </parameter>
+
+<!--        TODO: Map tapTempoBpm -->
+        <parameter property="/parameters:tapTempoBpm" externalName="Tap Tempo BPM"
+            external="false" enableMidi="false">
+            <monoToMono           params=""/>
+            <monoToStereo         params=""/>
+            <stereoToStereoSummed params=""/>
+            <stereoToMono         params=""/>
+            <stereoToStereoDual   params=""/>
+        </parameter>
+    </group>
+
+<!--    Tuner parameters-->
+    <group id="tuner_group" name="Tuner">
+        <parameter property="/parameters/tunerParameters:tunerActive" enableMidi="false">
+            <monoToMono           params="Tuner:enabled"/>
+            <monoToStereo         params="Tuner:enabled"/>
+            <stereoToStereoSummed params="Tuner:enabled"/>
+            <stereoToMono         params="Tuner:enabled"/>
+            <stereoToStereoDual   params="Tuner:enabled, TunerRight:enabled"/>
+        </parameter>
+        <parameter property="/parameters/tunerParameters:tunerMuteActive" enableMidi="false">
+            <monoToMono           params="Tuner:tuner_mute"/>
+            <monoToStereo         params="Tuner:tuner_mute"/>
+            <stereoToStereoSummed params="Tuner:tuner_mute"/>
+            <stereoToMono         params="Tuner:tuner_mute"/>
+            <stereoToStereoDual   params="Tuner:tuner_mute, TunerRight:tuner_mute"/>
+        </parameter>
+        <parameter property="/parameters/tunerParameters:tunerReferenceFrequency" enableMidi="false">
+            <monoToMono           params="Tuner:tuner_reference_frequency"/>
+            <monoToStereo         params="Tuner:tuner_reference_frequency"/>
+            <stereoToStereoSummed params="Tuner:tuner_reference_frequency"/>
+            <stereoToMono         params="Tuner:tuner_reference_frequency"/>
+            <stereoToStereoDual   params="Tuner:tuner_reference_frequency, TunerRight:tuner_reference_frequency"/>
+        </parameter>
+    </group>
+
+<!--    Metronome parameters-->
+    <group id="metronome_group" name="Metronome">
+        <parameter property="/parameters/metronomeParameters:metronomeVolume" enableMidi="false">
+            <monoToMono           params="Metronome:volume"/>
+            <monoToStereo         params="Metronome:volume"/>
+            <stereoToStereoSummed params="Metronome:volume"/>
+            <stereoToMono         params="Metronome:volume"/>
+            <stereoToStereoDual   params="Metronome:volume"/>
+        </parameter>
+        <parameterRemapped property="/parameters/metronomeParameters:metronomePan" enableMidi="false">
+            <monoToMono           params="Metronome:pan"/>
+            <monoToStereo         params="Metronome:pan"/>
+            <stereoToStereoSummed params="Metronome:pan"/>
+            <stereoToMono         params="Metronome:pan"/>
+            <stereoToStereoDual   params="Metronome:pan"/>
+        </parameterRemapped>
+        <parameter property="/parameters/metronomeParameters:metronomeTimeSignature" enableMidi="false">
+            <monoToMono           params="Metronome:time_signature"/>
+            <monoToStereo         params="Metronome:time_signature"/>
+            <stereoToStereoSummed params="Metronome:time_signature"/>
+            <stereoToMono         params="Metronome:time_signature"/>
+            <stereoToStereoDual   params="Metronome:time_signature"/>
+        </parameter>
+        <parameter property="/parameters/metronomeParameters:metronomeNoteLength" enableMidi="false">
+            <monoToMono           params="Metronome:note_length"/>
+            <monoToStereo         params="Metronome:note_length"/>
+            <stereoToStereoSummed params="Metronome:note_length"/>
+            <stereoToMono         params="Metronome:note_length"/>
+            <stereoToStereoDual   params="Metronome:note_length"/>
+        </parameter>
+        <parameter property="/parameters/metronomeParameters:metronomeSoundSet" enableMidi="false">
+            <monoToMono           params="Metronome:sound"/>
+            <monoToStereo         params="Metronome:sound"/>
+            <stereoToStereoSummed params="Metronome:sound"/>
+            <stereoToMono         params="Metronome:sound"/>
+            <stereoToStereoDual   params="Metronome:sound"/>
+        </parameter>
+        <parameter property="/parameters/metronomeParameters:metronomePlayActive" externalName="Metronome Play/Stop" standaloneOnly="true">
+            <monoToMono           params="Metronome:active"/>
+            <monoToStereo         params="Metronome:active"/>
+            <stereoToStereoSummed params="Metronome:active"/>
+            <stereoToMono         params="Metronome:active"/>
+            <stereoToStereoDual   params="Metronome:active"/>
+        </parameter>
+        <parameter property="/parameters/metronomeParameters:metronomeStep1State" enableMidi="false">
+            <monoToMono           params="Metronome:step1"/>
+            <monoToStereo         params="Metronome:step1"/>
+            <stereoToStereoSummed params="Metronome:step1"/>
+            <stereoToMono         params="Metronome:step1"/>
+            <stereoToStereoDual   params="Metronome:step1"/>
+        </parameter>
+        <parameter property="/parameters/metronomeParameters:metronomeStep2State" enableMidi="false">
+            <monoToMono           params="Metronome:step2"/>
+            <monoToStereo         params="Metronome:step2"/>
+            <stereoToStereoSummed params="Metronome:step2"/>
+            <stereoToMono         params="Metronome:step2"/>
+            <stereoToStereoDual   params="Metronome:step2"/>
+        </parameter>
+        <parameter property="/parameters/metronomeParameters:metronomeStep3State" enableMidi="false">
+            <monoToMono           params="Metronome:step3"/>
+            <monoToStereo         params="Metronome:step3"/>
+            <stereoToStereoSummed params="Metronome:step3"/>
+            <stereoToMono         params="Metronome:step3"/>
+            <stereoToStereoDual   params="Metronome:step3"/>
+        </parameter>
+        <parameter property="/parameters/metronomeParameters:metronomeStep4State" enableMidi="false">
+            <monoToMono           params="Metronome:step4"/>
+            <monoToStereo         params="Metronome:step4"/>
+            <stereoToStereoSummed params="Metronome:step4"/>
+            <stereoToMono         params="Metronome:step4"/>
+            <stereoToStereoDual   params="Metronome:step4"/>
+        </parameter>
+        <parameter property="/parameters/metronomeParameters:metronomeStep5State" enableMidi="false">
+            <monoToMono           params="Metronome:step5"/>
+            <monoToStereo         params="Metronome:step5"/>
+            <stereoToStereoSummed params="Metronome:step5"/>
+            <stereoToMono         params="Metronome:step5"/>
+            <stereoToStereoDual   params="Metronome:step5"/>
+        </parameter>
+        <parameter property="/parameters/metronomeParameters:metronomeStep6State" enableMidi="false">
+            <monoToMono           params="Metronome:step6"/>
+            <monoToStereo         params="Metronome:step6"/>
+            <stereoToStereoSummed params="Metronome:step6"/>
+            <stereoToMono         params="Metronome:step6"/>
+            <stereoToStereoDual   params="Metronome:step6"/>
+        </parameter>
+        <parameter property="/parameters/metronomeParameters:metronomeStep7State" enableMidi="false">
+            <monoToMono           params="Metronome:step7"/>
+            <monoToStereo         params="Metronome:step7"/>
+            <stereoToStereoSummed params="Metronome:step7"/>
+            <stereoToMono         params="Metronome:step7"/>
+            <stereoToStereoDual   params="Metronome:step7"/>
+        </parameter>
+        <parameter property="/parameters/metronomeParameters:metronomeStep8State" enableMidi="false">
+            <monoToMono           params="Metronome:step8"/>
+            <monoToStereo         params="Metronome:step8"/>
+            <stereoToStereoSummed params="Metronome:step8"/>
+            <stereoToMono         params="Metronome:step8"/>
+            <stereoToStereoDual   params="Metronome:step8"/>
+        </parameter>
+        <parameter property="/parameters/metronomeParameters:metronomeStep9State" enableMidi="false">
+            <monoToMono           params="Metronome:step9"/>
+            <monoToStereo         params="Metronome:step9"/>
+            <stereoToStereoSummed params="Metronome:step9"/>
+            <stereoToMono         params="Metronome:step9"/>
+            <stereoToStereoDual   params="Metronome:step9"/>
+        </parameter>
+        <parameter property="/parameters/metronomeParameters:metronomeStep10State" enableMidi="false">
+            <monoToMono           params="Metronome:step10"/>
+            <monoToStereo         params="Metronome:step10"/>
+            <stereoToStereoSummed params="Metronome:step10"/>
+            <stereoToMono         params="Metronome:step10"/>
+            <stereoToStereoDual   params="Metronome:step10"/>
+        </parameter>
+        <parameter property="/parameters/metronomeParameters:metronomeStep11State" enableMidi="false">
+            <monoToMono           params="Metronome:step11"/>
+            <monoToStereo         params="Metronome:step11"/>
+            <stereoToStereoSummed params="Metronome:step11"/>
+            <stereoToMono         params="Metronome:step11"/>
+            <stereoToStereoDual   params="Metronome:step11"/>
+        </parameter>
+        <parameter property="/parameters/metronomeParameters:metronomeStep12State" enableMidi="false">
+            <monoToMono           params="Metronome:step12"/>
+            <monoToStereo         params="Metronome:step12"/>
+            <stereoToStereoSummed params="Metronome:step12"/>
+            <stereoToMono         params="Metronome:step12"/>
+            <stereoToStereoDual   params="Metronome:step12"/>
+        </parameter>
+        <parameter property="/parameters/metronomeParameters:metronomeStep13State" enableMidi="false">
+            <monoToMono           params="Metronome:step13"/>
+            <monoToStereo         params="Metronome:step13"/>
+            <stereoToStereoSummed params="Metronome:step13"/>
+            <stereoToMono         params="Metronome:step13"/>
+            <stereoToStereoDual   params="Metronome:step13"/>
+        </parameter>
+    </group>
+
+    <group id="prefx_group" name="Pre FX">
+        <parameterActiveToBypass property="/parameters/pedalParameters:sectionActive"
+            external="true" versionHint="1" externalID="pedalsActive" externalName="Active Pre FX Section">
+            <monoToMono           params="Comp:bypass, Drive1:bypass, Drive2:bypass, Mod:bypass"/>
+            <monoToStereo         params="Comp:bypass, Drive1:bypass, Drive2:bypass, Mod:bypass"/>
+            <stereoToStereoSummed params="Comp:bypass, Drive1:bypass, Drive2:bypass, Mod:bypass"/>
+            <stereoToMono         params="Comp:bypass, Drive1:bypass, Drive2:bypass, Mod:bypass"/>
+            <stereoToStereoDual   params="Comp:bypass, Drive1:bypass, Drive2:bypass, Mod:bypass, CompRight:bypass, Drive1Right:bypass, Drive2Right:bypass, ModRight:bypass"/>
+        </parameterActiveToBypass>
+    </group>
+<!--    Compressor pedal parameters-->
+    <group id="comp_group" name="Compressor">
+        <parameterActiveToBypass property="/parameters/pedalParameters/compressor:compressorActive"
+            external="true" versionHint="1" externalName="Compressor Active">
+            <monoToMono           params="Comp:compBypass"/>
+            <monoToStereo         params="Comp:compBypass"/>
+            <stereoToStereoSummed params="Comp:compBypass"/>
+            <stereoToMono         params="Comp:compBypass"/>
+            <stereoToStereoDual   params="Comp:compBypass, CompRight:compBypass"/>
+        </parameterActiveToBypass>
+        <parameter property="/parameters/pedalParameters/compressor:compressorCompression"
+            external="true" versionHint="1" externalName="Compressor Comp">
+            <monoToMono           params="Comp:comp"/>
+            <monoToStereo         params="Comp:comp"/>
+            <stereoToStereoSummed params="Comp:comp"/>
+            <stereoToMono         params="Comp:comp"/>
+            <stereoToStereoDual   params="Comp:comp, CompRight:comp"/>
+        </parameter>
+        <parameter property="/parameters/pedalParameters/compressor:compressorEQ"
+            external="true" versionHint="1" externalName="Compressor EQ">
+            <monoToMono           params="Comp:eq"/>
+            <monoToStereo         params="Comp:eq"/>
+            <stereoToStereoSummed params="Comp:eq"/>
+            <stereoToMono         params="Comp:eq"/>
+            <stereoToStereoDual   params="Comp:eq, CompRight:eq"/>
+        </parameter>
+        <parameter property="/parameters/pedalParameters/compressor:compressorVolume"
+            external="true" versionHint="1" externalName="Compressor Volume">
+            <monoToMono           params="Comp:volume"/>
+            <monoToStereo         params="Comp:volume"/>
+            <stereoToStereoSummed params="Comp:volume"/>
+            <stereoToMono         params="Comp:volume"/>
+            <stereoToStereoDual   params="Comp:volume, CompRight:volume"/>
+        </parameter>
+        <parameter property="/parameters/pedalParameters/compressor:compressorMix"
+            external="true" versionHint="1" externalName="Compressor Mix">
+            <monoToMono           params="Comp:blend"/>
+            <monoToStereo         params="Comp:blend"/>
+            <stereoToStereoSummed params="Comp:blend"/>
+            <stereoToMono         params="Comp:blend"/>
+            <stereoToStereoDual   params="Comp:blend, CompRight:blend"/>
+        </parameter>
+    </group>
+
+<!--    Drive 1 pedal parameters-->
+    <group id="drive1_group" name="Drive 1">
+        <parameterActiveToBypass property="/parameters/pedalParameters/drive1:drive1Active"
+            external="true" versionHint="1" externalName="Drive 1 Active">
+            <monoToMono           params="Drive1:blueBypass"/>
+            <monoToStereo         params="Drive1:blueBypass"/>
+            <stereoToStereoSummed params="Drive1:blueBypass"/>
+            <stereoToMono         params="Drive1:blueBypass"/>
+            <stereoToStereoDual   params="Drive1:blueBypass, Drive1Right:blueBypass"/>
+        </parameterActiveToBypass>
+        <parameter property="/parameters/pedalParameters/drive1:drive1Gain"
+            external="true" versionHint="1" externalName="Drive 1 Gain">
+            <monoToMono           params="Drive1:blueGain"/>
+            <monoToStereo         params="Drive1:blueGain"/>
+            <stereoToStereoSummed params="Drive1:blueGain"/>
+            <stereoToMono         params="Drive1:blueGain"/>
+            <stereoToStereoDual   params="Drive1:blueGain, Drive1Right:blueGain"/>
+        </parameter>
+        <parameter property="/parameters/pedalParameters/drive1:drive1Tone"
+            external="true" versionHint="1" externalName="Drive 1 Tone">
+            <monoToMono           params="Drive1:blueTone"/>
+            <monoToStereo         params="Drive1:blueTone"/>
+            <stereoToStereoSummed params="Drive1:blueTone"/>
+            <stereoToMono         params="Drive1:blueTone"/>
+            <stereoToStereoDual   params="Drive1:blueTone, Drive1Right:blueTone"/>
+        </parameter>
+        <parameter property="/parameters/pedalParameters/drive1:drive1Volume"
+            external="true" versionHint="1" externalName="Drive 1 Volume">
+            <monoToMono           params="Drive1:blueLevel"/>
+            <monoToStereo         params="Drive1:blueLevel"/>
+            <stereoToStereoSummed params="Drive1:blueLevel"/>
+            <stereoToMono         params="Drive1:blueLevel"/>
+            <stereoToStereoDual   params="Drive1:blueLevel, Drive1Right:blueLevel"/>
+        </parameter>
+        <parameter property="/parameters/pedalParameters/drive1:drive1MidBoost"
+            external="true" versionHint="1" externalName="Drive 1 Mid Boost">
+            <monoToMono           params="Drive1:blueMidBoost"/>
+            <monoToStereo         params="Drive1:blueMidBoost"/>
+            <stereoToStereoSummed params="Drive1:blueMidBoost"/>
+            <stereoToMono         params="Drive1:blueMidBoost"/>
+            <stereoToStereoDual   params="Drive1:blueMidBoost, Drive1Right:blueMidBoost"/>
+        </parameter>
+    </group>
+
+<!--    Drive 2 pedal parameters-->
+    <group id="drive2_group" name="Drive 2">
+        <parameterActiveToBypass property="/parameters/pedalParameters/drive2:drive2Active"
+            external="true" versionHint="1" externalName="Drive 2 Active">
+            <monoToMono           params="Drive2:drvBypass"/>
+            <monoToStereo         params="Drive2:drvBypass"/>
+            <stereoToStereoSummed params="Drive2:drvBypass"/>
+            <stereoToMono         params="Drive2:drvBypass"/>
+            <stereoToStereoDual   params="Drive2:drvBypass, Drive2Right:drvBypass"/>
+        </parameterActiveToBypass>
+        <parameter property="/parameters/pedalParameters/drive2:drive2Gain"
+            external="true" versionHint="1" externalName="Drive 2 Gain">
+            <monoToMono           params="Drive2:drive"/>
+            <monoToStereo         params="Drive2:drive"/>
+            <stereoToStereoSummed params="Drive2:drive"/>
+            <stereoToMono         params="Drive2:drive"/>
+            <stereoToStereoDual   params="Drive2:drive, Drive2Right:drive"/>
+        </parameter>
+        <parameter property="/parameters/pedalParameters/drive2:drive2Cut"
+            external="true" versionHint="1" externalName="Drive 2 Cut">
+            <monoToMono           params="Drive2:cut"/>
+            <monoToStereo         params="Drive2:cut"/>
+            <stereoToStereoSummed params="Drive2:cut"/>
+            <stereoToMono         params="Drive2:cut"/>
+            <stereoToStereoDual   params="Drive2:cut, Drive2Right:cut"/>
+        </parameter>
+        <parameter property="/parameters/pedalParameters/drive2:drive2Volume"
+            external="true" versionHint="1" externalName="Drive 2 Volume">
+            <monoToMono           params="Drive2:volume"/>
+            <monoToStereo         params="Drive2:volume"/>
+            <stereoToStereoSummed params="Drive2:volume"/>
+            <stereoToMono         params="Drive2:volume"/>
+            <stereoToStereoDual   params="Drive2:volume, Drive2Right:volume"/>
+        </parameter>
+    </group>
+
+<!--    Mod pedal parameters-->
+    <group id="mod_group" name="Mod">
+        <parameterActiveToBypass property="/parameters/pedalParameters/mod:modActive"
+            external="true" versionHint="1" externalName="Mod Active">
+            <monoToMono           params="Mod:modBypass"/>
+            <monoToStereo         params="Mod:modBypass"/>
+            <stereoToStereoSummed params="Mod:modBypass"/>
+            <stereoToMono         params="Mod:modBypass"/>
+            <stereoToStereoDual   params="Mod:modBypass, ModRight:modBypass"/>
+        </parameterActiveToBypass>
+        <parameterRemapped property="/parameters/pedalParameters/mod:modSpeed"
+            external="true" versionHint="1" externalName="Mod Speed">
+            <monoToMono           params="Mod:rate"/>
+            <monoToStereo         params="Mod:rate"/>
+            <stereoToStereoSummed params="Mod:rate"/>
+            <stereoToMono         params="Mod:rate"/>
+            <stereoToStereoDual   params="Mod:rate, ModRight:rate"/>
+        </parameterRemapped>
+        <parameter property="/parameters/pedalParameters/mod:modIntensity"
+            external="true" versionHint="1" externalName="Mod Intensity">
+            <monoToMono           params="Mod:intensity"/>
+            <monoToStereo         params="Mod:intensity"/>
+            <stereoToStereoSummed params="Mod:intensity"/>
+            <stereoToMono         params="Mod:intensity"/>
+            <stereoToStereoDual   params="Mod:intensity, ModRight:intensity"/>
+        </parameter>
+        <parameter property="/parameters/pedalParameters/mod:modMode"
+            external="true" versionHint="1" externalName="Mod Mode">
+            <monoToMono           params="Mod:mode"/>
+            <monoToStereo         params="Mod:mode"/>
+            <stereoToStereoSummed params="Mod:mode"/>
+            <stereoToMono         params="Mod:mode"/>
+            <stereoToStereoDual   params="Mod:mode, ModRight:mode"/>
+        </parameter>
+    </group>
+
+    <group id="amp_group" name="Amp Section">
+        <parameterActiveToBypass property="/parameters/ampParameters:sectionActive"
+            external="true" versionHint="1" externalID="ampActive" externalName="Active Amp Section">
+            <monoToMono           params="Amp:bypass"/>
+            <monoToStereo         params="Amp:bypass"/>
+            <stereoToStereoSummed params="Amp:bypass"/>
+            <stereoToMono         params="Amp:bypass"/>
+            <stereoToStereoDual   params="Amp:bypass, AmpRight:bypass"/>
+        </parameterActiveToBypass>
+        <parameter property="ampCabLinkedState"
+            external="true" versionHint="1" externalID="ampCabLinked" externalName="Amp/Cab Linked">
+            <monoToMono           params="Cabsim:linkedState"/>
+            <monoToStereo         params="Cabsim:linkedState"/>
+            <stereoToStereoSummed params="Cabsim:linkedState"/>
+            <stereoToMono         params="Cabsim:linkedState"/>
+            <stereoToStereoDual   params="Cabsim:linkedState, CabsimRight:linkedState"/>
+        </parameter>
+        <parameter property="selectedAmp"
+            external="true" versionHint="1" externalID="ampType" externalName="Amp Type">
+            <monoToMono           params="Amp:ampSelect, Cabsim:cabSelectLinked, GEQ:eqSelect"/>
+            <monoToStereo         params="Amp:ampSelect, Cabsim:cabSelectLinked, GEQ:eqSelect"/>
+            <stereoToStereoSummed params="Amp:ampSelect, Cabsim:cabSelectLinked, GEQ:eqSelect"/>
+            <stereoToMono         params="Amp:ampSelect, Cabsim:cabSelectLinked, GEQ:eqSelect"/>
+            <stereoToStereoDual   params="Amp:ampSelect, AmpRight:ampSelect, Cabsim:cabSelectLinked, CabsimRight:cabSelectLinked, GEQ:eqSelect"/>
+        </parameter>
+    </group>
+
+<!--    Amp1 Amp parameters-->
+    <group id="clean_amp_group" name="Amp 1">
+        <parameter property="/parameters/ampParameters/cleanAmp:cleanAmpVolume"
+            external="true" versionHint="1" externalName="Amp 1 Volume">
+            <monoToMono           params="Amp:cleanVolume"/>
+            <monoToStereo         params="Amp:cleanVolume"/>
+            <stereoToStereoSummed params="Amp:cleanVolume"/>
+            <stereoToMono         params="Amp:cleanVolume"/>
+            <stereoToStereoDual   params="Amp:cleanVolume, AmpRight:cleanVolume"/>
+        </parameter>
+        <parameter property="/parameters/ampParameters/cleanAmp:cleanAmpBass"
+            external="true" versionHint="1" externalName="Amp 1 Bass">
+            <monoToMono           params="Amp:cleanBass"/>
+            <monoToStereo         params="Amp:cleanBass"/>
+            <stereoToStereoSummed params="Amp:cleanBass"/>
+            <stereoToMono         params="Amp:cleanBass"/>
+            <stereoToStereoDual   params="Amp:cleanBass, AmpRight:cleanBass"/>
+        </parameter>
+        <parameter property="/parameters/ampParameters/cleanAmp:cleanAmpCut"
+            external="true" versionHint="1" externalName="Amp 1 Cut">
+            <monoToMono           params="Amp:cleanCut"/>
+            <monoToStereo         params="Amp:cleanCut"/>
+            <stereoToStereoSummed params="Amp:cleanCut"/>
+            <stereoToMono         params="Amp:cleanCut"/>
+            <stereoToStereoDual   params="Amp:cleanCut, AmpRight:cleanCut"/>
+        </parameter>
+        <parameter property="/parameters/ampParameters/cleanAmp:cleanAmpMaster"
+            external="true" versionHint="1" externalName="Amp 1 Master">
+            <monoToMono           params="Amp:cleanMaster"/>
+            <monoToStereo         params="Amp:cleanMaster"/>
+            <stereoToStereoSummed params="Amp:cleanMaster"/>
+            <stereoToMono         params="Amp:cleanMaster"/>
+            <stereoToStereoDual   params="Amp:cleanMaster, AmpRight:cleanMaster"/>
+        </parameter>
+        <parameterRemapped property="/parameters/ampParameters/cleanAmp:cleanAmpOutput"
+            external="true" versionHint="1" externalName="Amp 1 Level">
+            <monoToMono           params="Amp:cleanOutput"/>
+            <monoToStereo         params="Amp:cleanOutput"/>
+            <stereoToStereoSummed params="Amp:cleanOutput"/>
+            <stereoToMono         params="Amp:cleanOutput"/>
+            <stereoToStereoDual   params="Amp:cleanOutput, AmpRight:cleanOutput"/>
+        </parameterRemapped>
+    </group>
+
+<!--    Amp2 Amp parameters-->
+    <group id="crunch_amp_group" name="Amp 2">
+        <parameter property="/parameters/ampParameters/crunchAmp:crunchAmpMode"
+            external="true" versionHint="1" externalName="Amp 2 Mode">
+            <monoToMono           params="Amp:crunchEq"/>
+            <monoToStereo         params="Amp:crunchEq"/>
+            <stereoToStereoSummed params="Amp:crunchEq"/>
+            <stereoToMono         params="Amp:crunchEq"/>
+            <stereoToStereoDual   params="Amp:crunchEq, AmpRight:crunchEq"/>
+        </parameter>
+        <parameter property="/parameters/ampParameters/crunchAmp:crunchAmpGain"
+            external="true" versionHint="1" externalName="Amp 2 Gain">
+            <monoToMono           params="Amp:crunchGain"/>
+            <monoToStereo         params="Amp:crunchGain"/>
+            <stereoToStereoSummed params="Amp:crunchGain"/>
+            <stereoToMono         params="Amp:crunchGain"/>
+            <stereoToStereoDual   params="Amp:crunchGain, AmpRight:crunchGain"/>
+        </parameter>
+        <parameter property="/parameters/ampParameters/crunchAmp:crunchAmpBass"
+            external="true" versionHint="1" externalName="Amp 2 Bass">
+            <monoToMono           params="Amp:crunchBass"/>
+            <monoToStereo         params="Amp:crunchBass"/>
+            <stereoToStereoSummed params="Amp:crunchBass"/>
+            <stereoToMono         params="Amp:crunchBass"/>
+            <stereoToStereoDual   params="Amp:crunchBass, AmpRight:crunchBass"/>
+        </parameter>
+        <parameter property="/parameters/ampParameters/crunchAmp:crunchAmpMid"
+            external="true" versionHint="1" externalName="Amp 2 Mid">
+            <monoToMono           params="Amp:crunchMiddle"/>
+            <monoToStereo         params="Amp:crunchMiddle"/>
+            <stereoToStereoSummed params="Amp:crunchMiddle"/>
+            <stereoToMono         params="Amp:crunchMiddle"/>
+            <stereoToStereoDual   params="Amp:crunchMiddle, AmpRight:crunchMiddle"/>
+        </parameter>
+        <parameter property="/parameters/ampParameters/crunchAmp:crunchAmpTreble"
+            external="true" versionHint="1" externalName="Amp 2 Treble">
+            <monoToMono           params="Amp:crunchTreble"/>
+            <monoToStereo         params="Amp:crunchTreble"/>
+            <stereoToStereoSummed params="Amp:crunchTreble"/>
+            <stereoToMono         params="Amp:crunchTreble"/>
+            <stereoToStereoDual   params="Amp:crunchTreble, AmpRight:crunchTreble"/>
+        </parameter>
+        <parameter property="/parameters/ampParameters/crunchAmp:crunchAmpPresence"
+            external="true" versionHint="1" externalName="Amp 2 Presence">
+            <monoToMono           params="Amp:crunchPresence"/>
+            <monoToStereo         params="Amp:crunchPresence"/>
+            <stereoToStereoSummed params="Amp:crunchPresence"/>
+            <stereoToMono         params="Amp:crunchPresence"/>
+            <stereoToStereoDual   params="Amp:crunchPresence, AmpRight:crunchPresence"/>
+        </parameter>
+        <parameter property="/parameters/ampParameters/crunchAmp:crunchAmpMaster"
+            external="true" versionHint="1" externalName="Amp 2 Master">
+            <monoToMono           params="Amp:crunchMaster"/>
+            <monoToStereo         params="Amp:crunchMaster"/>
+            <stereoToStereoSummed params="Amp:crunchMaster"/>
+            <stereoToMono         params="Amp:crunchMaster"/>
+            <stereoToStereoDual   params="Amp:crunchMaster, AmpRight:crunchMaster"/>
+        </parameter>
+        <parameterRemapped property="/parameters/ampParameters/crunchAmp:crunchAmpOutput"
+            external="true" versionHint="1" externalName="Amp 2 Output">
+            <monoToMono           params="Amp:crunchOutput"/>
+            <monoToStereo         params="Amp:crunchOutput"/>
+            <stereoToStereoSummed params="Amp:crunchOutput"/>
+            <stereoToMono         params="Amp:crunchOutput"/>
+            <stereoToStereoDual   params="Amp:crunchOutput, AmpRight:crunchOutput"/>
+        </parameterRemapped>
+    </group>
+
+<!--    Amp3 Amp parameters-->
+    <group id="lead_amp_group" name="Amp 3">
+        <parameter property="/parameters/ampParameters/leadAmp:leadAmpBright"
+            external="true" versionHint="1" externalName="Amp 3 Bright">
+            <monoToMono           params="Amp:leadBright"/>
+            <monoToStereo         params="Amp:leadBright"/>
+            <stereoToStereoSummed params="Amp:leadBright"/>
+            <stereoToMono         params="Amp:leadBright"/>
+            <stereoToStereoDual   params="Amp:leadBright, AmpRight:leadBright"/>
+        </parameter>
+        <parameter property="/parameters/ampParameters/leadAmp:leadAmpGain"
+            external="true" versionHint="1" externalName="Amp 3 Gain">
+            <monoToMono           params="Amp:leadGain"/>
+            <monoToStereo         params="Amp:leadGain"/>
+            <stereoToStereoSummed params="Amp:leadGain"/>
+            <stereoToMono         params="Amp:leadGain"/>
+            <stereoToStereoDual   params="Amp:leadGain, AmpRight:leadGain"/>
+        </parameter>
+        <parameter property="/parameters/ampParameters/leadAmp:leadAmpBass"
+            external="true" versionHint="1" externalName="Amp 3 Bass">
+            <monoToMono           params="Amp:leadBass"/>
+            <monoToStereo         params="Amp:leadBass"/>
+            <stereoToStereoSummed params="Amp:leadBass"/>
+            <stereoToMono         params="Amp:leadBass"/>
+            <stereoToStereoDual   params="Amp:leadBass, AmpRight:leadBass"/>
+        </parameter>
+        <parameter property="/parameters/ampParameters/leadAmp:leadAmpMid"
+            external="true" versionHint="1" externalName="Amp 3 Middle">
+            <monoToMono           params="Amp:leadMid"/>
+            <monoToStereo         params="Amp:leadMid"/>
+            <stereoToStereoSummed params="Amp:leadMid"/>
+            <stereoToMono         params="Amp:leadMid"/>
+            <stereoToStereoDual   params="Amp:leadMid, AmpRight:leadMid"/>
+        </parameter>
+        <parameter property="/parameters/ampParameters/leadAmp:leadAmpTreble"
+            external="true" versionHint="1" externalName="Amp 3 Treble">
+            <monoToMono           params="Amp:leadTreble"/>
+            <monoToStereo         params="Amp:leadTreble"/>
+            <stereoToStereoSummed params="Amp:leadTreble"/>
+            <stereoToMono         params="Amp:leadTreble"/>
+            <stereoToStereoDual   params="Amp:leadTreble, AmpRight:leadTreble"/>
+        </parameter>
+        <parameter property="/parameters/ampParameters/leadAmp:leadAmpShift"
+            external="true" versionHint="1" externalName="Amp 3 Shift">
+            <monoToMono           params="Amp:leadShift"/>
+            <monoToStereo         params="Amp:leadShift"/>
+            <stereoToStereoSummed params="Amp:leadShift"/>
+            <stereoToMono         params="Amp:leadShift"/>
+            <stereoToStereoDual   params="Amp:leadShift, AmpRight:leadShift"/>
+        </parameter>
+        <parameter property="/parameters/ampParameters/leadAmp:leadAmpMaster"
+            external="true" versionHint="1" externalName="Amp 3 Master">
+            <monoToMono           params="Amp:leadMaster"/>
+            <monoToStereo         params="Amp:leadMaster"/>
+            <stereoToStereoSummed params="Amp:leadMaster"/>
+            <stereoToMono         params="Amp:leadMaster"/>
+            <stereoToStereoDual   params="Amp:leadMaster, AmpRight:leadMaster"/>
+        </parameter>
+        <parameter property="/parameters/ampParameters/leadAmp:leadAmpPresence"
+            external="true" versionHint="1" externalName="Amp 3 Presence">
+            <monoToMono           params="Amp:leadPresence"/>
+            <monoToStereo         params="Amp:leadPresence"/>
+            <stereoToStereoSummed params="Amp:leadPresence"/>
+            <stereoToMono         params="Amp:leadPresence"/>
+            <stereoToStereoDual   params="Amp:leadPresence, AmpRight:leadPresence"/>
+        </parameter>
+        <parameterRemapped property="/parameters/ampParameters/leadAmp:leadAmpOutput"
+            external="true" versionHint="1" externalName="Amp 3 Output">
+            <monoToMono           params="Amp:leadOutput"/>
+            <monoToStereo         params="Amp:leadOutput"/>
+            <stereoToStereoSummed params="Amp:leadOutput"/>
+            <stereoToMono         params="Amp:leadOutput"/>
+            <stereoToStereoDual   params="Amp:leadOutput, AmpRight:leadOutput"/>
+        </parameterRemapped>
+    </group>
+
+    <group id="eq_group" name="EQ Section">
+        <parameterActiveToBypass property="/parameters/eqParameters:sectionActive"
+            external="true" versionHint="1" externalID="eqActive" externalName="Active EQ Section">
+            <monoToMono           params="GEQ:bypass"/>
+            <monoToStereo         params="GEQ:bypass"/>
+            <stereoToStereoSummed params="GEQ:bypass"/>
+            <stereoToMono         params="GEQ:bypass"/>
+            <stereoToStereoDual   params="GEQ:bypass"/>
+        </parameterActiveToBypass>
+    </group>
+
+<!--    Amp1 EQ parameters-->
+    <group id="clean_eq_group" name="EQ 1">
+        <parameterActiveToBypass property="/parameters/eqParameters/cleanEQ:cleanEQActive"
+            external="true" versionHint="1" externalName="Amp 1 EQ Active">
+            <monoToMono           params="GEQ:bypassEQA"/>
+            <monoToStereo         params="GEQ:bypassEQA"/>
+            <stereoToStereoSummed params="GEQ:bypassEQA"/>
+            <stereoToMono         params="GEQ:bypassEQA"/>
+            <stereoToStereoDual   params="GEQ:bypassEQA"/>
+        </parameterActiveToBypass>
+        <parameter property="/parameters/eqParameters/cleanEQ:cleanEQBand1"
+            external="true" versionHint="1" externalName="Amp 1 EQ 65 Hz">
+            <monoToMono           params="GEQ:band1EQA"/>
+            <monoToStereo         params="GEQ:band1EQA"/>
+            <stereoToStereoSummed params="GEQ:band1EQA"/>
+            <stereoToMono         params="GEQ:band1EQA"/>
+            <stereoToStereoDual   params="GEQ:band1EQA"/>
+        </parameter>
+        <parameter property="/parameters/eqParameters/cleanEQ:cleanEQBand2"
+            external="true" versionHint="1" externalName="Amp 1 EQ 125 Hz">
+            <monoToMono           params="GEQ:band2EQA"/>
+            <monoToStereo         params="GEQ:band2EQA"/>
+            <stereoToStereoSummed params="GEQ:band2EQA"/>
+            <stereoToMono         params="GEQ:band2EQA"/>
+            <stereoToStereoDual   params="GEQ:band2EQA"/>
+        </parameter>
+        <parameter property="/parameters/eqParameters/cleanEQ:cleanEQBand3"
+            external="true" versionHint="1" externalName="Amp 1 EQ 250 Hz">
+            <monoToMono           params="GEQ:band3EQA"/>
+            <monoToStereo         params="GEQ:band3EQA"/>
+            <stereoToStereoSummed params="GEQ:band3EQA"/>
+            <stereoToMono         params="GEQ:band3EQA"/>
+            <stereoToStereoDual   params="GEQ:band3EQA"/>
+        </parameter>
+        <parameter property="/parameters/eqParameters/cleanEQ:cleanEQBand4"
+            external="true" versionHint="1" externalName="Amp 1 EQ 500 Hz">
+            <monoToMono           params="GEQ:band4EQA"/>
+            <monoToStereo         params="GEQ:band4EQA"/>
+            <stereoToStereoSummed params="GEQ:band4EQA"/>
+            <stereoToMono         params="GEQ:band4EQA"/>
+            <stereoToStereoDual   params="GEQ:band4EQA"/>
+        </parameter>
+        <parameter property="/parameters/eqParameters/cleanEQ:cleanEQBand5"
+            external="true" versionHint="1" externalName="Amp 1 EQ 1 kHz">
+            <monoToMono           params="GEQ:band5EQA"/>
+            <monoToStereo         params="GEQ:band5EQA"/>
+            <stereoToStereoSummed params="GEQ:band5EQA"/>
+            <stereoToMono         params="GEQ:band5EQA"/>
+            <stereoToStereoDual   params="GEQ:band5EQA"/>
+        </parameter>
+        <parameter property="/parameters/eqParameters/cleanEQ:cleanEQBand6"
+            external="true" versionHint="1" externalName="Amp 1 EQ 2 kHz">
+            <monoToMono           params="GEQ:band6EQA"/>
+            <monoToStereo         params="GEQ:band6EQA"/>
+            <stereoToStereoSummed params="GEQ:band6EQA"/>
+            <stereoToMono         params="GEQ:band6EQA"/>
+            <stereoToStereoDual   params="GEQ:band6EQA"/>
+        </parameter>
+        <parameter property="/parameters/eqParameters/cleanEQ:cleanEQBand7"
+            external="true" versionHint="1" externalName="Amp 1 EQ 4 kHz">
+            <monoToMono           params="GEQ:band7EQA"/>
+            <monoToStereo         params="GEQ:band7EQA"/>
+            <stereoToStereoSummed params="GEQ:band7EQA"/>
+            <stereoToMono         params="GEQ:band7EQA"/>
+            <stereoToStereoDual   params="GEQ:band7EQA"/>
+        </parameter>
+        <parameter property="/parameters/eqParameters/cleanEQ:cleanEQBand8"
+            external="true" versionHint="1" externalName="Amp 1 EQ 8 kHz">
+            <monoToMono           params="GEQ:band8EQA"/>
+            <monoToStereo         params="GEQ:band8EQA"/>
+            <stereoToStereoSummed params="GEQ:band8EQA"/>
+            <stereoToMono         params="GEQ:band8EQA"/>
+            <stereoToStereoDual   params="GEQ:band8EQA"/>
+        </parameter>
+        <parameter property="/parameters/eqParameters/cleanEQ:cleanEQBand9"
+            external="true" versionHint="1" externalName="Amp 1 EQ 16 kHz">
+            <monoToMono           params="GEQ:band9EQA"/>
+            <monoToStereo         params="GEQ:band9EQA"/>
+            <stereoToStereoSummed params="GEQ:band9EQA"/>
+            <stereoToMono         params="GEQ:band9EQA"/>
+            <stereoToStereoDual   params="GEQ:band9EQA"/>
+        </parameter>
+        <parameterRemapped property="/parameters/eqParameters/cleanEQ:cleanEQHpf"
+            external="true" versionHint="1" externalName="Amp 1 EQ High Pass">
+            <monoToMono           params="GEQ:hpfEQA"/>
+            <monoToStereo         params="GEQ:hpfEQA"/>
+            <stereoToStereoDual   params="GEQ:hpfEQA"/>
+            <stereoToStereoSummed params="GEQ:hpfEQA"/>
+            <stereoToMono         params="GEQ:hpfEQA"/>
+        </parameterRemapped>
+        <parameterRemapped property="/parameters/eqParameters/cleanEQ:cleanEQLpf"
+            external="true" versionHint="1" externalName="Amp 1 EQ Low Pass">
+            <monoToMono           params="GEQ:lpfEQA"/>
+            <monoToStereo         params="GEQ:lpfEQA"/>
+            <stereoToStereoDual   params="GEQ:lpfEQA"/>
+            <stereoToStereoSummed params="GEQ:lpfEQA"/>
+            <stereoToMono         params="GEQ:lpfEQA"/>
+        </parameterRemapped>
+    </group>
+
+<!--    Amp2 EQ parameters-->
+    <group id="crunch_eq_group" name="EQ 2">
+        <parameterActiveToBypass property="/parameters/eqParameters/crunchEQ:crunchEQActive"
+            external="true" versionHint="1" externalName="Amp 2 EQ Active">
+            <monoToMono           params="GEQ:bypassEQB"/>
+            <monoToStereo         params="GEQ:bypassEQB"/>
+            <stereoToStereoSummed params="GEQ:bypassEQB"/>
+            <stereoToMono         params="GEQ:bypassEQB"/>
+            <stereoToStereoDual   params="GEQ:bypassEQB"/>
+        </parameterActiveToBypass>
+        <parameter property="/parameters/eqParameters/crunchEQ:crunchEQBand1"
+            external="true" versionHint="1" externalName="Amp 2 EQ 65 Hz">
+            <monoToMono           params="GEQ:band1EQB"/>
+            <monoToStereo         params="GEQ:band1EQB"/>
+            <stereoToStereoSummed params="GEQ:band1EQB"/>
+            <stereoToMono         params="GEQ:band1EQB"/>
+            <stereoToStereoDual   params="GEQ:band1EQB"/>
+        </parameter>
+        <parameter property="/parameters/eqParameters/crunchEQ:crunchEQBand2"
+            external="true" versionHint="1" externalName="Amp 2 EQ 125 Hz">
+            <monoToMono           params="GEQ:band2EQB"/>
+            <monoToStereo         params="GEQ:band2EQB"/>
+            <stereoToStereoSummed params="GEQ:band2EQB"/>
+            <stereoToMono         params="GEQ:band2EQB"/>
+            <stereoToStereoDual   params="GEQ:band2EQB"/>
+        </parameter>
+        <parameter property="/parameters/eqParameters/crunchEQ:crunchEQBand3"
+            external="true" versionHint="1" externalName="Amp 2 EQ 250 Hz">
+            <monoToMono           params="GEQ:band3EQB"/>
+            <monoToStereo         params="GEQ:band3EQB"/>
+            <stereoToStereoSummed params="GEQ:band3EQB"/>
+            <stereoToMono         params="GEQ:band3EQB"/>
+            <stereoToStereoDual   params="GEQ:band3EQB"/>
+        </parameter>
+        <parameter property="/parameters/eqParameters/crunchEQ:crunchEQBand4"
+            external="true" versionHint="1" externalName="Amp 2 EQ 500 Hz">
+            <monoToMono           params="GEQ:band4EQB"/>
+            <monoToStereo         params="GEQ:band4EQB"/>
+            <stereoToStereoSummed params="GEQ:band4EQB"/>
+            <stereoToMono         params="GEQ:band4EQB"/>
+            <stereoToStereoDual   params="GEQ:band4EQB"/>
+        </parameter>
+        <parameter property="/parameters/eqParameters/crunchEQ:crunchEQBand5"
+            external="true" versionHint="1" externalName="Amp 2 EQ 1 kHz">
+            <monoToMono           params="GEQ:band5EQB"/>
+            <monoToStereo         params="GEQ:band5EQB"/>
+            <stereoToStereoSummed params="GEQ:band5EQB"/>
+            <stereoToMono         params="GEQ:band5EQB"/>
+            <stereoToStereoDual   params="GEQ:band5EQB"/>
+        </parameter>
+        <parameter property="/parameters/eqParameters/crunchEQ:crunchEQBand6"
+            external="true" versionHint="1" externalName="Amp 2 EQ 2 kHz">
+            <monoToMono           params="GEQ:band6EQB"/>
+            <monoToStereo         params="GEQ:band6EQB"/>
+            <stereoToStereoSummed params="GEQ:band6EQB"/>
+            <stereoToMono         params="GEQ:band6EQB"/>
+            <stereoToStereoDual   params="GEQ:band6EQB"/>
+        </parameter>
+        <parameter property="/parameters/eqParameters/crunchEQ:crunchEQBand7"
+            external="true" versionHint="1" externalName="Amp 2 EQ 4 kHz">
+            <monoToMono           params="GEQ:band7EQB"/>
+            <monoToStereo         params="GEQ:band7EQB"/>
+            <stereoToStereoSummed params="GEQ:band7EQB"/>
+            <stereoToMono         params="GEQ:band7EQB"/>
+            <stereoToStereoDual   params="GEQ:band7EQB"/>
+        </parameter>
+        <parameter property="/parameters/eqParameters/crunchEQ:crunchEQBand8"
+            external="true" versionHint="1" externalName="Amp 2 EQ 8 kHz">
+            <monoToMono           params="GEQ:band8EQB"/>
+            <monoToStereo         params="GEQ:band8EQB"/>
+            <stereoToStereoSummed params="GEQ:band8EQB"/>
+            <stereoToMono         params="GEQ:band8EQB"/>
+            <stereoToStereoDual   params="GEQ:band8EQB"/>
+        </parameter>
+        <parameter property="/parameters/eqParameters/crunchEQ:crunchEQBand9"
+            external="true" versionHint="1" externalName="Amp 2 EQ 16 kHz">
+            <monoToMono           params="GEQ:band9EQB"/>
+            <monoToStereo         params="GEQ:band9EQB"/>
+            <stereoToStereoSummed params="GEQ:band9EQB"/>
+            <stereoToMono         params="GEQ:band9EQB"/>
+            <stereoToStereoDual   params="GEQ:band9EQB"/>
+        </parameter>
+        <parameterRemapped property="/parameters/eqParameters/crunchEQ:crunchEQHpf"
+            external="true" versionHint="1" externalName="Amp 2 EQ High Pass">
+            <monoToMono           params="GEQ:hpfEQB"/>
+            <monoToStereo         params="GEQ:hpfEQB"/>
+            <stereoToStereoDual   params="GEQ:hpfEQB"/>
+            <stereoToStereoSummed params="GEQ:hpfEQB"/>
+            <stereoToMono         params="GEQ:hpfEQB"/>
+        </parameterRemapped>
+        <parameterRemapped property="/parameters/eqParameters/crunchEQ:crunchEQLpf"
+            external="true" versionHint="1" externalName="Amp 2 EQ Low Pass">
+            <monoToMono           params="GEQ:lpfEQB"/>
+            <monoToStereo         params="GEQ:lpfEQB"/>
+            <stereoToStereoDual   params="GEQ:lpfEQB"/>
+            <stereoToStereoSummed params="GEQ:lpfEQB"/>
+            <stereoToMono         params="GEQ:lpfEQB"/>
+        </parameterRemapped>
+    </group>
+
+<!--    Lead EQ parameters-->
+    <group id="lead_eq_group" name="EQ 3">
+        <parameterActiveToBypass property="/parameters/eqParameters/leadEQ:leadEQActive"
+            external="true" versionHint="1" externalName="Amp 3 EQ Active">
+            <monoToMono           params="GEQ:bypassEQC"/>
+            <monoToStereo         params="GEQ:bypassEQC"/>
+            <stereoToStereoSummed params="GEQ:bypassEQC"/>
+            <stereoToMono         params="GEQ:bypassEQC"/>
+            <stereoToStereoDual   params="GEQ:bypassEQC"/>
+        </parameterActiveToBypass>
+        <parameter property="/parameters/eqParameters/leadEQ:leadEQBand1"
+            external="true" versionHint="1" externalName="Amp 3 EQ 65 Hz">
+            <monoToMono           params="GEQ:band1EQC"/>
+            <monoToStereo         params="GEQ:band1EQC"/>
+            <stereoToStereoSummed params="GEQ:band1EQC"/>
+            <stereoToMono         params="GEQ:band1EQC"/>
+            <stereoToStereoDual   params="GEQ:band1EQC"/>
+        </parameter>
+        <parameter property="/parameters/eqParameters/leadEQ:leadEQBand2"
+            external="true" versionHint="1" externalName="Amp 3 EQ 125 Hz">
+            <monoToMono           params="GEQ:band2EQC"/>
+            <monoToStereo         params="GEQ:band2EQC"/>
+            <stereoToStereoSummed params="GEQ:band2EQC"/>
+            <stereoToMono         params="GEQ:band2EQC"/>
+            <stereoToStereoDual   params="GEQ:band2EQC"/>
+        </parameter>
+        <parameter property="/parameters/eqParameters/leadEQ:leadEQBand3"
+            external="true" versionHint="1" externalName="Amp 3 EQ 250 Hz">
+            <monoToMono           params="GEQ:band3EQC"/>
+            <monoToStereo         params="GEQ:band3EQC"/>
+            <stereoToStereoSummed params="GEQ:band3EQC"/>
+            <stereoToMono         params="GEQ:band3EQC"/>
+            <stereoToStereoDual   params="GEQ:band3EQC"/>
+        </parameter>
+        <parameter property="/parameters/eqParameters/leadEQ:leadEQBand4"
+            external="true" versionHint="1" externalName="Amp 3 EQ 500 Hz">
+            <monoToMono           params="GEQ:band4EQC"/>
+            <monoToStereo         params="GEQ:band4EQC"/>
+            <stereoToStereoSummed params="GEQ:band4EQC"/>
+            <stereoToMono         params="GEQ:band4EQC"/>
+            <stereoToStereoDual   params="GEQ:band4EQC"/>
+        </parameter>
+        <parameter property="/parameters/eqParameters/leadEQ:leadEQBand5"
+            external="true" versionHint="1" externalName="Amp 3 EQ 1 kHz">
+            <monoToMono           params="GEQ:band5EQC"/>
+            <monoToStereo         params="GEQ:band5EQC"/>
+            <stereoToStereoSummed params="GEQ:band5EQC"/>
+            <stereoToMono         params="GEQ:band5EQC"/>
+            <stereoToStereoDual   params="GEQ:band5EQC"/>
+        </parameter>
+        <parameter property="/parameters/eqParameters/leadEQ:leadEQBand6"
+            external="true" versionHint="1" externalName="Amp 3 EQ 2 kHz">
+            <monoToMono           params="GEQ:band6EQC"/>
+            <monoToStereo         params="GEQ:band6EQC"/>
+            <stereoToStereoSummed params="GEQ:band6EQC"/>
+            <stereoToMono         params="GEQ:band6EQC"/>
+            <stereoToStereoDual   params="GEQ:band6EQC"/>
+        </parameter>
+        <parameter property="/parameters/eqParameters/leadEQ:leadEQBand7"
+            external="true" versionHint="1" externalName="Amp 3 EQ 4 kHz">
+            <monoToMono           params="GEQ:band7EQC"/>
+            <monoToStereo         params="GEQ:band7EQC"/>
+            <stereoToStereoSummed params="GEQ:band7EQC"/>
+            <stereoToMono         params="GEQ:band7EQC"/>
+            <stereoToStereoDual   params="GEQ:band7EQC"/>
+        </parameter>
+        <parameter property="/parameters/eqParameters/leadEQ:leadEQBand8"
+            external="true" versionHint="1" externalName="Amp 3 EQ 8 kHz">
+            <monoToMono           params="GEQ:band8EQC"/>
+            <monoToStereo         params="GEQ:band8EQC"/>
+            <stereoToStereoSummed params="GEQ:band8EQC"/>
+            <stereoToMono         params="GEQ:band8EQC"/>
+            <stereoToStereoDual   params="GEQ:band8EQC"/>
+        </parameter>
+        <parameter property="/parameters/eqParameters/leadEQ:leadEQBand9"
+            external="true" versionHint="1" externalName="Amp 3 EQ 16 kHz">
+            <monoToMono           params="GEQ:band9EQC"/>
+            <monoToStereo         params="GEQ:band9EQC"/>
+            <stereoToStereoSummed params="GEQ:band9EQC"/>
+            <stereoToMono         params="GEQ:band9EQC"/>
+            <stereoToStereoDual   params="GEQ:band9EQC"/>
+        </parameter>
+        <parameterRemapped property="/parameters/eqParameters/leadEQ:leadEQHpf"
+            external="true" versionHint="1" externalName="Amp 3 EQ High Pass">
+            <monoToMono           params="GEQ:hpfEQC"/>
+            <monoToStereo         params="GEQ:hpfEQC"/>
+            <stereoToStereoDual   params="GEQ:hpfEQC"/>
+            <stereoToStereoSummed params="GEQ:hpfEQC"/>
+            <stereoToMono         params="GEQ:hpfEQC"/>
+        </parameterRemapped>
+        <parameterRemapped property="/parameters/eqParameters/leadEQ:leadEQLpf"
+            external="true" versionHint="1" externalName="Amp 3 EQ Low Pass">
+            <monoToMono           params="GEQ:lpfEQC"/>
+            <monoToStereo         params="GEQ:lpfEQC"/>
+            <stereoToStereoDual   params="GEQ:lpfEQC"/>
+            <stereoToStereoSummed params="GEQ:lpfEQC"/>
+            <stereoToMono         params="GEQ:lpfEQC"/>
+        </parameterRemapped>
+    </group>
+
+<!--    Cab parameters-->
+    <group id="cab_group" name="Cab Section">
+        <parameterActiveToBypass property="/parameters/cabParameters:sectionActive"
+            external="true" versionHint="1" externalID="cabActive" externalName="Active Cab Section">
+            <monoToMono           params="Cabsim:bypass"/>
+            <monoToStereo         params="Cabsim:bypass"/>
+            <stereoToStereoSummed params="Cabsim:bypass"/>
+            <stereoToMono         params="Cabsim:bypass"/>
+            <stereoToStereoDual   params="Cabsim:bypass, CabsimRight:bypass"/>
+        </parameterActiveToBypass>
+        <parameter property="selectedCab"
+            external="true" versionHint="1" externalID="cabType" externalName="Cab Type (Unlinked)">
+            <monoToMono           params="Cabsim:cabSelectUnlinked"/>
+            <monoToStereo         params="Cabsim:cabSelectUnlinked"/>
+            <stereoToStereoSummed params="Cabsim:cabSelectUnlinked"/>
+            <stereoToMono         params="Cabsim:cabSelectUnlinked"/>
+            <stereoToStereoDual   params="Cabsim:cabSelectUnlinked, CabsimRight:cabSelectUnlinked"/>
+        </parameter>
+    </group>
+
+    <group id="cabsim_group" name="Cabinets">
+        <parameter property="/parameters/cabParameters:leftCabActive"
+            external="true" versionHint="1" externalName="Cab L Active">
+            <monoToMono           params="Cabsim:activeL"/>
+            <monoToStereo         params="Cabsim:activeL"/>
+            <stereoToStereoSummed params="Cabsim:activeL"/>
+            <stereoToMono         params="Cabsim:activeL"/>
+            <stereoToStereoDual   params="Cabsim:activeL, CabsimRight:activeL"/>
+        </parameter>
+        <parameter property="/parameters/cabParameters:leftCab0MicType"
+            external="true" versionHint="1" externalName="Amp 1 Cab Mic L Type">
+            <monoToMono           params="Cabsim:mic0L"/>
+            <monoToStereo         params="Cabsim:mic0L"/>
+            <stereoToStereoSummed params="Cabsim:mic0L"/>
+            <stereoToMono         params="Cabsim:mic0L"/>
+            <stereoToStereoDual   params="Cabsim:mic0L, CabsimRight:mic0L"/>
+        </parameter>
+        <parameter property="/parameters/cabParameters:leftCab1MicType"
+            external="true" versionHint="1" externalName="Amp 2 Cab Mic L Type">
+            <monoToMono           params="Cabsim:mic1L"/>
+            <monoToStereo         params="Cabsim:mic1L"/>
+            <stereoToStereoSummed params="Cabsim:mic1L"/>
+            <stereoToMono         params="Cabsim:mic1L"/>
+            <stereoToStereoDual   params="Cabsim:mic1L, CabsimRight:mic1L"/>
+        </parameter>
+        <parameter property="/parameters/cabParameters:leftCab2MicType"
+            external="true" versionHint="1" externalName="Amp 3 Cab Mic L Type">
+            <monoToMono           params="Cabsim:mic2L"/>
+            <monoToStereo         params="Cabsim:mic2L"/>
+            <stereoToStereoSummed params="Cabsim:mic2L"/>
+            <stereoToMono         params="Cabsim:mic2L"/>
+            <stereoToStereoDual   params="Cabsim:mic2L, CabsimRight:mic2L"/>
+        </parameter>
+        <parameter property="/parameters/cabParameters:leftCabPosition"
+            external="true" versionHint="1" externalName="Cab L Position">
+            <monoToMono           params="Cabsim:positionL"/>
+            <monoToStereo         params="Cabsim:positionL"/>
+            <stereoToStereoSummed params="Cabsim:positionL"/>
+            <stereoToMono         params="Cabsim:positionL"/>
+            <stereoToStereoDual   params="Cabsim:positionL, CabsimRight:positionL"/>
+        </parameter>
+        <parameter property="/parameters/cabParameters:leftCabDistance"
+            external="true" versionHint="1" externalName="Cab L Distance">
+            <monoToMono           params="Cabsim:distanceL"/>
+            <monoToStereo         params="Cabsim:distanceL"/>
+            <stereoToStereoSummed params="Cabsim:distanceL"/>
+            <stereoToMono         params="Cabsim:distanceL"/>
+            <stereoToStereoDual   params="Cabsim:distanceL, CabsimRight:distanceL"/>
+        </parameter>
+        <parameter property="/parameters/cabParameters:leftCabMicLevel"
+            external="true" versionHint="1" externalName="Cab L Level">
+            <monoToMono           params="Cabsim:levelL"/>
+            <monoToStereo         params="Cabsim:levelL"/>
+            <stereoToStereoSummed params="Cabsim:levelL"/>
+            <stereoToMono         params="Cabsim:levelL"/>
+            <stereoToStereoDual   params="Cabsim:levelL, CabsimRight:levelL"/>
+        </parameter>
+        <parameterRemapped property="/parameters/cabParameters:leftCabPan"
+            external="true" versionHint="1" externalName="Cab L Pan">
+            <monoToMono           params="Cabsim:panL"/>
+            <monoToStereo         params="Cabsim:panL"/>
+            <stereoToStereoSummed params="Cabsim:panL"/>
+            <stereoToMono         params="Cabsim:panL"/>
+            <stereoToStereoDual   params="Cabsim:panL, CabsimRight:panL"/>
+        </parameterRemapped>
+        <parameter property="/parameters/cabParameters:leftCabPhase"
+            external="true" versionHint="1" externalName="Cab L Phase">
+            <monoToMono           params="Cabsim:phaseL"/>
+            <monoToStereo         params="Cabsim:phaseL"/>
+            <stereoToStereoSummed params="Cabsim:phaseL"/>
+            <stereoToMono         params="Cabsim:phaseL"/>
+            <stereoToStereoDual   params="Cabsim:phaseL, CabsimRight:phaseL"/>
+        </parameter>
+        <parameter property="/parameters/cabParameters:leftCabStereo" enableMidi="false">
+            <monoToMono           params="Cabsim:stereoL"/>
+            <monoToStereo         params="Cabsim:stereoL"/>
+            <stereoToStereoSummed params="Cabsim:stereoL"/>
+            <stereoToMono         params="Cabsim:stereoL"/>
+            <stereoToStereoDual   params="Cabsim:stereoL, CabsimRight:stereoL"/>
+        </parameter>
+
+        <parameter property="/parameters/cabParameters:leftRoomActive"
+            external="true" versionHint="1" externalName="Room L Active">
+            <monoToMono           params="Cabsim:roomActiveL"/>
+            <monoToStereo         params="Cabsim:roomActiveL"/>
+            <stereoToStereoSummed params="Cabsim:roomActiveL"/>
+            <stereoToMono         params="Cabsim:roomActiveL"/>
+            <stereoToStereoDual   params="Cabsim:roomActiveL, CabsimRight:roomActiveL"/>
+        </parameter>
+        <parameter property="/parameters/cabParameters:leftRoomMicLevel"
+            external="true" versionHint="1" externalName="Room L Send">
+            <monoToMono           params="Cabsim:roomSendL"/>
+            <monoToStereo         params="Cabsim:roomSendL"/>
+            <stereoToStereoSummed params="Cabsim:roomSendL"/>
+            <stereoToMono         params="Cabsim:roomSendL"/>
+            <stereoToStereoDual   params="Cabsim:roomSendL, CabsimRight:roomSendL"/>
+        </parameter>
+        <parameter property="/parameters/cabParameters:leftRoomMicType"
+            external="true" enableMidi="false" versionHint="1" externalName="R3">
+            <monoToMono           params=""/>
+            <monoToStereo         params=""/>
+            <stereoToStereoSummed params=""/>
+            <stereoToMono         params=""/>
+            <stereoToStereoDual   params=""/>
+        </parameter>
+
+        <parameter property="/parameters/cabParameters:rightCabActive"
+            external="true" versionHint="1" externalName="Cab R Active">
+            <monoToMono           params="Cabsim:activeR"/>
+            <monoToStereo         params="Cabsim:activeR"/>
+            <stereoToStereoSummed params="Cabsim:activeR"/>
+            <stereoToMono         params="Cabsim:activeR"/>
+            <stereoToStereoDual   params="Cabsim:activeR, CabsimRight:activeR"/>
+        </parameter>
+        <parameter property="/parameters/cabParameters:rightCab0MicType"
+            external="true" versionHint="1" externalName="Amp 1 Cab Mic R Type">
+            <monoToMono           params="Cabsim:mic0R"/>
+            <monoToStereo         params="Cabsim:mic0R"/>
+            <stereoToStereoSummed params="Cabsim:mic0R"/>
+            <stereoToMono         params="Cabsim:mic0R"/>
+            <stereoToStereoDual   params="Cabsim:mic0R, CabsimRight:mic0R"/>
+        </parameter>
+        <parameter property="/parameters/cabParameters:rightCab1MicType"
+            external="true" versionHint="1" externalName="Amp 2 Cab Mic R Type">
+            <monoToMono           params="Cabsim:mic1R"/>
+            <monoToStereo         params="Cabsim:mic1R"/>
+            <stereoToStereoSummed params="Cabsim:mic1R"/>
+            <stereoToMono         params="Cabsim:mic1R"/>
+            <stereoToStereoDual   params="Cabsim:mic1R, CabsimRight:mic1R"/>
+        </parameter>
+        <parameter property="/parameters/cabParameters:rightCab2MicType"
+            external="true" versionHint="1" externalName="Amp 3 Cab Mic R Type">
+            <monoToMono           params="Cabsim:mic2R"/>
+            <monoToStereo         params="Cabsim:mic2R"/>
+            <stereoToStereoSummed params="Cabsim:mic2R"/>
+            <stereoToMono         params="Cabsim:mic2R"/>
+            <stereoToStereoDual   params="Cabsim:mic2R, CabsimRight:mic2R"/>
+        </parameter>
+        <parameter property="/parameters/cabParameters:rightCabPosition"
+            external="true" versionHint="1" externalName="Cab R Position">
+            <monoToMono           params="Cabsim:positionR"/>
+            <monoToStereo         params="Cabsim:positionR"/>
+            <stereoToStereoSummed params="Cabsim:positionR"/>
+            <stereoToMono         params="Cabsim:positionR"/>
+            <stereoToStereoDual   params="Cabsim:positionR, CabsimRight:positionR"/>
+        </parameter>
+        <parameter property="/parameters/cabParameters:rightCabDistance"
+            external="true" versionHint="1" externalName="Cab R Distance">
+            <monoToMono           params="Cabsim:distanceR"/>
+            <monoToStereo         params="Cabsim:distanceR"/>
+            <stereoToStereoSummed params="Cabsim:distanceR"/>
+            <stereoToMono         params="Cabsim:distanceR"/>
+            <stereoToStereoDual   params="Cabsim:distanceR, CabsimRight:distanceR"/>
+        </parameter>
+        <parameter property="/parameters/cabParameters:rightCabMicLevel"
+            external="true" versionHint="1" externalName="Cab R Level">
+            <monoToMono           params="Cabsim:levelR"/>
+            <monoToStereo         params="Cabsim:levelR"/>
+            <stereoToStereoSummed params="Cabsim:levelR"/>
+            <stereoToMono         params="Cabsim:levelR"/>
+            <stereoToStereoDual   params="Cabsim:levelR, CabsimRight:levelR"/>
+        </parameter>
+        <parameterRemapped property="/parameters/cabParameters:rightCabPan"
+            external="true" versionHint="1" externalName="Cab R Pan">
+            <monoToMono           params="Cabsim:panR"/>
+            <monoToStereo         params="Cabsim:panR"/>
+            <stereoToStereoSummed params="Cabsim:panR"/>
+            <stereoToMono         params="Cabsim:panR"/>
+            <stereoToStereoDual   params="Cabsim:panR, CabsimRight:panR"/>
+        </parameterRemapped>
+        <parameter property="/parameters/cabParameters:rightCabPhase"
+            external="true" versionHint="1" externalName="Cab R Phase">
+            <monoToMono           params="Cabsim:phaseR"/>
+            <monoToStereo         params="Cabsim:phaseR"/>
+            <stereoToStereoSummed params="Cabsim:phaseR"/>
+            <stereoToMono         params="Cabsim:phaseR"/>
+            <stereoToStereoDual   params="Cabsim:phaseR, CabsimRight:phaseR"/>
+        </parameter>
+        <parameter property="/parameters/cabParameters:rightCabStereo" enableMidi="false">
+            <monoToMono           params="Cabsim:stereoR"/>
+            <monoToStereo         params="Cabsim:stereoR"/>
+            <stereoToStereoSummed params="Cabsim:stereoR"/>
+            <stereoToMono         params="Cabsim:stereoR"/>
+            <stereoToStereoDual   params="Cabsim:stereoR, CabsimRight:stereoR"/>
+        </parameter>
+
+        <parameter property="/parameters/cabParameters:rightRoomActive"
+            external="true" versionHint="1" externalName="Room R Active">
+            <monoToMono           params="Cabsim:roomActiveR"/>
+            <monoToStereo         params="Cabsim:roomActiveR"/>
+            <stereoToStereoSummed params="Cabsim:roomActiveR"/>
+            <stereoToMono         params="Cabsim:roomActiveR"/>
+            <stereoToStereoDual   params="Cabsim:roomActiveR, CabsimRight:roomActiveR"/>
+        </parameter>
+        <parameter property="/parameters/cabParameters:rightRoomMicLevel"
+            external="true" versionHint="1" externalName="Room R Send">
+            <monoToMono           params="Cabsim:roomSendR"/>
+            <monoToStereo         params="Cabsim:roomSendR"/>
+            <stereoToStereoSummed params="Cabsim:roomSendR"/>
+            <stereoToMono         params="Cabsim:roomSendR"/>
+            <stereoToStereoDual   params="Cabsim:roomSendR, CabsimRight:roomSendR"/>
+        </parameter>
+        <parameter property="/parameters/cabParameters:rightRoomMicType"
+            external="true" enableMidi="false" versionHint="1" externalName="R6">
+            <monoToMono           params=""/>
+            <monoToStereo         params=""/>
+            <stereoToStereoSummed params=""/>
+            <stereoToMono         params=""/>
+            <stereoToStereoDual   params=""/>
+        </parameter>
+    </group>
+
+    <group id="postfx_group" name="Post FX Section">
+        <parameterActiveToBypass property="/parameters/fxParameters:sectionActive"
+            external="true" versionHint="1" externalID="fxActive" externalName="Active Post FX Section">
+            <monoToMono           params="Delay:bypass, Reverb:bypass"/>
+            <monoToStereo         params="Delay:bypass, Reverb:bypass"/>
+            <stereoToStereoSummed params="Delay:bypass, Reverb:bypass"/>
+            <stereoToMono         params="Delay:bypass, Reverb:bypass"/>
+            <stereoToStereoDual   params="Delay:bypass, Reverb:bypass"/>
+        </parameterActiveToBypass>
+    </group>
+
+<!--    Echo FX parameters-->
+    <group id="delay_group" name="Delay">
+        <parameterActiveToBypass property="/parameters/fxParameters/delay:delayActive"
+            external="true" versionHint="1" externalName="Echo Active">
+            <monoToMono           params="Delay:bypassID"/>
+            <monoToStereo         params="Delay:bypassID"/>
+            <stereoToStereoSummed params="Delay:bypassID"/>
+            <stereoToMono         params="Delay:bypassID"/>
+            <stereoToStereoDual   params="Delay:bypassID"/>
+        </parameterActiveToBypass>
+        <parameter property="/parameters/fxParameters/delay:delayMix"
+            external="true" versionHint="1" externalName="Echo Mix">
+            <monoToMono           params="Delay:mixID"/>
+            <monoToStereo         params="Delay:mixID"/>
+            <stereoToStereoSummed params="Delay:mixID"/>
+            <stereoToMono         params="Delay:mixID"/>
+            <stereoToStereoDual   params="Delay:mixID"/>
+        </parameter>
+        <parameter property="/parameters/fxParameters/delay:delayTempo"
+            external="true" versionHint="1" externalName="Echo Tempo">
+            <monoToMono           params="Delay:delayTempoID"/>
+            <monoToStereo         params="Delay:delayTempoID"/>
+            <stereoToStereoSummed params="Delay:delayTempoID"/>
+            <stereoToMono         params="Delay:delayTempoID"/>
+            <stereoToStereoDual   params="Delay:delayTempoID"/>
+        </parameter>
+        <parameter property="/parameters/fxParameters/delay:delayModeSelector"
+            external="true" versionHint="1" externalName="Echo Mode Selector">
+            <monoToMono           params="Delay:modeSelectorID"/>
+            <monoToStereo         params="Delay:modeSelectorID"/>
+            <stereoToStereoSummed params="Delay:modeSelectorID"/>
+            <stereoToMono         params="Delay:modeSelectorID"/>
+            <stereoToStereoDual   params="Delay:modeSelectorID"/>
+        </parameter>
+        <parameter property="/parameters/fxParameters/delay:delaySyncMode"
+            external="true" versionHint="1" externalName="Echo Sync Mode">
+            <monoToMono           params="Delay:syncModeID"/>
+            <monoToStereo         params="Delay:syncModeID"/>
+            <stereoToStereoSummed params="Delay:syncModeID"/>
+            <stereoToMono         params="Delay:syncModeID"/>
+            <stereoToStereoDual   params="Delay:syncModeID"/>
+        </parameter>
+        <parameterRemapped property="/parameters/fxParameters/delay:delayTime"
+            external="true" versionHint="1" externalName="Echo Time">
+            <monoToMono           params="Delay:delayTimeID"/>
+            <monoToStereo         params="Delay:delayTimeID"/>
+            <stereoToStereoSummed params="Delay:delayTimeID"/>
+            <stereoToMono         params="Delay:delayTimeID"/>
+            <stereoToStereoDual   params="Delay:delayTimeID"/>
+        </parameterRemapped>
+        <parameter property="/parameters/fxParameters/delay:delaySyncNote"
+            external="true" versionHint="1" externalName="Echo Sync Note">
+            <monoToMono           params="Delay:syncNoteID"/>
+            <monoToStereo         params="Delay:syncNoteID"/>
+            <stereoToStereoSummed params="Delay:syncNoteID"/>
+            <stereoToMono         params="Delay:syncNoteID"/>
+            <stereoToStereoDual   params="Delay:syncNoteID"/>
+        </parameter>
+        <parameter property="/parameters/fxParameters/delay:delayFeedback"
+            external="true" versionHint="1" externalName="Echo Feedback">
+            <monoToMono           params="Delay:feedbackID"/>
+            <monoToStereo         params="Delay:feedbackID"/>
+            <stereoToStereoSummed params="Delay:feedbackID"/>
+            <stereoToMono         params="Delay:feedbackID"/>
+            <stereoToStereoDual   params="Delay:feedbackID"/>
+        </parameter>
+        <parameter property="/parameters/fxParameters/delay:delayTapeMod"
+            external="true" versionHint="1" externalName="Echo Tape Mod">
+            <monoToMono           params="Delay:tapeModID"/>
+            <monoToStereo         params="Delay:tapeModID"/>
+            <stereoToStereoSummed params="Delay:tapeModID"/>
+            <stereoToMono         params="Delay:tapeModID"/>
+            <stereoToStereoDual   params="Delay:tapeModID"/>
+        </parameter>
+        <parameterRemapped property="/parameters/fxParameters/delay:delayTapeDrive"
+            external="true" versionHint="1" externalName="Echo Tape Drive">
+            <monoToMono           params="Delay:tapeDriveID"/>
+            <monoToStereo         params="Delay:tapeDriveID"/>
+            <stereoToStereoSummed params="Delay:tapeDriveID"/>
+            <stereoToMono         params="Delay:tapeDriveID"/>
+            <stereoToStereoDual   params="Delay:tapeDriveID"/>
+        </parameterRemapped>
+        <parameter property="/parameters/fxParameters/delay:delayTreble"
+            external="true" versionHint="1" externalName="Echo Treble">
+            <monoToMono           params="Delay:trebleID"/>
+            <monoToStereo         params="Delay:trebleID"/>
+            <stereoToStereoSummed params="Delay:trebleID"/>
+            <stereoToMono         params="Delay:trebleID"/>
+            <stereoToStereoDual   params="Delay:trebleID"/>
+        </parameter>
+        <parameter property="/parameters/fxParameters/delay:delayBass"
+            external="true" versionHint="1" externalName="Echo Bass">
+            <monoToMono           params="Delay:bassID"/>
+            <monoToStereo         params="Delay:bassID"/>
+            <stereoToStereoSummed params="Delay:bassID"/>
+            <stereoToMono         params="Delay:bassID"/>
+            <stereoToStereoDual   params="Delay:bassID"/>
+        </parameter>
+        <parameter property="/parameters/fxParameters/delay:delayWidth"
+            external="true" versionHint="1" externalName="Echo Width">
+            <monoToMono           params="Delay:widthID"/>
+            <monoToStereo         params="Delay:widthID"/>
+            <stereoToStereoSummed params="Delay:widthID"/>
+            <stereoToMono         params="Delay:widthID"/>
+            <stereoToStereoDual   params="Delay:widthID"/>
+        </parameter>
+    </group>
+
+<!--    Reverb FX parameters-->
+    <group id="reverb_group" name="Reverb">
+        <parameterActiveToBypass property="/parameters/fxParameters/reverb:reverbActive"
+            external="true" versionHint="1" externalName="Reverb Active">
+            <monoToMono           params="Reverb:reverbBypass"/>
+            <monoToStereo         params="Reverb:reverbBypass"/>
+            <stereoToStereoSummed params="Reverb:reverbBypass"/>
+            <stereoToMono         params="Reverb:reverbBypass"/>
+            <stereoToStereoDual   params="Reverb:reverbBypass"/>
+        </parameterActiveToBypass>
+        <parameter property="/parameters/fxParameters/reverb:reverbMix"
+            external="true" versionHint="1" externalName="Reverb Mix">
+            <monoToMono           params="Reverb:mix"/>
+            <monoToStereo         params="Reverb:mix"/>
+            <stereoToStereoSummed params="Reverb:mix"/>
+            <stereoToMono         params="Reverb:mix"/>
+            <stereoToStereoDual   params="Reverb:mix"/>
+        </parameter>
+        <parameter property="/parameters/fxParameters/reverb:reverbMode"
+            external="true" versionHint="1" externalName="Reverb Mode">
+            <monoToMono           params="Reverb:mode"/>
+            <monoToStereo         params="Reverb:mode"/>
+            <stereoToStereoSummed params="Reverb:mode"/>
+            <stereoToMono         params="Reverb:mode"/>
+            <stereoToStereoDual   params="Reverb:mode"/>
+        </parameter>
+        <parameterRemapped property="/parameters/fxParameters/reverb:reverbDecay"
+            external="true" versionHint="1" externalName="Reverb Decay">
+            <monoToMono           params="Reverb:decay"/>
+            <monoToStereo         params="Reverb:decay"/>
+            <stereoToStereoSummed params="Reverb:decay"/>
+            <stereoToMono         params="Reverb:decay"/>
+            <stereoToStereoDual   params="Reverb:decay"/>
+        </parameterRemapped>
+        <parameterRemapped property="/parameters/fxParameters/reverb:reverbLowCut"
+            external="true" versionHint="1" externalName="Reverb Low Cut">
+            <monoToMono           params="Reverb:highpass"/>
+            <monoToStereo         params="Reverb:highpass"/>
+            <stereoToStereoSummed params="Reverb:highpass"/>
+            <stereoToMono         params="Reverb:highpass"/>
+            <stereoToStereoDual   params="Reverb:highpass"/>
+        </parameterRemapped>
+        <parameterRemapped property="/parameters/fxParameters/reverb:reverbHighCut"
+            external="true" versionHint="1" externalName="Reverb High Cut">
+            <monoToMono           params="Reverb:lowpass"/>
+            <monoToStereo         params="Reverb:lowpass"/>
+            <stereoToStereoSummed params="Reverb:lowpass"/>
+            <stereoToMono         params="Reverb:lowpass"/>
+            <stereoToStereoDual   params="Reverb:lowpass"/>
+        </parameterRemapped>
+        <parameterRemapped property="/parameters/fxParameters/reverb:reverbPreDelay"
+            external="true" versionHint="1" externalName="Reverb Pre-Delay">
+            <monoToMono           params="Reverb:predelay"/>
+            <monoToStereo         params="Reverb:predelay"/>
+            <stereoToStereoSummed params="Reverb:predelay"/>
+            <stereoToMono         params="Reverb:predelay"/>
+            <stereoToStereoDual   params="Reverb:predelay"/>
+        </parameterRemapped>
+    </group>
+
+    <group id="preset_group" name="Preset">
+        <parameter property="/preset:presetPrevious" external="true" versionHint="1" externalName="Preset Previous"/>
+        <parameter property="/preset:presetNext" external="true" versionHint="1" externalName="Preset Next"/>
+    </group>
+</parametersMap>

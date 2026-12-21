@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout>
+    <pedalView
+        name="fxSectionPedalView"
+        styleName="fxSectionPedalView"
+        wantsKeyboardFocus="true"
+        bounds="x:0%, y:0%, w:100%, h:100%">
+        <actions>
+            <action id="showRightClickMenu" event="mousePopupMenu"/>
+        </actions>
+        <subviews>
+
+            <!-- =========================================================== -->
+            <!-- DELAY -->
+            <!-- =========================================================== -->
+
+            <rotaryFilmStripKnob
+                name="delayVUMeter"
+                styleName="delayVUMeter"
+                bounds="rx:178px, ry:251px, w:142px, h:142px"
+                allowClicks="false"
+                wantsKeyboardFocus="true"/>
+
+            <!-- =========================================================== -->
+            <!-- DELAY SCREEN -->
+            <numberEditor
+                name="delayTimeMs"
+                styleName="delayTimeNumberEditor"
+                bounds="rx:178px, ry:449px, w:40px, h:14px"
+                mouseCursor="upDownResize"
+                valueSuffix=" ms"
+                wantsKeyboardFocus="true"/>
+            <pluginParameterTextEditor
+                name="delayTimeNote"
+                styleName="delayTimeNoteEditor"
+                allowClicks="false"
+                mouseCursor="normal"
+                bounds="rx:177px, ry:448px, w:40px, h:14px"
+                wantsKeyboardFocus="false"/>
+            <numberEditor
+                name="delayTempo"
+                styleName="delayTempoNumberEditor"
+                bounds="rx:270px, ry:449px, w:48px, h:14px"
+                valueSuffix=" BPM"
+                mouseCursor="upDownResize"
+                separateSliderStep="true"
+                sliderStep="1"
+                wantsKeyboardFocus="true"/>
+            <pluginParameterTextEditor
+                name="globalDelayTempo"
+                styleName="delayTempoTextEditor"
+                allowClicks="false"
+                bounds="rx:275px, ry:448px, w:48px, h:14px"
+                valueSuffix=" BPM"
+                wantsKeyboardFocus="true"/>
+            <image
+                name="delayScreenDimmer"
+                styleName="delayScreenDimmer"
+                bounds="rx:165px, ry:424px, w:167px, h:42px"/>
+
+            <!-- =========================================================== -->
+            <imageButton
+                name="activeHeadsLed1"
+                styleName="activeHeadsLed"
+                allowClicks="false"
+                bounds="rx:394px, ry:267px, w:18px, h:18px"/>
+            <imageButton
+                name="activeHeadsLed2"
+                styleName="activeHeadsLed"
+                allowClicks="false"
+                bounds="rx:429px, ry:267px, w:18px, h:18px"/>
+            <imageButton
+                name="activeHeadsLed3"
+                styleName="activeHeadsLed"
+                allowClicks="false"
+                bounds="rx:463px, ry:267px, w:18px, h:18px"/>
+
+            <rotaryFilmStripKnob
+                name="delayActiveHeadsSwitch"
+                styleName="delayActiveHeadsSwitch"
+                bounds="rx:370px, ry:285px, w:136px, h:136px"
+                wantsKeyboardFocus="true"/>
+            <drawableImage
+                name="modeSelectorLabel"
+                styleName="delayModeSelectorLabel"
+                allowClicks="false"
+                bounds="rx:420px, ry:346px, w:36px, h:13px"/>
+            <textButton
+                name="freeModeButton"
+                styleName="invisibleButton"
+                bounds="rx:394px, ry:412px, w:25px, h:25px"/>
+            <textLabel
+                name="appDawLabel"
+                styleName="appDawLabel"
+                bounds="mx:438px, ry:410px, w:35px, h:12px"/>
+            <textButton
+                name="hostModeButton"
+                styleName="invisibleButton"
+                bounds="rx:426px, ry:412px, w:25px, h:25px"/>
+            <textButton
+                name="tapModeButton"
+                styleName="invisibleButton"
+                bounds="rx:460px, ry:412px, w:25px, h:25px"/>
+            <rotaryFilmStripKnob
+                name="delaySyncSwitch"
+                styleName="delaySyncSwitch"
+                bounds="rx:412px, ry:423px, w:52px, h:52px"
+                wantsKeyboardFocus="true"/>
+
+            <!-- =========================================================== -->
+            <rotaryFilmStripKnob
+                name="delayTimeKnob"
+                styleName="delayBlackKnob"
+                bounds="rx:554px, ry:276px, w:52px, h:52px"
+                wantsKeyboardFocus="true"/>
+            <rotaryFilmStripKnob
+                name="delayNoteKnob"
+                styleName="delayBlackKnob"
+                bounds="rx:554px, ry:276px, w:52px, h:52px"
+                wantsKeyboardFocus="true"/>
+            <rotaryFilmStripKnob
+                name="delayFeedbackKnob"
+                styleName="delayBlackKnob"
+                bounds="rx:624px, ry:276px, w:52px, h:52px"
+                wantsKeyboardFocus="true"/>
+            <rotaryFilmStripKnob
+                name="delayTapeModKnob"
+                styleName="delayBlackKnob"
+                bounds="rx:694px, ry:276px, w:52px, h:52px"
+                wantsKeyboardFocus="true"/>
+            <rotaryFilmStripKnob
+                name="delayMixKnob"
+                styleName="delayBlackKnob"
+                bounds="rx:764px, ry:276px, w:52px, h:52px"
+                wantsKeyboardFocus="true"/>
+
+            <rotaryFilmStripKnob
+                name="delayTapeDriveKnob"
+                styleName="delayBlackKnob"
+                bounds="rx:554px, ry:349px, w:52px, h:52px"
+                wantsKeyboardFocus="true"/>
+            <rotaryFilmStripKnob
+                name="delayBassKnob"
+                styleName="delayOrangeKnob"
+                bounds="rx:624px, ry:349px, w:52px, h:52px"
+                wantsKeyboardFocus="true"/>
+            <rotaryFilmStripKnob
+                name="delayTrebleKnob"
+                styleName="delayOrangeKnob"
+                bounds="rx:694px, ry:348px, w:52px, h:52px"
+                wantsKeyboardFocus="true"/>
+            <rotaryFilmStripKnob
+                name="delayWidthKnob"
+                styleName="delayBlackKnob"
+                bounds="rx:764px, ry:349px, w:52px, h:52px"
+                wantsKeyboardFocus="true"/>
+
+            <!-- =========================================================== -->
+            <tapTempoLightButton
+                name="delayTapButton"
+                styleName="delayTapButton"
+                toggle="false"
+                bounds="rx:560px, ry:421px, w:38px, h:38px">
+            </tapTempoLightButton>
+            <imageButton
+                name="delayActiveLed"
+                styleName="delayLed"
+                allowClicks="false"
+                bounds="rx:893px, ry:402px, w:20px, h:20px"/>
+            <imageButton
+                name="delayActive"
+                styleName="postSectionButton"
+                bounds="rx:883px, ry:420px, w:38px, h:38px"/>
+
+            <!-- =========================================================== -->
+            <!-- REVERB -->
+            <!-- =========================================================== -->
+
+            <!-- =================================================== -->
+            <!-- SCREEN -->
+            <textLabel
+                name="plateHallLabel"
+                styleName="plateHallLabel"
+                text=""
+                bounds="rx:170px, ry:551px, w:70px, h:20px"/>
+
+            <parameterValueMeter
+                name="mixMeter"
+                styleName="reverbScreenMeter"
+                bounds="rx:196px, ry:580px, w:37px, h:6px"/>
+
+            <pluginParameterTextEditor
+                name="reverbMixEditor"
+                styleName="reverbScreenEditor"
+                allowClicks="false"
+                mouseCursor="normal"
+                bounds="rx:235px, ry:577px, w:34px, h:12px"/>
+
+            <parameterValueMeter
+                name="preDelayMeter"
+                styleName="reverbScreenMeter"
+                bounds="rx:329px, ry:543px, w:37px, h:6px"/>
+
+            <pluginParameterTextEditor
+                name="reverPreDelayEditor"
+                styleName="reverbScreenEditor"
+                allowClicks="false"
+                mouseCursor="normal"
+                bounds="rx:372px, ry:539px, w:40px, h:12px"/>
+
+            <parameterValueMeter
+                name="decayMeter"
+                styleName="reverbScreenMeter"
+                bounds="rx:329px, ry:562px, w:37px, h:6px"/>
+
+            <pluginParameterTextEditor
+                name="reverDecayEditor"
+                styleName="reverbScreenEditor"
+                allowClicks="false"
+                mouseCursor="normal"
+                bounds="rx:372px, ry:558px, w:40px, h:12px"/>
+
+            <pluginParameterTextEditor
+                name="reverbLcfEditor"
+                styleName="reverbLcfEditor"
+                bounds="rx:290px, ry:577px, w:40px, h:12px"
+                allowClicks="false"
+                valueSuffix=" Hz"
+                mouseCursor="normal"
+                wantsKeyboardFocus="false"/>
+
+            <pluginParameterTextEditor
+                name="reverbHcfEditor"
+                styleName="reverbHcfEditor"
+                bounds="rx:372px, ry:577px, w:40px, h:12px"
+                allowClicks="false"
+                valueSuffix=" Hz"
+                mouseCursor="normal"
+                wantsKeyboardFocus="false"/>
+
+            <parameterValueMeter
+                name="filterMeter"
+                styleName="reverbScreenMeter"
+                bounds="rx:329px, ry:580px, w:37px, h:6px"/>
+
+            <image
+                name="reverbScreenDimmer"
+                styleName="reverbScreenDimmer"
+                bounds="rx:166px, ry:534px, w:243px, h:62px"/>
+
+            <!-- =================================================== -->
+            <imageButton
+                name="reverbTypeSwitch"
+                styleName="reverbTypeSwitch"
+                bounds="rx:433px, ry:541px, w:50px, h:50px"/>
+
+            <!-- =================================================== -->
+            <!-- SLIDERS -->
+            <imageSlider
+                name="reverbPreDelaySlider"
+                styleName="reverbWhiteSlider"
+                bounds="rx:554px, ry:517px, w:48px, 134px"/>
+            <imageSlider
+                name="reverbDecaySlider"
+                styleName="reverbWhiteSlider"
+                bounds="rx:608px, ry:517px, w:48px, 134px"/>
+            <imageSlider
+                name="reverbLcfSlider"
+                styleName="reverbOrangeSlider"
+                bounds="rx:663px, ry:517px, w:48px, 134px"/>
+            <imageSlider
+                name="reverbHcfSlider"
+                styleName="reverbOrangeSlider"
+                invert="true"
+                bounds="rx:717px, ry:517px, w:48px, 134px"/>
+            <imageSlider
+                name="reverbMixSlider"
+                styleName="reverbWhiteSlider"
+                bounds="rx:766px, ry:517px, w:48px, 134px"/>
+
+            <!-- =========================================================== -->
+            <imageButton
+                name="reverbActiveLed"
+                styleName="reverbLed"
+                allowClicks="false"
+                bounds="rx:893px, ry:583px, w:20px, h:20px"/>
+            <imageButton
+                name="reverbActive"
+                styleName="postSectionButton"
+                bounds="rx:883px, ry:601px, w:38px, h:38px"/>
+        </subviews>
+    </pedalView>
+</layout>

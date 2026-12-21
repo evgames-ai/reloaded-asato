@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<leadEQViewController
+    layout="leadEQView.xml"
+    attachedModelPath="/parameters/eqParameters/leadEQ">
+    <children>
+    </children>
+    <controls>
+        <midiLearnControl widget="activeSwitch" parameterId="leadEQActive"/>
+        <midiLearnControl widget="band1Slider"  parameterId="leadEQBand1"/>
+        <midiLearnControl widget="band2Slider"  parameterId="leadEQBand2"/>
+        <midiLearnControl widget="band3Slider"  parameterId="leadEQBand3"/>
+        <midiLearnControl widget="band4Slider"  parameterId="leadEQBand4"/>
+        <midiLearnControl widget="band5Slider"  parameterId="leadEQBand5"/>
+        <midiLearnControl widget="band6Slider"  parameterId="leadEQBand6"/>
+        <midiLearnControl widget="band7Slider"  parameterId="leadEQBand7"/>
+        <midiLearnControl widget="band8Slider"  parameterId="leadEQBand8"/>
+        <midiLearnControl widget="band9Slider"  parameterId="leadEQBand9"/>
+        <midiLearnControl widget="hpfKnob"      parameterId="leadEQHpf"/>
+        <midiLearnControl widget="lpfKnob"      parameterId="leadEQLpf"/>
+
+        <midiLearnControl widget="band1Editor"  parameterId="leadEQBand1"/>
+        <midiLearnControl widget="band2Editor"  parameterId="leadEQBand2"/>
+        <midiLearnControl widget="band3Editor"  parameterId="leadEQBand3"/>
+        <midiLearnControl widget="band4Editor"  parameterId="leadEQBand4"/>
+        <midiLearnControl widget="band5Editor"  parameterId="leadEQBand5"/>
+        <midiLearnControl widget="band6Editor"  parameterId="leadEQBand6"/>
+        <midiLearnControl widget="band7Editor"  parameterId="leadEQBand7"/>
+        <midiLearnControl widget="band8Editor"  parameterId="leadEQBand8"/>
+        <midiLearnControl widget="band9Editor"  parameterId="leadEQBand9"/>
+        <midiLearnControl widget="hpfEditor"    parameterId="leadEQHpf"/>
+        <midiLearnControl widget="lpfEditor"    parameterId="leadEQLpf"/>
+
+        <buttonOnOffControl widget="activeSwitch" property="leadEQActive"/>
+        <buttonOnOffControl widget="activeLed"    property="leadEQActive"/>
+        <sliderControl      widget="band1Slider"  property="leadEQBand1" incrementStep="0.1" bigIncrementMult="10"/>
+        <sliderControl      widget="band2Slider"  property="leadEQBand2" incrementStep="0.1" bigIncrementMult="10"/>
+        <sliderControl      widget="band3Slider"  property="leadEQBand3" incrementStep="0.1" bigIncrementMult="10"/>
+        <sliderControl      widget="band4Slider"  property="leadEQBand4" incrementStep="0.1" bigIncrementMult="10"/>
+        <sliderControl      widget="band5Slider"  property="leadEQBand5" incrementStep="0.1" bigIncrementMult="10"/>
+        <sliderControl      widget="band6Slider"  property="leadEQBand6" incrementStep="0.1" bigIncrementMult="10"/>
+        <sliderControl      widget="band7Slider"  property="leadEQBand7" incrementStep="0.1" bigIncrementMult="10"/>
+        <sliderControl      widget="band8Slider"  property="leadEQBand8" incrementStep="0.1" bigIncrementMult="10"/>
+        <sliderControl      widget="band9Slider"  property="leadEQBand9" incrementStep="0.1" bigIncrementMult="10"/>
+        <sliderControl      widget="hpfKnob"      property="leadEQHpf"   incrementStep="0.1" bigIncrementMult="10"/>
+        <sliderControl      widget="lpfKnob"      property="leadEQLpf"   incrementStep="0.1" bigIncrementMult="10"/>
+
+        <textEditorControl  widget="band1Editor"  property="leadEQBand1"/>
+        <textEditorControl  widget="band2Editor"  property="leadEQBand2"/>
+        <textEditorControl  widget="band3Editor"  property="leadEQBand3"/>
+        <textEditorControl  widget="band4Editor"  property="leadEQBand4"/>
+        <textEditorControl  widget="band5Editor"  property="leadEQBand5"/>
+        <textEditorControl  widget="band6Editor"  property="leadEQBand6"/>
+        <textEditorControl  widget="band7Editor"  property="leadEQBand7"/>
+        <textEditorControl  widget="band8Editor"  property="leadEQBand8"/>
+        <textEditorControl  widget="band9Editor"  property="leadEQBand9"/>
+        <textEditorControl  widget="hpfEditor"    property="leadEQHpf"/>
+        <textEditorControl  widget="lpfEditor"    property="leadEQLpf"/>
+    </controls>
+</leadEQViewController>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout>
+    <view
+        name="rightMicMainView"
+        styleName="transparentView"
+        bounds="x:565px, y:585px, w:250px, h:250px">
+        <actions>
+            <action id="showRightClickMenu" event="mousePopupMenu"/>
+        </actions>
+        <subviews>
+            <micView
+                name="rightMicView"
+                styleName="asatoMicView"
+                mirror="false"
+                bounds="rx:0px, ry:0px, w:100%, h:100%">
+                <actions>
+                    <action id="setMic" event="valueChange"/>
+                </actions>
+            </micView>
+        </subviews>
+    </view>
+</layout>

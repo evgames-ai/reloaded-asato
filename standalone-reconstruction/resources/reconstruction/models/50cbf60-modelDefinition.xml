@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<modelDefinition class="model" tags="session,preset">
+    <properties>
+        <!-- This model holds the Crunch Amp parameters -->
+        <enumProperty
+            id="crunchAmpMode"
+            default="0"
+            type="intProperty">
+            <enumValues>
+                <enumValue value="0" name="Normal"/>
+                <enumValue value="1" name="Thick"/>
+                <enumValue value="2" name="Thicker"/>
+            </enumValues>
+        </enumProperty>
+        <doubleProperty
+            id="crunchAmpGain"
+            textConversion="percentage"
+            default="0.5"
+            min="0.0"
+            max="1.0"/>
+        <doubleProperty
+            id="crunchAmpBass"
+            textConversion="percentage"
+            default="0.5"
+            min="0.0"
+            max="1.0"/>
+        <doubleProperty
+            id="crunchAmpMid"
+            textConversion="percentage"
+            default="0.5"
+            min="0.0"
+            max="1.0"/>
+        <doubleProperty
+            id="crunchAmpTreble"
+            textConversion="percentage"
+            default="0.5"
+            min="0.0"
+            max="1.0"/>
+        <doubleProperty
+            id="crunchAmpPresence"
+            textConversion="percentage"
+            default="0.5"
+            min="0.0"
+            max="1.0"/>
+        <doubleProperty
+            id="crunchAmpMaster"
+            textConversion="percentage"
+            default="0.5"
+            min="0.0"
+            max="1.0"/>
+        <doubleProperty
+            id="crunchAmpOutput"
+            textConversion="percentage"
+            default="0.5"
+            min="0.0"
+            max="1.0"/>
+    </properties>
+    <submodels>
+    </submodels>
+</modelDefinition>

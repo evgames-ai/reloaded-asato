@@ -1,0 +1,23 @@
+// Controller paths and arithmetic dependencies; no host/framework entry.
+{0x14061c9f0,607,true},{0x14061cc50,502,true},{0x14061de40,430,true},
+{0x14061e430,432,true},{0x140601d70,141,true},
+{0x140587280,170,true},{0x1405874d0,637,true}, // final40B are original switch table
+{0x14058eeb0,1028,true}, // final40B are original switch table
+{0x140586c10,265,true},{0x14058e680,265,true},{0x140581580,131,true},
+{0x140619280,204,true},{0x14061ab40,76,true},{0x14061ab90,12,true},
+{0x14061dac0,20,true},{0x140618ea0,41,true},{0x14060d390,29,true},{0x14060d8f0,164,true},
+{0x14057a640,75,true},{0x14061b160,1177,true},{0x14061b730,94,true},
+{0x1405225a0,16,true},{0x14058ce20,129,true},{0x14058ceb0,129,true},{0x14058def0,129,true},
+{0x142178ae0,175,true},{0x142194160,1014,true},{0x142193990,679,true},
+{0x145ce3710,0x260,false},{0x14530f5c0,516,false},{0x145ce43c0,516,false},{0x145ce45d0,516,false},
+{0x145a48fe0,84,false},{0x145cde9a8,8,false},
+{0x142184560,705,true},{0x1405857e0,460,true},
+{0x142187ba0,118,true},{0x142187c40,229,true},{0x142187d30,130,true},
+{0x142187dc0,370,true},{0x142187fa0,152,true},{0x1421880a0,148,true},{0x142188140,351,true},
+{0x1404b7c40,5,true},{0x142195a70,1651,true},{0x1403e9620,5,true},{0x1403e9640,5,true},
+{0x142193090,1279,true},{0x142194b30,1782,true},{0x145ce34f0,0xec0,false},
+{0x141644c60,0x1a6,true},{0x141645120,0x3b,true},{0x141645190,8,true},{0x141645200,0x1a,true},
+{0x14530b4b4,8,false},{0x14530b4bc,8,false},{0x14530b4c4,8,false},{0x14530b4cc,8,false},
+{0x14530b4d4,8,false},{0x14530b4dc,8,false},{0x14530b540,16,false},{0x14530b550,16,false},
+{0x14530b560,16,false},{0x14530b570,16,false},{0x14530b780,8,false},{0x145311010,8,false},
+{0x145310c10,512,false},{0x14624559c,4,false,true},

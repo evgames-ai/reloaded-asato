@@ -1,0 +1,31 @@
+name: Asato macOS ARM64
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: xcode-27
+    timeout-minutes: 35
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+      CMAKE_BUILD_PARALLEL_LEVEL: '2'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Build, test and verify the 281 resources
+        run: bash standalone-reconstruction/script/package_asato_macos.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: reloaded-asato-macos-verification
+          path: |
+            build/asato-macos-arm64/dist/Reloaded-Asato-macOS-arm64.zip.sha256
+            build/asato-macos-arm64/asato-release-ctest.xml
+          if-no-files-found: error
+          retention-days: 7

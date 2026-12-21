@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout>
+    <ampView
+        name="vishnuCabView"
+        styleName="vishnuCabView"
+        bounds="x:0%, y:0%, w:100%, h:100%">
+        <actions>
+            <action id="showRightClickMenu" event="mousePopupMenu"/>
+        </actions>
+        <subviews>
+            <!-- =========================================================== -->
+            <!-- CAB BACKGROUND IMAGES-->
+            <!-- =========================================================== -->
+            <image
+                name="cabSectionD30CabBackgroundImage"
+                styleName="cabSectionD30CabImage"
+                bounds="x:0%, y:0%, w:100%, h:100%"
+                allowClicks="false"/>
+            <image
+                name="cabSectionStarCabBackgroundImage"
+                styleName="cabSectionStarCabImage"
+                bounds="x:0%, y:0%, w:100%, h:100%"
+                allowClicks="false"/>
+            <image
+                name="cabSectionVishnuCabBackgroundImage"
+                styleName="cabSectionVishnuCabImage"
+                bounds="x:0%, y:0%, w:100%, h:100%"
+                allowClicks="false"/>
+
+            <!-- =========================================================== -->
+            <imageButton
+                name="brightLed"
+                styleName="cabSectionVishnuBrightLed"
+                allowClicks="false"
+                bounds="rx:397px, ry:392px, w:12px, h:8px"/>
+            <imageButton
+                name="brightSwitch"
+                styleName="cabSectionVishnuSwitch"
+                bounds="rx:397px, ry:401px, w:12px, h:11px"/>
+
+            <rotaryFilmStripKnob
+                name="gainKnob"
+                styleName="cabSectionVishnuKnob"
+                bounds="rx:423px, ry:391px, w:25px, h:25px"
+                wantsKeyboardFocus="true"/>
+            <rotaryFilmStripKnob
+                name="bassKnob"
+                styleName="cabSectionVishnuKnob"
+                bounds="rx:458px, ry:391px, w:25px, h:25px"
+                wantsKeyboardFocus="true"/>
+            <rotaryFilmStripKnob
+                name="midKnob"
+                styleName="cabSectionVishnuKnob"
+                bounds="rx:493px, ry:391px, w:25px, h:25px"
+                wantsKeyboardFocus="true"/>
+            <rotaryFilmStripKnob
+                name="trebleKnob"
+                styleName="cabSectionVishnuKnob"
+                bounds="rx:527px, ry:391px, w:25px, h:25px"
+                wantsKeyboardFocus="true"/>
+
+            <imageButton
+                name="shiftLed"
+                styleName="cabSectionVishnuShiftLed"
+                allowClicks="false"
+                bounds="rx:565px, ry:392px, w:12px, h:8px"/>
+            <imageButton
+                name="shiftSwitch"
+                styleName="cabSectionVishnuSwitch"
+                bounds="rx:565px, ry:401px, w:12px, h:11px"/>
+
+            <rotaryFilmStripKnob
+                name="masterKnob"
+                styleName="cabSectionVishnuKnob"
+                bounds="rx:591px, ry:391px, w:25px, h:25px"
+                wantsKeyboardFocus="true"/>
+            <rotaryFilmStripKnob
+                name="presenceKnob"
+                styleName="cabSectionVishnuKnob"
+                bounds="rx:626px, ry:391px, w:25px, h:25px"
+                wantsKeyboardFocus="true"/>
+            <rotaryFilmStripKnob
+                name="outputKnob"
+                styleName="cabSectionVishnuKnob"
+                bounds="rx:660px, ry:391px, w:25px, h:25px"
+                wantsKeyboardFocus="true"/>
+
+            <imageButton
+                name="activeLed"
+                styleName="cabSectionVishnuPowerLed"
+                allowClicks="false"
+                bounds="rx:696px, ry:392px, w:12px, h:8px"/>
+            <imageButton
+                name="activeSwitch"
+                styleName="cabSectionVishnuSwitch"
+                bounds="rx:696px, ry:401px, w:12px, h:11px">
+            </imageButton>
+        </subviews>
+    </ampView>
+</layout>

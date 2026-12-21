@@ -1,0 +1,13 @@
+#include "LatePrepareRegions.inc"
+{0x14058dfe0,989,true},{0x14058f350,1171,true},{0x14058e3c0,693,true},
+{0x14058e790,357,true},{0x14058b400,545,true},{0x14058ed60,331,true},
+{0x14058de30,190,true},{0x14058da70,158,true},
+{0x1406262f0,3996,true},{0x142188bd0,3979,true},{0x14218d8b0,528,true},
+{0x14218d2c0,612,true},{0x14218cd00,1402,true},{0x142188300,544,true},
+{0x14058bb30,796,true},{0x1406251b0,2251,true},{0x140624820,1089,true},
+{0x140581f40,382,true},{0x14057ca80,1047,true},{0x14058f2c0,133,true},
+{0x14213cf50,192,true},{0x14213ce90,174,true},{0x141620750,1424,true},
+{0x145eca8a0,4,false},{0x145ce0df0,16,false},{0x145ce0cc0,16,false},
+{0x145ce0f70,16,false},{0x145ce1a20,128,false},{0x145ce1740,64,false},{0x145ce1b60,64,false},
+{0x145ce17c0,32,false},
+{0x145ce1180,16,false},{0x145ce1140,16,false},{0x145ce1120,16,false},{0x145ce10f0,16,false},{0x145ce1370,16,false},

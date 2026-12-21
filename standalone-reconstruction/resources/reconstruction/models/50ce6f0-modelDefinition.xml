@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<modelDefinition class="model">
+    <properties>
+        <!-- This model holds the Delay Pedal parameters -->
+        <boolProperty
+            id="delayActive"
+            default="false"
+            tags="session,preset"/>
+        <doubleProperty
+            id="delayVUMeter"
+            default="-60.0"
+            min="-60.0"
+            max="-19.0"/>
+        <doubleProperty
+            id="delayMix"
+            textConversion="percentage"
+            default="0.5"
+            min="0.0"
+            max="1.0"
+            tags="session,preset"/>
+        <enumProperty
+            id="delayModeSelector"
+            default="0"
+            type="intProperty"
+            tags="session,preset">
+            <enumValues>
+                <enumValue value="0" name="1"/>
+                <enumValue value="1" name="2"/>
+                <enumValue value="2" name="3"/>
+                <enumValue value="3" name="4"/>
+            </enumValues>
+        </enumProperty>
+        <doubleProperty
+            id="delayFeedback"
+            textConversion="percentage"
+            default="0.5"
+            min="0.0"
+            max="1.0"
+            tags="session,preset"/>
+        <doubleProperty
+            id="delayTreble"
+            textConversion="percentage"
+            default="0.5"
+            min="0.0"
+            max="1.0"
+            tags="session,preset"/>
+        <doubleProperty
+            id="delayBass"
+            textConversion="percentage"
+            default="0.5"
+            min="0.0"
+            max="1.0"
+            tags="session,preset"/>
+        <doubleProperty
+            id="delayWidth"
+            textConversion="percentage"
+            default="1.0"
+            min="0.0"
+            max="1.0"
+            tags="session,preset"/>
+        <doubleProperty
+            id="delayTime"
+            default="500.0"
+            min="16.0"
+            max="2500.0"
+            skew="1.0"
+            tags="session,preset"
+            textConversion="ms"/>
+        <enumProperty
+            id="delaySyncNote"
+            default="13"
+            type="intProperty"
+            tags="session,preset">
+            <enumValues>
+                <enumValue value="0" name="1/64T"/>
+                <enumValue value="1" name="1/64"/>
+                <enumValue value="2" name="1/32T"/>
+                <enumValue value="3" name="1/64D"/>
+                <enumValue value="4" name="1/32"/>
+                <enumValue value="5" name="1/16T"/>
+                <enumValue value="6" name="1/32D"/>
+                <enumValue value="7" name="1/16"/>
+                <enumValue value="8" name="1/8T"/>
+                <enumValue value="9" name="1/16D"/>
+                <enumValue value="10" name="1/8"/>
+                <enumValue value="11" name="1/4T"/>
+                <enumValue value="12" name="1/8D"/>
+                <enumValue value="13" name="1/4"/>
+                <enumValue value="14" name="1/2T"/>
+                <enumValue value="15" name="1/4D"/>
+                <enumValue value="16" name="1/2"/>
+                <enumValue value="17" name="1/1T"/>
+                <enumValue value="18" name="1/2D"/>
+                <enumValue value="19" name="1/1"/>
+                <enumValue value="20" name="1/1D"/>
+            </enumValues>
+        </enumProperty>
+        <doubleProperty
+            id="delayTapeDrive"
+            textConversion="percentage"
+            default="0.0"
+            min="0.0"
+            max="1.0"
+            tags="session,preset"/>
+        <doubleProperty
+            id="delayTapeMod"
+            textConversion="percentage"
+            default="0.5"
+            min="0.0"
+            max="1.0"
+            tags="session,preset"/>
+        <doubleProperty
+            id="delayTempo"
+            default="120.0"
+            min="40.0"
+            max="240.0"
+            step="0.1"
+            textConversion="tempo"
+            tags="session,preset"/>
+        <enumProperty
+            id="delaySyncMode"
+            default="1"
+            type="intProperty"
+            tags="session,preset">
+            <enumValues>
+                <enumValue value="0" name="Free"/>
+                <enumValue value="1" name="DAW"/>
+                <enumValue value="2" name="Tap"/>
+            </enumValues>
+        </enumProperty>
+    </properties>
+    <submodels>
+    </submodels>
+</modelDefinition>

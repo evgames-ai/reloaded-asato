@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<modelDefinition class="listModel">
+    <properties>
+        <boolProperty
+            id="isMidiLearning"
+            default="false"/>
+        <stringProperty
+            id="midiLearnTargetParameter"
+            default=""/>
+        <stringProperty
+            id="midiLearnTargetParameterValue"
+            default=""/>
+        <stringProperty
+            id="midiLearnTargetPreset"
+            default=""/>
+        <stringProperty
+            id="lastTouchedParameter"
+            default=""/>
+        <enumProperty
+            id="midiLearnTargetAction"
+            type="stringProperty"
+            default="">
+            <enumValues>
+                <enumValue value=""/>
+                <enumValue value="presetDecrement" name="Previous Preset"/>
+                <enumValue value="presetIncrement" name="Next Preset"/>
+                <enumValue value="presetSelect"    name="Select Preset"/>
+                <enumValue value="tapTempo"        name="Tap Tempo"/>
+                <enumValue value="delayTapTempo"   name="Delay Tap Tempo"/>
+            </enumValues>
+        </enumProperty>
+    </properties>
+    <submodels>
+    </submodels>
+</modelDefinition>

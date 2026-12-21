@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout>
+    <ampView
+        name="starAmpView"
+        styleName="starAmpView"
+        bounds="x:0%, y:0%, w:100%, h:100%">
+        <actions>
+            <action id="showRightClickMenu" event="mousePopupMenu"/>
+        </actions>
+        <subviews>
+            <!-- =========================================================== -->
+            <!-- CAB BACKGROUND IMAGES-->
+            <!-- =========================================================== -->
+            <image
+                name="ampSectionD30CabBackgroundImage"
+                styleName="ampSectionD30CabImage"
+                bounds="x:0%, y:0%, w:100%, h:100%"
+                allowClicks="false"/>
+            <image
+                name="ampSectionStarCabBackgroundImage"
+                styleName="ampSectionStarCabImage"
+                bounds="x:0%, y:0%, w:100%, h:100%"
+                allowClicks="false"/>
+            <image
+                name="ampSectionVishnuCabBackgroundImage"
+                styleName="ampSectionVishnuCabImage"
+                bounds="x:0%, y:0%, w:100%, h:100%"
+                allowClicks="false"/>
+
+            <!-- =========================================================== -->
+            <textButton
+                name="thickerModeButton"
+                styleName="invisibleButton"
+                bounds="rx:195px, ry:324px, w:30px, h:11px"/>
+            <textButton
+                name="thickModeButton"
+                styleName="invisibleButton"
+                bounds="rx:229px, ry:351px, w:30px, h:11px"/>
+            <textButton
+                name="normalModeButton"
+                styleName="invisibleButton"
+                bounds="rx:195px, ry:375px, w:30px, h:11px"/>
+            <threeWayImageSwitch
+                name="modeSwitch"
+                styleName="ampSectionStarModeSwitch"
+                bounds="rx:189px, ry:336px, w:42px, h:42px"/>
+            <rotaryFilmStripKnob
+                name="gainKnob"
+                styleName="ampSectionStarKnob"
+                bounds="rx:255px, ry:316px, w:80px, h:80px"
+                wantsKeyboardFocus="true"/>
+            <rotaryFilmStripKnob
+                name="bassKnob"
+                styleName="ampSectionStarKnob"
+                bounds="rx:329px, ry:316px, w:80px, h:80px"
+                wantsKeyboardFocus="true"/>
+            <rotaryFilmStripKnob
+                name="midKnob"
+                styleName="ampSectionStarKnob"
+                bounds="rx:404px, ry:316px, w:80px, h:80px"
+                wantsKeyboardFocus="true"/>
+            <rotaryFilmStripKnob
+                name="trebleKnob"
+                styleName="ampSectionStarKnob"
+                bounds="rx:477px, ry:316px, w:80px, h:80px"
+                wantsKeyboardFocus="true"/>
+            <rotaryFilmStripKnob
+                name="presenceKnob"
+                styleName="ampSectionStarKnob"
+                bounds="rx:552px, ry:316px, w:80px, h:80px"
+                wantsKeyboardFocus="true"
+                tag="2"/>
+            <rotaryFilmStripKnob
+                name="masterKnob"
+                styleName="ampSectionStarKnob"
+                bounds="rx:626px, ry:316px, w:80px, h:80px"
+                wantsKeyboardFocus="true"/>
+            <rotaryFilmStripKnob
+                name="outputKnob"
+                styleName="ampSectionStarKnob"
+                bounds="rx:700px, ry:316px, w:80px, h:80px"
+                wantsKeyboardFocus="true"
+                tag="2"/>
+            <imageButton
+                name="activeSwitch"
+                styleName="ampSectionStarPowerSwitch"
+                bounds="rx:806px, ry:335px, w:42px, h:42px"/>
+            <imageButton
+                name="activeLed"
+                styleName="ampSectionStarLed"
+                allowClicks="false"
+                bounds="rx:811px, ry:377px, w:32px, h:32px"/>
+        </subviews>
+    </ampView>
+</layout>

@@ -1,0 +1,2 @@
+# Preserve the resource bytes recorded in manifest.json.
+reconstruction/** -text

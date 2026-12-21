@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout>
+    <ampView
+        name="d30CabView"
+        styleName="d30CabView"
+        bounds="x:0%, y:0%, w:100%, h:100%">
+        <actions>
+            <action id="showRightClickMenu" event="mousePopupMenu"/>
+        </actions>
+        <subviews>
+            <!-- =========================================================== -->
+            <!-- CAB BACKGROUND IMAGES-->
+            <!-- =========================================================== -->
+            <image
+                name="cabSectionD30CabBackgroundImage"
+                styleName="cabSectionD30CabImage"
+                bounds="x:0%, y:0%, w:100%, h:100%"
+                allowClicks="false"/>
+            <image
+                name="cabSectionStarCabBackgroundImage"
+                styleName="cabSectionStarCabImage"
+                bounds="x:0%, y:0%, w:100%, h:100%"
+                allowClicks="false"/>
+            <image
+                name="cabSectionVishnuCabBackgroundImage"
+                styleName="cabSectionVishnuCabImage"
+                bounds="x:0%, y:0%, w:100%, h:100%"
+                allowClicks="false"/>
+
+            <!-- =========================================================== -->
+            <rotaryFilmStripKnob
+                name="volumeKnob"
+                styleName="cabSectionD30Knob"
+                bounds="rx:417px, ry:255px, w:43px, h:43px"
+                wantsKeyboardFocus="true"/>
+            <rotaryFilmStripKnob
+                name="bassKnob"
+                styleName="cabSectionD30Knob"
+                bounds="rx:465px, ry:255px, w:43px, h:43px"
+                wantsKeyboardFocus="true"/>
+            <rotaryFilmStripKnob
+                name="cutKnob"
+                styleName="cabSectionD30Knob"
+                bounds="rx:513px, ry:255px, w:43px, h:43px"
+                wantsKeyboardFocus="true"/>
+            <rotaryFilmStripKnob
+                name="masterKnob"
+                styleName="cabSectionD30Knob"
+                bounds="rx:562px, ry:255px, w:43px, h:43px"
+                wantsKeyboardFocus="true"/>
+            <rotaryFilmStripKnob
+                name="outputKnob"
+                styleName="cabSectionD30Knob"
+                bounds="rx:610px, ry:255px, w:43px, h:43px"
+                wantsKeyboardFocus="true"/>
+            <imageButton
+                name="activeSwitch"
+                styleName="cabSectionD30Switch"
+                bounds="rx:660px, ry:261px, w:26px, h:26px">
+                <actions>
+                    <action id="toggleActive" event="mouseDown"/>
+                </actions>
+            </imageButton>
+            <imageButton
+                name="activeLed"
+                styleName="cabSectionD30Led"
+                allowClicks="false"
+                bounds="rx:663px, ry:284px, w:21px, h:21px"/>
+        </subviews>
+    </ampView>
+</layout>

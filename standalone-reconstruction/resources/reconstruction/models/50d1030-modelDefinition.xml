@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<modelDefinition class="archetypeAppModel.xml">
+    <properties>
+        <enumProperty
+            id="selectedSection"
+            default="1"
+            type="intProperty"
+            tags="session">
+            <enumValues>
+                <enumValue value="0" name="Pedal"/>
+                <enumValue value="1" name="Amp"/>
+                <enumValue value="2" name="EQ"/>
+                <enumValue value="3" name="Cab"/>
+                <enumValue value="4" name="FX"/>
+            </enumValues>
+        </enumProperty>
+        <boolProperty
+            id="ampCabLinkedState"
+            default="false"
+            tags="session,preset"/>
+        <enumProperty
+            id="selectedAmp"
+            default="1"
+            type="intProperty"
+            tags="session,preset">
+            <enumValues>
+                <enumValue value="0" name="Amp 1"/>
+                <enumValue value="1" name="Amp 2"/>
+                <enumValue value="2" name="Amp 3"/>
+            </enumValues>
+        </enumProperty>
+        <enumProperty
+            id="selectedCab"
+            default="0"
+            type="intProperty"
+            tags="session,preset">
+            <enumValues>
+                <enumValue value="0" name="Cab 1"/>
+                <enumValue value="1" name="Cab 2"/>
+                <enumValue value="2" name="Cab 3"/>
+            </enumValues>
+        </enumProperty>
+        <boolProperty
+            id="debugInfoSelected"
+            default="false"/>
+        <boolProperty
+            id="audioSettingsSelected"
+            default="false"/>
+        <boolProperty
+            id="midiMappingsSelected"
+            default="false"/>
+        <boolProperty
+            id="tunerSelected"
+            default="false"/>
+        <boolProperty
+            id="metronomeSelected"
+            default="false"/>
+        <boolProperty
+            id="tempoSelected"
+            default="false"/>
+        <boolProperty
+            id="aboutSelected"
+            default="false"/>
+        <enumProperty
+            id="selectedMode"
+            default="0"
+            type="intProperty"
+            tags="session">
+            <enumValues>
+                <enumValue value="0" name="Mono"/>
+                <enumValue value="1" name="Stereo"/>
+            </enumValues>
+        </enumProperty>
+        <boolProperty
+            id="morePresetActionsVisible"
+            default="false"/>
+        <boolProperty
+            id="presetChanged"
+            default="false"
+            tags="session"/>
+    </properties>
+    <submodels>
+        <submodel id="parameters" definition="parametersModel.xml"/>
+        <submodel id="meters" definition="metersModel.xml"/>
+        <submodel id="fixedParameters" definition="fixedParametersModel.xml"/>
+    </submodels>
+</modelDefinition>

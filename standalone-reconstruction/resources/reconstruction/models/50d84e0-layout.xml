@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout>
+    <ampView
+        name="starCabView"
+        styleName="starCabView"
+        bounds="x:0%, y:0%, w:100%, h:100%">
+        <actions>
+            <action id="showRightClickMenu" event="mousePopupMenu"/>
+        </actions>
+        <subviews>
+            <!-- =========================================================== -->
+            <!-- CAB BACKGROUND IMAGES-->
+            <!-- =========================================================== -->
+            <image
+                name="cabSectionD30CabBackgroundImage"
+                styleName="cabSectionD30CabImage"
+                bounds="x:0%, y:0%, w:100%, h:100%"
+                allowClicks="false"/>
+            <image
+                name="cabSectionStarCabBackgroundImage"
+                styleName="cabSectionStarCabImage"
+                bounds="x:0%, y:0%, w:100%, h:100%"
+                allowClicks="false"/>
+            <image
+                name="cabSectionVishnuCabBackgroundImage"
+                styleName="cabSectionVishnuCabImage"
+                bounds="x:0%, y:0%, w:100%, h:100%"
+                allowClicks="false"/>
+
+            <!-- =========================================================== -->
+            <threeWayImageSwitch
+                name="modeSwitch"
+                styleName="cabSectionStarModeSwitch"
+                bounds="rx:357px, ry:264px, w:26px, h:26px"/>
+            <textButton
+                name="thickerModeButton"
+                styleName="invisibleButton"
+                bounds="rx:363px, ry:260px, w:14px, h:7px"/>
+            <textButton
+                name="thickModeButton"
+                styleName="invisibleButton"
+                bounds="rx:378px, ry:273px, w:10px, h:9px"/>
+            <textButton
+                name="normalModeButton"
+                styleName="invisibleButton"
+                bounds="rx:363px, ry:285px, w:14px, h:9px"/>
+            <rotaryFilmStripKnob
+                name="gainKnob"
+                styleName="cabSectionStarKnob"
+                bounds="rx:392px, ry:257px, w:39px, h:39px"
+                wantsKeyboardFocus="true"/>
+            <rotaryFilmStripKnob
+                name="bassKnob"
+                styleName="cabSectionStarKnob"
+                bounds="rx:429px, ry:257px, w:39px, h:39px"
+                wantsKeyboardFocus="true"/>
+            <rotaryFilmStripKnob
+                name="midKnob"
+                styleName="cabSectionStarKnob"
+                bounds="rx:466px, ry:257px, w:39px, h:39px"
+                wantsKeyboardFocus="true"/>
+            <rotaryFilmStripKnob
+                name="trebleKnob"
+                styleName="cabSectionStarKnob"
+                bounds="rx:502px, ry:257px, w:39px, h:39px"
+                wantsKeyboardFocus="true"/>
+            <rotaryFilmStripKnob
+                name="presenceKnob"
+                styleName="cabSectionStarKnob"
+                bounds="rx:539px, ry:257px, w:39px, h:39px"
+                wantsKeyboardFocus="true"/>
+            <rotaryFilmStripKnob
+                name="masterKnob"
+                styleName="cabSectionStarKnob"
+                bounds="rx:575px, ry:257px, w:39px, h:39px"
+                wantsKeyboardFocus="true"/>
+            <rotaryFilmStripKnob
+                name="outputKnob"
+                styleName="cabSectionStarKnob"
+                bounds="rx:612px, ry:257px, w:39px, h:39px"
+                wantsKeyboardFocus="true"/>
+            <imageButton
+                name="activeSwitch"
+                styleName="cabSectionStarPowerSwitch"
+                bounds="rx:663px, ry:266px, w:21px, h:21px">
+                <actions>
+                    <action id="toggleActive" event="mouseDown"/>
+                </actions>
+            </imageButton>
+            <imageButton
+                name="activeLed"
+                styleName="cabSectionStarLed"
+                allowClicks="false"
+                bounds="rx:666px, ry:286px, w:15px, h:15px">
+            </imageButton>
+        </subviews>
+    </ampView>
+</layout>

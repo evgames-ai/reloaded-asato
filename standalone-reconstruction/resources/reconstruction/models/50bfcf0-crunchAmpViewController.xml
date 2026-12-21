@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<crunchAmpViewController
+    layout="crunchAmpView.xml"
+    attachedModelPath="/parameters/ampParameters/crunchAmp">
+    <children>
+    </children>
+    <controls>
+        <midiLearnControl widget="activeSwitch" parameterId="ampActive"/>
+        <midiLearnControl widget="modeSwitch"   parameterId="crunchAmpMode"/>
+        <midiLearnControl widget="gainKnob"     parameterId="crunchAmpGain"/>
+        <midiLearnControl widget="bassKnob"     parameterId="crunchAmpBass"/>
+        <midiLearnControl widget="midKnob"      parameterId="crunchAmpMid"/>
+        <midiLearnControl widget="trebleKnob"   parameterId="crunchAmpTreble"/>
+        <midiLearnControl widget="masterKnob"   parameterId="crunchAmpMaster"/>
+        <midiLearnControl widget="presenceKnob" parameterId="crunchAmpPresence"/>
+        <midiLearnControl widget="outputKnob"   parameterId="crunchAmpOutput"/>
+
+        <buttonOnOffControl widget="activeSwitch"      property="/parameters/ampParameters:sectionActive"/>
+        <buttonOnOffControl widget="activeLed"         property="/parameters/ampParameters:sectionActive"/>
+        <sliderControl      widget="gainKnob"          property="crunchAmpGain"     incrementStep="0.01" bigIncrementMult="10"/>
+        <sliderControl      widget="modeSwitch"        property="crunchAmpMode"     incrementStep="1"    bigIncrementMult="10"/>
+        <sliderControl      widget="bassKnob"          property="crunchAmpBass"     incrementStep="0.01" bigIncrementMult="10"/>
+        <sliderControl      widget="midKnob"           property="crunchAmpMid"      incrementStep="0.01" bigIncrementMult="10"/>
+        <sliderControl      widget="trebleKnob"        property="crunchAmpTreble"   incrementStep="0.01" bigIncrementMult="10"/>
+        <sliderControl      widget="presenceKnob"      property="crunchAmpPresence" incrementStep="0.01" bigIncrementMult="10"/>
+        <sliderControl      widget="masterKnob"        property="crunchAmpMaster"   incrementStep="0.01" bigIncrementMult="10"/>
+        <sliderControl      widget="outputKnob"        property="crunchAmpOutput"   incrementStep="0.01" bigIncrementMult="10"/>
+        <buttonRadioControl widget="thickerModeButton" property="crunchAmpMode"     radioValue="2"/>
+        <buttonRadioControl widget="thickModeButton"   property="crunchAmpMode"     radioValue="1"/>
+        <buttonRadioControl widget="normalModeButton"  property="crunchAmpMode"     radioValue="0"/>
+    </controls>
+</crunchAmpViewController>

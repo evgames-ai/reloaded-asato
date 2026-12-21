@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<modelDefinition class="model" tags="midi, session">
+    <properties>
+        <!-- This model represents a single MIDI routing -->
+        <boolProperty
+            id="enabled"
+            default="true"/>
+        <intProperty
+            id="routingID"
+            default="0"
+            min="0"
+            max="4294967295"/>
+        <enumProperty
+            id="type"
+            default="cc_absolute"
+            type="stringProperty">
+            <enumValues>
+                <enumValue value="cc_absolute" name="CC Absolute"/>
+                <enumValue value="cc_relative" name="CC Relative"/>
+                <enumValue value="cc_toggle" name="CC Toggle"/>
+                <enumValue value="cc_dec_inc" name="CC Dec+Inc"/>
+                <enumValue value="cc_gate" name="CC Gate"/>
+                <enumValue value="cc_value" name="CC Value"/>
+                <enumValue value="cc_preset" name="CC Preset"/>
+                <enumValue value="cc_preset_inc" name="CC Preset Dec/Inc"/>
+                <enumValue value="cc_action" name="CC Action"/>
+
+                <enumValue value="note_toggle" name="Note Toggle"/>
+                <enumValue value="note_dec_inc" name="Note Dec+Inc"/>
+                <enumValue value="note_gate" name="Note Gate"/>
+                <enumValue value="note_value" name="Note Value"/>
+                <enumValue value="note_preset" name="Note Preset"/>
+                <enumValue value="note_preset_inc" name="Note Preset Dec/Inc"/>
+                <enumValue value="note_action" name="Note Action"/>
+
+                <enumValue value="pc_toggle" name="PC Toggle"/>
+                <enumValue value="pc_dec_inc" name="PC Dec+Inc"/>
+                <enumValue value="pc_value" name="PC Value"/>
+                <enumValue value="pc_preset" name="PC Preset"/>
+                <enumValue value="pc_preset_inc" name="PC Preset Dec/Inc"/>
+                <enumValue value="pc_action" name="PC Action"/>
+            </enumValues>
+        </enumProperty>
+        <!-- Parameter (as named in parameterMap.xml), preset or action -->
+        <stringProperty
+            id="target"
+            default=""/>
+        <intProperty
+            id="midiChannel"
+            default="0"
+            min="0"
+            max="15"
+            textConversion="midiChannel"/>
+        <intProperty
+            id="data1"
+            default="0"
+            min="0"
+            max="127"/>
+        <intProperty
+            id="data2"
+            default="0"
+            min="0"
+            max="127"/>
+        <varProperty
+            id="value"
+            default=""/>
+    </properties>
+    <submodels>
+    </submodels>
+</modelDefinition>

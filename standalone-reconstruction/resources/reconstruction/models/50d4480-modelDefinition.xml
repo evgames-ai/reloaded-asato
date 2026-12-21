@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<modelDefinition class="model">
+    <properties>
+        <!-- This model holds the main plugin parameters -->
+        <doubleProperty
+            id="inputGain"
+            default="0.0"
+            min="-24.0"
+            max="24.0"
+            textConversion="levelDecibels"
+            tags="session,preset"/>
+        <doubleProperty
+            id="outputGain"
+            default="0.0"
+            min="-24.0"
+            max="24.0"
+            textConversion="levelDecibels"
+            tags="session,preset"/>
+        <boolProperty
+            id="gateActive"
+            default="true"
+            tags="session,preset"/>
+        <doubleProperty
+            id="gateThreshold"
+            default="-80.0"
+            min="-96.0"
+            max="0.0"
+            textConversion="levelDecibels"
+            tags="session,preset"/>
+        <intProperty
+            id="transpose"
+            default="0"
+            min="-12"
+            max="12"
+            textConversion="semitones"
+            tags="session,preset"/>
+        <boolProperty
+            id="doublerActive"
+            default="false"
+            tags="session,preset"/>
+        <doubleProperty
+            id="doublerSpread"
+            default="6.0"
+            min="3.0"
+            max="20.0"
+            textConversion="ms2decimals"
+            tags="session,preset"/>
+        <boolProperty
+            id="doublerBypassGainMute"
+            default="false"/>
+        <doubleProperty
+            id="tapTempoBpm"
+            default="120.0"
+            min="40.0"
+            max="240.0"
+            textConversion="tempo"
+            tags="session"/>
+    </properties>
+    <submodels>
+        <submodel id="pedalParameters" definition="pedalParametersModel.xml"/>
+        <submodel id="ampParameters" definition="ampParametersModel.xml"/>
+        <submodel id="cabParameters" definition="cabParametersModel.xml"/>
+        <submodel id="eqParameters" definition="eqParametersModel.xml"/>
+        <submodel id="fxParameters" definition="fxParametersModel.xml"/>
+        <submodel id="metronomeParameters" definition="metronomeParametersModel.xml"/>
+        <submodel id="tunerParameters" definition="tunerParametersModel.xml"/>
+    </submodels>
+</modelDefinition>

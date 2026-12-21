@@ -1,0 +1,13 @@
+#include "LateProcessingRegions.inc"
+{0x14058c130,1738,true},{0x14058cf40,535,true},{0x14058ac10,890,true},
+{0x14058b730,944,true},{0x14058c910,648,true},{0x14058d3b0,739,true},
+{0x14058cba0,632,true},{0x14058d160,578,true},{0x14057a600,53,true},
+{0x140625b70,108,true},{0x14057a640,75,true},{0x1405225a0,16,true},{0x141642a0c,100,true},
+{0x141644c60,422,true},{0x141645120,59,true},{0x141645190,8,true},{0x141645200,26,true},
+{0x14530b4b4,8,false},{0x14530b4bc,8,false},{0x14530b4c4,8,false},{0x14530b4cc,8,false},
+{0x14530b4d4,8,false},{0x14530b4dc,8,false},{0x14530b540,16,false},{0x14530b550,16,false},
+{0x14530b560,16,false},{0x14530b570,16,false},{0x14530b780,8,false},{0x145311010,8,false},{0x145310c10,512,false},
+{0x14058d6a0,487,true},{0x14058eae0,635,true},{0x14058e900,348,true},{0x14058d890,465,true},
+{0x14058ef60,210,true},{0x14058ce20,129,true},{0x14058ceb0,129,true},
+{0x142180490,1159,true},{0x140624c70,1338,true},{0x140625ae0,143,true},
+{0x14058df80,96,true},{0x145ce11b0,16,false},{0x145ce1860,32,false},

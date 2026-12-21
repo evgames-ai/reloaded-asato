@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<asatoPedalSectionViewController
+    layout="pedalSectionView.xml">
+    <children>
+    </children>
+    <controls>
+        <!-- ========================================================== -->
+        <!-- COMP -->
+        <midiLearnControl            widget="compActiveSwitch"    parameterId="compressorActive"/>
+        <midiLearnControl            widget="compCompressionKnob" parameterId="compressorCompression"/>
+        <midiLearnControl            widget="compEqKnob"          parameterId="compressorEQ"/>
+        <midiLearnControl            widget="compVolumeKnob"      parameterId="compressorVolume"/>
+        <midiLearnControl            widget="compMixKnob"         parameterId="compressorMix"/>
+
+        <momentaryButtonOnOffControl widget="compActiveSwitch"    property="/parameters/pedalParameters/compressor:compressorActive"/>
+        <buttonOnOffControl          widget="compLED"             property="/parameters/pedalParameters/compressor:compressorActive"/>
+        <sliderControl               widget="compCompressionKnob" property="/parameters/pedalParameters/compressor:compressorCompression" incrementStep="0.01" bigIncrementMult="10"/>
+        <sliderControl               widget="compEqKnob"          property="/parameters/pedalParameters/compressor:compressorEQ"          incrementStep="0.01" bigIncrementMult="10"/>
+        <sliderControl               widget="compVolumeKnob"      property="/parameters/pedalParameters/compressor:compressorVolume"      incrementStep="0.01" bigIncrementMult="10"/>
+        <sliderControl               widget="compMixKnob"         property="/parameters/pedalParameters/compressor:compressorMix"         incrementStep="0.01" bigIncrementMult="10"/>
+
+        <!-- ========================================================== -->
+        <!-- DRIVE 1 -->
+        <midiLearnControl            widget="drive1ActiveSwitch"   parameterId="drive1Active"/>
+        <midiLearnControl            widget="drive1VolumeKnob"     parameterId="drive1Volume"/>
+        <midiLearnControl            widget="drive1GainKnob"       parameterId="drive1Gain"/>
+        <midiLearnControl            widget="drive1ToneKnob"       parameterId="drive1Tone"/>
+        <midiLearnControl            widget="drive1MidBoostKnob"   parameterId="drive1MidBoost"/>
+
+        <momentaryButtonOnOffControl widget="drive1ActiveSwitch"   property="/parameters/pedalParameters/drive1:drive1Active"/>
+        <buttonOnOffControl          widget="drive1LED"            property="/parameters/pedalParameters/drive1:drive1Active"/>
+        <sliderControl               widget="drive1VolumeKnob"     property="/parameters/pedalParameters/drive1:drive1Volume"   incrementStep="0.01" bigIncrementMult="10"/>
+        <sliderControl               widget="drive1GainKnob"       property="/parameters/pedalParameters/drive1:drive1Gain"     incrementStep="0.01" bigIncrementMult="10"/>
+        <sliderControl               widget="drive1ToneKnob"       property="/parameters/pedalParameters/drive1:drive1Tone"     incrementStep="0.01" bigIncrementMult="10"/>
+        <sliderControl               widget="drive1MidBoostKnob"   property="/parameters/pedalParameters/drive1:drive1MidBoost" incrementStep="0.01" bigIncrementMult="10"/>
+
+        <!-- ========================================================== -->
+        <!-- DRIVE 2 -->
+        <midiLearnControl            widget="drive2ActiveSwitch"   parameterId="drive2Active"/>
+        <midiLearnControl            widget="drive2VolumeKnob"     parameterId="drive2Volume"/>
+        <midiLearnControl            widget="drive2GainKnob"       parameterId="drive2Gain"/>
+        <midiLearnControl            widget="drive2CutKnob"        parameterId="drive2Cut"/>
+
+        <momentaryButtonOnOffControl widget="drive2ActiveSwitch"   property="/parameters/pedalParameters/drive2:drive2Active"/>
+        <buttonOnOffControl          widget="drive2LED"            property="/parameters/pedalParameters/drive2:drive2Active"/>
+        <sliderControl               widget="drive2VolumeKnob"     property="/parameters/pedalParameters/drive2:drive2Volume" incrementStep="0.01" bigIncrementMult="10"/>
+        <sliderControl               widget="drive2GainKnob"       property="/parameters/pedalParameters/drive2:drive2Gain"   incrementStep="0.01" bigIncrementMult="10"/>
+        <sliderControl               widget="drive2CutKnob"        property="/parameters/pedalParameters/drive2:drive2Cut"    incrementStep="0.01" bigIncrementMult="10"/>
+
+        <!-- ========================================================== -->
+        <!-- MOD -->
+        <midiLearnControl            widget="modActiveSwitch"      parameterId="modActive"/>
+        <midiLearnControl            widget="modSpeedKnob"         parameterId="modSpeed"/>
+        <midiLearnControl            widget="modIntensityKnob"     parameterId="modIntensity"/>
+        <midiLearnControl            widget="modModeSwitch"        parameterId="modMode"/>
+        <meterControl                widget="modulationLED"        property="/parameters/pedalParameters/mod:modulationMeter"/>
+        <momentaryButtonOnOffControl widget="modActiveSwitch"      property="/parameters/pedalParameters/mod:modActive"/>
+        <sliderControl               widget="modSpeedKnob"         property="/parameters/pedalParameters/mod:modSpeed"     incrementStep="0.01" bigIncrementMult="10"/>
+        <sliderControl               widget="modIntensityKnob"     property="/parameters/pedalParameters/mod:modIntensity" incrementStep="0.01" bigIncrementMult="10"/>
+        <sliderControl               widget="modModeSwitch"        property="/parameters/pedalParameters/mod:modMode"      incrementStep="1"    bigIncrementMult="10"/>
+        <buttonRadioControl          widget="modTremoloModeButton" property="/parameters/pedalParameters/mod:modMode"      radioValue="0"/>
+        <buttonRadioControl          widget="modChorusModeButton"  property="/parameters/pedalParameters/mod:modMode"      radioValue="1"/>
+        <buttonRadioControl          widget="modVibratoModeButton" property="/parameters/pedalParameters/mod:modMode"      radioValue="2"/>
+    </controls>
+</asatoPedalSectionViewController>

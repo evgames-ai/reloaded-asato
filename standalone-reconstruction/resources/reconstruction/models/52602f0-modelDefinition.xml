@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<modelDefinition class="model">
+    <properties>
+        <boolProperty
+            id="morePresetActionsVisible"
+            default="false"/>
+        <boolProperty
+            id="presetChanged"
+            default="false"
+            tags="session"/>
+        <boolProperty
+            id="presetPrevious"
+            default="false"/>
+        <boolProperty
+            id="presetNext"
+            default="false"/>
+    </properties>
+</modelDefinition>

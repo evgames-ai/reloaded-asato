@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout>
+    <pedalView
+        name="pedalSectionView"
+        styleName="pedalSectionView"
+        bounds="x:0%, y:0px, w:100%, h:100%">
+        <actions>
+            <action id="showRightClickMenu" event="mousePopupMenu"/>
+        </actions>
+        <subviews>
+            <!-- COMPRESSOR -->
+            <rotaryFilmStripKnob
+                name="compCompressionKnob"
+                styleName="preKnob"
+                bounds="rx:52px, ry:269px, w:63px, h:63px"
+                wantsKeyboardFocus="true"/>
+            <rotaryFilmStripKnob
+                name="compEqKnob"
+                styleName="preKnob"
+                bounds="rx:145px, ry:269px, w:63px, h:63px"
+                wantsKeyboardFocus="true"/>
+            <rotaryFilmStripKnob
+                name="compVolumeKnob"
+                styleName="preKnob"
+                bounds="rx:52px, ry:346px, w:63px, h:63px"
+                wantsKeyboardFocus="true"/>
+            <rotaryFilmStripKnob
+                name="compMixKnob"
+                styleName="preKnob"
+                bounds="rx:145px, ry:346px, w:63px, h:63px"
+                wantsKeyboardFocus="true"/>
+            <imageButton
+                name="compLED"
+                styleName="pedalLED"
+                bounds="rx:114px, ry:480px, w:36px, h:36px"
+                allowClicks="false"/>
+            <imageButton
+                name="compActiveSwitch"
+                styleName="pedalActuator"
+                bounds="rx:81px, ry:502px, w:100px, h:100px"/>
+            <!-- DRIVE 1 -->
+            <rotaryFilmStripKnob
+                name="drive1VolumeKnob"
+                styleName="preKnob"
+                bounds="rx:303px, ry:269px, w:63px, h:63px"
+                wantsKeyboardFocus="true"/>
+            <rotaryFilmStripKnob
+                name="drive1GainKnob"
+                styleName="preKnob"
+                bounds="rx:397px, ry:269px, w:63px, h:63px"
+                wantsKeyboardFocus="true"/>
+            <rotaryFilmStripKnob
+                name="drive1ToneKnob"
+                styleName="preKnob"
+                bounds="rx:303px, ry:347px, w:63px, h:63px"
+                wantsKeyboardFocus="true"/>
+            <rotaryFilmStripKnob
+                name="drive1MidBoostKnob"
+                styleName="preKnob"
+                bounds="rx:397px, ry:347px, w:63px, h:63px"
+                wantsKeyboardFocus="true"/>
+            <imageButton
+                name="drive1LED"
+                styleName="pedalLED"
+                bounds="rx:365px, ry:481px, w:36px, h:36px"
+                allowClicks="false"/>
+            <imageButton
+                name="drive1ActiveSwitch"
+                styleName="pedalActuator"
+                bounds="rx:332px, ry:503px, w:100px, h:100px"/>
+            <!-- DRIVE 2 -->
+            <rotaryFilmStripKnob
+                name="drive2VolumeKnob"
+                styleName="preKnob"
+                bounds="rx:558px, ry:271px, w:63px, h:63px"
+                wantsKeyboardFocus="true"/>
+            <rotaryFilmStripKnob
+                name="drive2GainKnob"
+                styleName="preKnob"
+                bounds="rx:652px, ry:271px, w:63px, h:63px"
+                wantsKeyboardFocus="true"/>
+            <rotaryFilmStripKnob
+                name="drive2CutKnob"
+                styleName="preKnob"
+                bounds="rx:605px, ry:348px, w:63px, h:63px"
+                wantsKeyboardFocus="true"/>
+            <imageButton
+                name="drive2LED"
+                styleName="pedalLED"
+                bounds="rx:621px, ry:481px, w:36px, h:36px"
+                allowClicks="false"/>
+            <imageButton
+                name="drive2ActiveSwitch"
+                styleName="pedalActuator"
+                bounds="rx:589px, ry:503px, w:100px, h:100px"/>
+            <!-- MOD -->
+            <rotaryFilmStripKnob
+                name="modSpeedKnob"
+                styleName="preKnob"
+                bounds="rx:813px, ry:271px, w:63px, h:63px"
+                wantsKeyboardFocus="true"/>
+            <rotaryFilmStripKnob
+                name="modIntensityKnob"
+                styleName="preKnob"
+                bounds="rx:908px, ry:271px, w:63px, h:63px"
+                wantsKeyboardFocus="true"/>
+            <textButton
+                name="modTremoloModeButton"
+                styleName="invisibleButton"
+                bounds="rx:827px, ry:368px, w:42px, h:23px"/>
+            <textButton
+                name="modChorusModeButton"
+                styleName="invisibleButton"
+                bounds="rx:874px, ry:401px, w:42px, h:23px"/>
+            <textButton
+                name="modVibratoModeButton"
+                styleName="invisibleButton"
+                bounds="rx:915px, ry:368px, w:42px, h:23px"/>
+            <threeWayImageSwitch
+                name="modModeSwitch"
+                styleName="pedalThreeWay"
+                bounds="rx:859px, ry:343px, w:65px, h:65px"
+                wantsKeyboardFocus="true"/>
+            <opacityModulatedMeter
+                name="modulationLED"
+                styleName="modulationLED"
+                bounds="rx:875px, ry:481px, w:35px, h:35px"/>
+            <imageButton
+                name="modActiveSwitch"
+                styleName="pedalActuator"
+                bounds="rx:843px, ry:503px, w:100px, h:100px"/>
+        </subviews>
+    </pedalView>
+</layout>

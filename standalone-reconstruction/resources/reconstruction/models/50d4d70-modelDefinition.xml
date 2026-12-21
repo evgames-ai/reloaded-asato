@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<modelDefinition class="model" tags="session,preset">
+    <properties>
+        <!-- This model holds the pedal section parameters -->
+        <boolProperty
+            id="sectionActive"
+            default="true"/>
+    </properties>
+    <submodels>
+        <submodel id="compressor" definition="compressorPedalParametersModel.xml"/>
+        <submodel id="drive1"     definition="drive1PedalParametersModel.xml"/>
+        <submodel id="drive2"     definition="drive2PedalParametersModel.xml"/>
+        <submodel id="mod"        definition="modPedalParametersModel.xml"/>
+    </submodels>
+</modelDefinition>

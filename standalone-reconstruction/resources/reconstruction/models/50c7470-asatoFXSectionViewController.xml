@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<asatoFXSectionViewController
+    layout="fxSectionView.xml">
+    <children>
+    </children>
+    <controls>
+        <!-- ========================================================== -->
+        <!-- DELAY -->
+        <midiLearnControl   widget="delayActive"            parameterId="delayActive"/>
+        <midiLearnControl   widget="delaySyncSwitch"        parameterId="delaySyncMode"/>
+        <midiLearnControl   widget="delayActiveHeadsSwitch" parameterId="delayModeSelector"/>
+        <midiLearnControl   widget="delayTimeKnob"          parameterId="delayTime"/>
+        <midiLearnControl   widget="delayNoteKnob"          parameterId="delaySyncNote"/>
+        <midiLearnControl   widget="delayFeedbackKnob"      parameterId="delayFeedback"/>
+        <midiLearnControl   widget="delayTapeModKnob"       parameterId="delayTapeMod"/>
+        <midiLearnControl   widget="delayMixKnob"           parameterId="delayMix"/>
+        <midiLearnControl   widget="delayTapeDriveKnob"     parameterId="delayTapeDrive"/>
+        <midiLearnControl   widget="delayBassKnob"          parameterId="delayBass"/>
+        <midiLearnControl   widget="delayTrebleKnob"        parameterId="delayTreble"/>
+        <midiLearnControl   widget="delayWidthKnob"         parameterId="delayWidth"/>
+        <midiLearnControl   widget="delayTapButton"         actionId="delayTapTempo"/>
+
+        <sliderControl      widget="delayVUMeter"           property="/parameters/fxParameters/delay:delayVUMeter"/>
+        <sliderControl      widget="delayTimeMs"            property="/parameters/fxParameters/delay:delayTime"       incrementStep="1"    bigIncrementMult="10" numDecimals="0"/>
+        <textEditorControl  widget="delayTimeNote"          property="/parameters/fxParameters/delay:delaySyncNote"   readonly="true"/>
+        <sliderControl      widget="delayTempo"             property="/parameters/fxParameters/delay:delayTempo"      incrementStep="1"    bigIncrementMult="10" numDecimals="1"/>
+        <textEditorControl  widget="globalDelayTempo"       property="/parameters:tapTempoBpm"                        readonly="true" numDecimals="0"/>
+
+        <sliderControl      widget="delayActiveHeadsSwitch" property="/parameters/fxParameters/delay:delayModeSelector"/>
+        <sliderControl      widget="delaySyncSwitch"        property="/parameters/fxParameters/delay:delaySyncMode"/>
+        <buttonRadioControl widget="freeModeButton"         property="/parameters/fxParameters/delay:delaySyncMode" radioValue="0"/>
+        <buttonRadioControl widget="hostModeButton"         property="/parameters/fxParameters/delay:delaySyncMode" radioValue="1"/>
+        <buttonRadioControl widget="tapModeButton"          property="/parameters/fxParameters/delay:delaySyncMode" radioValue="2"/>
+
+        <sliderControl      widget="delayTimeKnob"          property="/parameters/fxParameters/delay:delayTime"       incrementStep="0.01" bigIncrementMult="10"/>
+        <sliderControl      widget="delayNoteKnob"          property="/parameters/fxParameters/delay:delaySyncNote"   incrementStep="0.01" bigIncrementMult="10"/>
+        <sliderControl      widget="delayFeedbackKnob"      property="/parameters/fxParameters/delay:delayFeedback"   incrementStep="0.01" bigIncrementMult="10"/>
+        <sliderControl      widget="delayTapeModKnob"       property="/parameters/fxParameters/delay:delayTapeMod"    incrementStep="0.01" bigIncrementMult="10"/>
+        <sliderControl      widget="delayMixKnob"           property="/parameters/fxParameters/delay:delayMix"        incrementStep="0.01" bigIncrementMult="10"/>
+        <sliderControl      widget="delayTapeDriveKnob"     property="/parameters/fxParameters/delay:delayTapeDrive"  incrementStep="0.01" bigIncrementMult="10"/>
+        <sliderControl      widget="delayBassKnob"          property="/parameters/fxParameters/delay:delayBass"       incrementStep="0.01" bigIncrementMult="10"/>
+        <sliderControl      widget="delayTrebleKnob"        property="/parameters/fxParameters/delay:delayTreble"     incrementStep="0.01" bigIncrementMult="10"/>
+        <sliderControl      widget="delayWidthKnob"         property="/parameters/fxParameters/delay:delayWidth"      incrementStep="0.01" bigIncrementMult="10"/>
+
+        <tapTempoControl    widget="delayTapButton"         property="/parameters/fxParameters/delay:delayTempo"/>
+
+        <buttonOnOffControl widget="delayActiveLed"         property="/parameters/fxParameters/delay:delayActive"/>
+        <buttonOnOffControl widget="delayActive"            property="/parameters/fxParameters/delay:delayActive"/>
+
+        <!-- ========================================================== -->
+        <!-- REVERB -->
+
+        <midiLearnControl   widget="reverbTypeSwitch"     parameterId="reverbMode"/>
+        <midiLearnControl   widget="reverbPreDelaySlider" parameterId="reverbPreDelay"/>
+        <midiLearnControl   widget="reverbDecaySlider"    parameterId="reverbDecay"/>
+        <midiLearnControl   widget="reverbLcfSlider"      parameterId="reverbLowCut"/>
+        <midiLearnControl   widget="reverbHcfSlider"      parameterId="reverbHighCut"/>
+        <midiLearnControl   widget="reverbMixSlider"      parameterId="reverbMix"/>
+        <midiLearnControl   widget="reverbActive"         parameterId="reverbActive"/>
+
+        <buttonOnOffControl widget="reverbTypeSwitch"       property="/parameters/fxParameters/reverb:reverbMode"/>
+
+        <textEditorControl  widget="reverbMixEditor"        property="/parameters/fxParameters/reverb:reverbMix"      readonly="true"/>
+        <textEditorControl  widget="reverPreDelayEditor"    property="/parameters/fxParameters/reverb:reverbPreDelay" readonly="true"/>
+        <textEditorControl  widget="reverDecayEditor"       property="/parameters/fxParameters/reverb:reverbDecay"    readonly="true"/>
+        <textEditorControl  widget="reverbHcfEditor"        property="/parameters/fxParameters/reverb:reverbHighCut"  readonly="true"/>
+        <textEditorControl  widget="reverbLcfEditor"        property="/parameters/fxParameters/reverb:reverbLowCut"   readonly="true"/>
+
+        <sliderControl      widget="reverbPreDelaySlider"   property="/parameters/fxParameters/reverb:reverbPreDelay" incrementStep="0.01" bigIncrementMult="10"/>
+        <sliderControl      widget="reverbDecaySlider"      property="/parameters/fxParameters/reverb:reverbDecay"    incrementStep="0.01" bigIncrementMult="10"/>
+        <sliderControl      widget="reverbLcfSlider"        property="/parameters/fxParameters/reverb:reverbLowCut"   incrementStep="0.01" bigIncrementMult="10"/>
+        <sliderControl      widget="reverbHcfSlider"        property="/parameters/fxParameters/reverb:reverbHighCut"  incrementStep="0.01" bigIncrementMult="10"/>
+        <sliderControl      widget="reverbMixSlider"        property="/parameters/fxParameters/reverb:reverbMix"      incrementStep="0.01" bigIncrementMult="10"/>
+
+        <buttonOnOffControl widget="reverbActiveLed"        property="/parameters/fxParameters/reverb:reverbActive"/>
+        <buttonOnOffControl widget="reverbActive"           property="/parameters/fxParameters/reverb:reverbActive"/>
+    </controls>
+</asatoFXSectionViewController>

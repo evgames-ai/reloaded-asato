@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<modelDefinition class="model">
+    <properties>
+        <boolProperty
+            id="metronomeUnselected"
+            default="false"/>
+        <doubleProperty
+            id="metronomeVolume"
+            tags="session"
+            default="0.0"
+            min="-12.0"
+            max="12.0"
+            textConversion="levelDecibels"/>
+        <intProperty
+            id="metronomePan"
+            tags="session"
+            textConversion="pan"
+            default="0"
+            min="-50"
+            max="50"/>
+
+        <enumProperty
+            id="metronomeTimeSignature"
+            tags="session"
+            default="2"
+            type="intProperty">
+            <enumValues>
+                <enumValue value="0" name="2/4"/>
+                <enumValue value="1" name="3/4"/>
+                <enumValue value="2" name="4/4"/>
+                <enumValue value="3" name="5/4"/>
+                <enumValue value="4" name="6/4"/>
+                <enumValue value="5" name="7/4"/>
+                <enumValue value="6" name="8/4"/>
+                <enumValue value="7" name="9/4"/>
+                <enumValue value="8" name="10/4"/>
+                <enumValue value="9" name="11/4"/>
+                <enumValue value="10" name="12/4"/>
+                <enumValue value="11" name="13/4"/>
+                <enumValue value="12" name="3/8"/>
+                <enumValue value="13" name="6/8"/>
+                <enumValue value="14" name="9/8"/>
+                <enumValue value="15" name="12/8"/>
+                <enumValue value="16" name="5/8 (3+2)"/>
+                <enumValue value="17" name="5/8 (2+3)"/>
+                <enumValue value="18" name="7/8 (3+2+2)"/>
+                <enumValue value="19" name="7/8 (2+3+2)"/>
+                <enumValue value="20" name="7/8 (2+2+3)"/>
+            </enumValues>
+        </enumProperty>
+
+        <intProperty
+            id="metronomeNoteLength"
+            tags="session"
+            default="0"
+            min="0"
+            max="3"/>
+
+        <enumProperty
+            id="metronomeSoundSet"
+            tags="session"
+            default="0"
+            type="intProperty">
+            <enumValues>
+                <enumValue value="0" name="Blip"/>
+                <enumValue value="1" name="Block and Shaker"/>
+                <enumValue value="2" name="Cowbell"/>
+                <enumValue value="3" name="Digital"/>
+                <enumValue value="4" name="Drum Kit"/>
+                <enumValue value="5" name="Soft Kit"/>
+            </enumValues>
+        </enumProperty>
+
+        <boolProperty
+            id="metronomePlayActive"
+            defalut="false"/>
+
+        <intProperty
+            id="metronomeCurrentStep"
+            default="-1"
+            min="-1"
+            max="13"/>
+
+        <intProperty
+            id="metronomeStep1State"
+            tags="session"
+            default="2"
+            min="0"
+            max="3"/>
+        <intProperty
+            id="metronomeStep2State"
+            tags="session"
+            default="0"
+            min="0"
+            max="3"/>
+        <intProperty
+            id="metronomeStep3State"
+            tags="session"
+            default="0"
+            min="0"
+            max="3"/>
+        <intProperty
+            id="metronomeStep4State"
+            tags="session"
+            default="0"
+            min="0"
+            max="3"/>
+        <intProperty
+            id="metronomeStep5State"
+            tags="session"
+            default="0"
+            min="0"
+            max="3"/>
+        <intProperty
+            id="metronomeStep6State"
+            tags="session"
+            default="0"
+            min="0"
+            max="3"/>
+        <intProperty
+            id="metronomeStep7State"
+            tags="session"
+            default="0"
+            min="0"
+            max="3"/>
+        <intProperty
+            id="metronomeStep8State"
+            tags="session"
+            default="0"
+            min="0"
+            max="3"/>
+        <intProperty
+            id="metronomeStep9State"
+            tags="session"
+            default="0"
+            min="0"
+            max="3"/>
+        <intProperty
+            id="metronomeStep10State"
+            tags="session"
+            default="0"
+            min="0"
+            max="3"/>
+        <intProperty
+            id="metronomeStep11State"
+            tags="session"
+            default="0"
+            min="0"
+            max="3"/>
+        <intProperty
+            id="metronomeStep12State"
+            tags="session"
+            default="0"
+            min="0"
+            max="3"/>
+        <intProperty
+            id="metronomeStep13State"
+            tags="session"
+            default="0"
+            min="0"
+            max="3"/>
+    </properties>
+    <submodels>
+    </submodels>
+</modelDefinition>
