@@ -29,3 +29,14 @@ jobs:
             build/asato-windows-x64/product-surface-evidence/product-surface-tests.json
           if-no-files-found: error
           retention-days: 7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: failure()
+        with:
+          name: windows-validation-evidence
+          path: |
+            build/asato-windows-x64/dist/Asato-Windows-*.png
+            build/asato-windows-x64/dist/windows-preview.json
+            build/asato-windows-x64/asato-release-ctest.xml
+            build/asato-windows-x64/runtime-test-results.json
+          if-no-files-found: ignore
+          retention-days: 7

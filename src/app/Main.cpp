@@ -764,7 +764,11 @@ public:
                  &saveSessionButton, &backToProduct, &utilityLanguageSelector, &tabs, &status, &engineMode,
                  &listenToggle, &testGain, &gainName })
             addAndMakeVisible (component);
+       #if JUCE_WINDOWS
+        label (title, uiText ("Standalone for Windows", "Standalone para Windows"), 24.0f);
+       #else
         label (title, uiText ("Standalone for Mac", "Standalone · reconstrução Mac"), 24.0f);
+       #endif
         label (subtitle, uiText ("Native amps, pedals, cabinets, effects, tuner and metronome.", "Amps, pedais, gabinetes e efeitos nativos, com afinador e metrônomo."), 14.0f);
         label (presetName, {});
         label (gainName, {});
@@ -1119,7 +1123,7 @@ private:
     static juce::File presetRoot()
     {
        #if defined(RELOADED_UI_SMOKE_FLOWS)
-        if(uiSmokeFlowMode().isNotEmpty())return uiSmokeDataDirectory().getChildFile("presets");
+        if(uiSmokeFlowMode().isNotEmpty()&&!isPackagePreview())return uiSmokeDataDirectory().getChildFile("presets");
        #endif
         const auto bundled = bundledResources().getChildFile ("presets");
         return bundled.isDirectory() ? bundled : projectRoot().getChildFile (
@@ -1201,6 +1205,16 @@ private:
             "Interface inspection\n\nAudio and MIDI settings are available in a normal launch.\nDevices stay closed for this inspection.",
             "Inspeção da interface\n\nA configuração de áudio e MIDI fica disponível na abertura normal do app.\nEsta inspeção mantém os dispositivos fechados."),
             juce::dontSendNotification);
+       #if JUCE_WINDOWS
+        coverage.setText (uiText (
+            "Reloaded Standalone for Windows x64\n\n"
+            "Presets, native DSP, custom WAV impulse responses and session recall. "
+            "Choose your devices in Audio and MIDI when needed. See the release notes for Windows validation.",
+            "Reloaded Standalone para Windows x64\n\n"
+            "Presets, DSP nativo, impulsos WAV próprios e restauração de sessão. "
+            "Quando precisar, escolha os dispositivos em Áudio e MIDI. Consulte as notas da versão para a validação no Windows."),
+            false);
+       #else
         coverage.setText (uiText (
             "Reloaded Standalone for Apple Silicon\n\n"
             "Presets, parameter editing and session recall. Native pedals, amplifiers, cabinets, EQ, delay and reverb. "
@@ -1217,6 +1231,7 @@ private:
             "O nível de escuta é independente do preset. O afinador analisa a entrada com a saída muda.\n\n"
             "Os 25 casos de áudio arquivados a 48 kHz passaram na comparação exata. Os testes com hardware e a revisão completa de telas e gestos seguem em andamento."),
             false);
+       #endif
         coverage.applyFontToAllText (uiFont (15.f));
         if (! isUiSmokeTest())
         {
@@ -1726,6 +1741,20 @@ private:
         auto section=[this](const juce::String& expected){
             return UiSmokeFlow::expect(tabs.getCurrentTabIndex()==0&&product->view.currentSection()==expected,"Unexpected section: "+product->view.currentSection());
         };
+        if(isPackagePreview()){
+            const juce::StringArray amps{"clean","crunch","lead"};
+            const auto amp=amps[juce::jlimit(0,2,document.getValue("selectedAmp").toString().getIntValue())];
+            smokeFlow->add("amplifier",[this]{return UiSmokeFlow::click(product->uiSmokeButton("family",1));},
+                [this,section,amp]{
+                    if(presetFiles.size()!=219u||presetRoot()!=bundledResources().getChildFile("presets")
+                        ||document.getName()!="Default")
+                        return juce::Result::fail("Package preview did not load the bundled Default preset and library");
+                    return section(amp);
+                });
+            smokeFlow->add("cabinet",[this]{return UiSmokeFlow::click(product->uiSmokeButton("family",2));},
+                [section,amp]{return section("cab-"+amp);});
+            return;
+        }
         if(uiSmokeFlowMode()=="restore"){
             smokeFlow->add("restored-session",ok,[this,data,section]{
                 const auto presetFile=data.getChildFile("expected-preset.bin"),midiFile=data.getChildFile("expected-midi.bin");
@@ -1964,7 +1993,7 @@ public:
         auto inspection = validateUiSmokeDataDirectory();
        #if defined(RELOADED_UI_SMOKE_FLOWS)
         if(inspection.wasOk())inspection=validateUiSmokeFlowOptions(isUiSmokeTest(),uiSmokeDataDirectory());
-        if(inspection.wasOk()&&uiSmokeFlowMode().isNotEmpty()){
+        if(inspection.wasOk()&&uiSmokeFlowMode().isNotEmpty()&&!isPackagePreview()){
             ParameterCatalog flowCatalog;
             inspection=flowCatalog.load(modelDirectory());
             if(inspection.wasOk())
@@ -1986,7 +2015,7 @@ public:
        #if defined(RELOADED_UI_SMOKE_FLOWS)
         // The existing scenario has Portuguese assertions. Normal launches
         // and the native bilingual test use the persisted preference.
-        if (uiSmokeFlowMode().isNotEmpty()) language = UiLanguage::portuguese;
+        if (uiSmokeFlowMode().isNotEmpty() && !isPackagePreview()) language = UiLanguage::portuguese;
        #endif
         setUiLanguage (language);
         refreshNativeMenu();

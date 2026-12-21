@@ -108,6 +108,32 @@ def package(build, verify):
     return dist / ARCHIVE, checksum
 
 
+def capture_package_preview(archive, checksum):
+    with tempfile.TemporaryDirectory(prefix="Asato Windows preview ") as directory:
+        root = Path(directory)
+        with ZipFile(archive) as zip_file:
+            zip_file.extractall(root)
+        executable = root / APP_FOLDER / "Reloaded Standalone.exe"
+        report_dir = root / "Preview evidence"
+        report_dir.mkdir()
+        subprocess.run([executable, "--ui-smoke", "--ui-smoke-data-dir", report_dir,
+                        "--ui-smoke-flow", "package-preview"], cwd=root, check=True, timeout=90)
+        report = json.loads((report_dir / "flow-package-preview.json").read_text(encoding="utf-8"))
+        steps = report["steps"]
+        if (not report["passed"] or [step["step"] for step in steps] != ["amplifier", "cabinet"]
+                or any(not step["passed"] for step in steps)):
+            raise SystemExit("The Windows package interface preview did not complete.")
+        for step in steps:
+            capture = report_dir / step["client_snapshot"]
+            filename = f'Asato-Windows-{step["step"].capitalize()}.png'
+            shutil.copy2(capture, archive.parent / filename)
+            step["client_snapshot"] = filename
+            step["sha256"] = sha256(capture.read_bytes()).hexdigest()
+        report.update(archive=archive.name, archive_sha256=checksum, runner_os=platform.platform())
+        (archive.parent / "windows-preview.json").write_text(
+            json.dumps(report, indent=2) + "\n", encoding="utf-8")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--build-dir", type=Path, default=ROOT / "build/asato-windows-x64")
@@ -135,9 +161,11 @@ def main():
     run(sys.executable, verify, SOURCE / "resources/reconstruction")
     run("cmake", "-S", SOURCE, "-B", build, "-G", "Ninja", "-DCMAKE_BUILD_TYPE=Release",
         f"-DJUCE_DIR={juce}", "-DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded$<$<CONFIG:Debug>:Debug>",
-        f"-DRECONSTRUCTION_PYTHON={sys.executable}", "-DRELOADED_UI_SMOKE_FLOWS=OFF")
+        f"-DRECONSTRUCTION_PYTHON={sys.executable}", "-DRELOADED_UI_SMOKE_FLOWS=ON")
     run("cmake", "--build", build, "--config", "Release", "--parallel", str(args.jobs),
         "--target", *TARGETS)
+    archive, checksum = package(build, verify)
+    capture_package_preview(archive, checksum)
     run(sys.executable, SOURCE / "script/run_asato_release_tests.py", build, "--config", "Release")
 
     runtime = json.loads((build / "runtime-test-results.json").read_text(encoding="utf-8"))
@@ -147,7 +175,6 @@ def main():
             or runtime["factory_nonfinite_samples"] != 0):
         raise SystemExit("Windows factory-preset and monitoring results do not qualify.")
 
-    archive, checksum = package(build, verify)
     compiler_file = max(build.glob("CMakeFiles/*/CMakeCXXCompiler.cmake"),
                         key=lambda path: path.stat().st_mtime)
     compiler = compiler_file.read_text(encoding="utf-8")

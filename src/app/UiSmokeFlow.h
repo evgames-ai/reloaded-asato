@@ -14,15 +14,20 @@ inline juce::String uiSmokeFlowMode()
     return index>=0&&index+1<args.size()?args[index+1]:juce::String{};
 }
 
+inline bool isPackagePreview()
+{
+    return uiSmokeFlowMode()=="package-preview";
+}
+
 inline juce::Result validateUiSmokeFlowOptions(bool smoke,const juce::File& data)
 {
     const auto args=juce::JUCEApplicationBase::getCommandLineParameterArray();
     int count=0;for(const auto& arg:args)if(arg=="--ui-smoke-flow")++count;
     if(count==0)return juce::Result::ok();
     const auto mode=uiSmokeFlowMode();
-    if(count!=1||!smoke||data==juce::File{}||(mode!="exercise"&&mode!="restore")
+    if(count!=1||!smoke||data==juce::File{}||(mode!="exercise"&&mode!="restore"&&!isPackagePreview())
        ||args.contains("--preset")||args.contains("--section"))
-        return juce::Result::fail("UI flow requires --ui-smoke, one private data directory, exercise/restore, and no preset/section override.");
+        return juce::Result::fail("UI flow requires --ui-smoke, one private data directory, a supported flow, and no preset/section override.");
     if(data.getChildFile("flow-"+mode+".json").exists())
         return juce::Result::fail("Retained UI flow result exists; unchanged retry refused.");
     return juce::Result::ok();
