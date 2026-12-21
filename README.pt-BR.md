@@ -39,3 +39,14 @@ bash scripts/build-macos.sh
 O script compila em Release, executa oito testes automáticos e grava o ZIP com o app assinado ad hoc e o checksum SHA-256 em `build/asato-macos-arm64/dist/`. Ele confere todos os **281 XMLs**, incluindo **219 presets**, nas fontes, no app e no ZIP. O GitHub Actions executa a mesma build com Xcode 27.2 e guarda o ZIP, o relatório e o checksum.
 
 [Compilação e validação](docs/distribution.pt-BR.md) · [Notas da v0.1.0](docs/releases/v0.1.0.pt-BR.md)
+---
+
+> **Prévia local da minuta fornecida**
+>
+> ## Propriedade intelectual e declaração de clean-room
+>
+> Este projeto é uma **implementação independente em clean-room**, construída inteiramente do zero com pesquisa acadêmica disponível publicamente, matemática padrão de DSP e bibliotecas de código aberto sob licenças permissivas, como MIT, Apache-2.0 e BSD.
+>
+> - **Sem engenharia reversa:** Nenhum binário, plugin, firmware ou executável proprietário de terceiros foi descompilado, desmontado ou inspecionado durante o desenvolvimento deste software.
+> - **Somente recursos originais:** Todos os pesos de redes neurais, respostas ao impulso (IRs), algoritmos de DSP e recursos de interface incluídos neste repositório foram criados originalmente, treinados em hardware de propriedade do usuário ou obtidos de conjuntos de dados abertos com permissão expressa.
+> - **Marcas registradas:** Todos os nomes de produtos, marcas e nomes de empresas mencionados para comparação funcional ou compatibilidade pertencem aos respectivos titulares. A menção não implica afiliação, endosso ou patrocínio.

@@ -34,6 +34,8 @@ int main(int argc, char** argv) {
     };
     sigaction(SIGBUS,&action,nullptr); sigaction(SIGSEGV,&action,nullptr);
     try {
+        // The first path names the reference PE image. The second is the
+        // output file for the extracted Protein weights.
         if (argc != 3) throw std::runtime_error("Expected PE output-weight-blob");
         constexpr reloaded::oracle::Region regions[] {
             { 0x140587750, 5186, true }, { 0x140588ba0, 1124, true },

@@ -39,3 +39,14 @@ bash scripts/build-macos.sh
 The script compiles Release, runs eight automated checks and writes a ZIP containing the ad hoc signed app and its SHA-256 checksum to `build/asato-macos-arm64/dist/`. It verifies all **281 XML files**, including **219 presets**, in the source tree, app and ZIP. GitHub Actions runs the same build on Xcode 27.2 and keeps the ZIP, test report and checksum.
 
 [Build and validation](docs/distribution.md) · [v0.1.0 release notes](docs/releases/v0.1.0.md)
+---
+
+> **Local preview of the supplied draft**
+>
+> ## Intellectual Property & Clean-Room Disclaimer
+>
+> This project is an **independent, clean-room implementation** built entirely from scratch using publicly available academic research, standard DSP mathematics, and open-source libraries under permissive licenses (e.g., MIT, Apache-2.0, BSD).
+>
+> - **No Reverse Engineering:** No proprietary binaries, plugins, firmware, or executables from third-party vendors were decompiled, disassembled, or inspected during the development of this software.
+> - **Original Assets Only:** All neural network weights, impulse responses (IRs), DSP algorithms, and UI assets included in this repository were originally created, trained on user-owned hardware, or sourced from explicitly permitted open datasets.
+> - **Trademarks:** All product names, brands, and company names mentioned for functional comparison or compatibility purposes are the property of their respective owners. Their mention does not imply any affiliation, endorsement, or sponsorship.

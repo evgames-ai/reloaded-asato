@@ -253,8 +253,9 @@ void renderTapeWowBlock32(float* output,TapeModulationModel& m) noexcept {
 #endif
     for (std::size_t i=0;i<tapeBlockSize;++i) {
         const auto index=m.wowPointIndex;
-        // 0x14218437a multiplies the two levels together before applying
-        // the polynomial; the decompiler's expression groups this differently.
+        // Multiply wowGain by wowLevel before scaling the cubic result to
+        // preserve the reference rounding at 0x14218437a. The decompiler
+        // associates the products differently.
         output[i]=cubic(m.wowPhase,m.wowPoints[(index+2)&3],m.wowPoints[(index+1)&3],
                         m.wowPoints[(index-1)&3],m.wowPoints[index])*(m.wowGain*m.wowLevel);
         m.wowPhase=m.phaseIncrement+m.wowPhase;
