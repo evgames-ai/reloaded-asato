@@ -42,7 +42,6 @@ O script compila em Release, executa oito testes automáticos e grava o ZIP com 
 
 [Plano de build para Windows x64](docs/windows-build-plan.pt-BR.md)
 
----
 
 ## Propriedade intelectual e declaração de clean-room
 
